@@ -13,12 +13,16 @@ com.fasterxml.jackson.databind.JsonNode chat(@Nonnull UUID solutionId, @Nonnull 
 void clearStep(@Nonnull UUID solutionId, @Nonnull SolutionStep step) // clearStep
 com.fasterxml.jackson.databind.JsonNode createSolution(@Nonnull UUID solutionId) // createSolution
 void deleteSolution(@Nonnull UUID solutionId) // deleteSolution
+com.fasterxml.jackson.databind.JsonNode getInstallProgress(@Nonnull UUID solutionId) // getInstallProgress
 com.fasterxml.jackson.databind.JsonNode getSolution(@Nonnull UUID solutionId) // getSolution
 com.fasterxml.jackson.databind.JsonNode getSolutions() // getSolutions
 com.fasterxml.jackson.databind.JsonNode installSolution(@Nonnull UUID solutionId, @Nonnull String xAuthorization) // installSolution
+com.fasterxml.jackson.databind.JsonNode sendMessage(@Nonnull UUID solutionId, @Nonnull SolutionStep step, @Nonnull SolutionChatMessage solutionChatMessage) // sendMessage
 com.fasterxml.jackson.databind.JsonNode startNew() // startNew
+com.fasterxml.jackson.databind.JsonNode stopSolution(@Nonnull UUID solutionId) // stopSolution
 com.fasterxml.jackson.databind.JsonNode uninstallSolution(@Nonnull UUID solutionId, @Nonnull String xAuthorization) // uninstallSolution
 com.fasterxml.jackson.databind.JsonNode updateData(@Nonnull UUID solutionId, @Nonnull String dataKey, @Nonnull Object body) // updateData
+void updateSolution(@Nonnull UUID solutionId, @Nonnull Object body) // updateSolution
 ```
 
 
@@ -113,6 +117,28 @@ deleteSolution
 null (empty response body)
 
 
+## getInstallProgress
+
+```
+com.fasterxml.jackson.databind.JsonNode getInstallProgress(@Nonnull UUID solutionId)
+```
+
+**GET** `/api/ai/solution/{solutionId}/progress`
+
+getInstallProgress
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **solutionId** | **UUID** |  | |
+
+### Return type
+
+**com.fasterxml.jackson.databind.JsonNode**
+
+
 ## getSolution
 
 ```
@@ -173,6 +199,30 @@ installSolution
 **com.fasterxml.jackson.databind.JsonNode**
 
 
+## sendMessage
+
+```
+com.fasterxml.jackson.databind.JsonNode sendMessage(@Nonnull UUID solutionId, @Nonnull SolutionStep step, @Nonnull SolutionChatMessage solutionChatMessage)
+```
+
+**POST** `/api/ai/solution/{solutionId}/{step}/messages`
+
+sendMessage
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **solutionId** | **UUID** |  | |
+| **step** | **SolutionStep** |  | [enum: INITIAL_CONFIGURATION, DASHBOARDS_CONFIGURATION] |
+| **solutionChatMessage** | **SolutionChatMessage** |  | |
+
+### Return type
+
+**com.fasterxml.jackson.databind.JsonNode**
+
+
 ## startNew
 
 ```
@@ -182,6 +232,28 @@ com.fasterxml.jackson.databind.JsonNode startNew()
 **POST** `/api/ai/solution/start`
 
 startNew
+
+### Return type
+
+**com.fasterxml.jackson.databind.JsonNode**
+
+
+## stopSolution
+
+```
+com.fasterxml.jackson.databind.JsonNode stopSolution(@Nonnull UUID solutionId)
+```
+
+**POST** `/api/ai/solution/{solutionId}/stop`
+
+stopSolution
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **solutionId** | **UUID** |  | |
 
 ### Return type
 
@@ -233,4 +305,27 @@ updateData
 ### Return type
 
 **com.fasterxml.jackson.databind.JsonNode**
+
+
+## updateSolution
+
+```
+void updateSolution(@Nonnull UUID solutionId, @Nonnull Object body)
+```
+
+**POST** `/api/ai/solution/{solutionId}/update`
+
+updateSolution
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **solutionId** | **UUID** |  | |
+| **body** | **Object** |  | |
+
+### Return type
+
+null (empty response body)
 

@@ -10,7 +10,7 @@
 
 ```
 AlarmInfo ackAlarm(@Nonnull String alarmId) // Acknowledge Alarm (ackAlarm)
-Alarm assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId) // Assign/Reassign Alarm (assignAlarm)
+AlarmInfo assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId) // Assign/Reassign Alarm (assignAlarm)
 AlarmInfo clearAlarm(@Nonnull String alarmId) // Clear Alarm (clearAlarm)
 Boolean deleteAlarm(@Nonnull String alarmId) // Delete Alarm (deleteAlarm)
 Alarm getAlarmById(@Nonnull String alarmId) // Get Alarm (getAlarmById)
@@ -22,7 +22,7 @@ PageDataAlarmInfo getAllAlarms(@Nonnull Integer pageSize, @Nonnull Integer page,
 PageDataAlarmInfo getAllAlarmsV2(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable List<String> statusList, @Nullable List<String> severityList, @Nullable List<String> typeList, @Nullable String assigneeId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable Long startTime, @Nullable Long endTime) // Get All Alarms (getAllAlarmsV2)
 AlarmSeverity getHighestAlarmSeverity(@Nonnull String entityType, @Nonnull String entityId, @Nullable String searchStatus, @Nullable String status, @Nullable String assigneeId) // Get Highest Alarm Severity (getHighestAlarmSeverity)
 Alarm saveAlarm(@Nonnull Alarm alarm) // Create or Update Alarm (saveAlarm)
-Alarm unassignAlarm(@Nonnull String alarmId) // Unassign Alarm (unassignAlarm)
+AlarmInfo unassignAlarm(@Nonnull String alarmId) // Unassign Alarm (unassignAlarm)
 ```
 
 
@@ -53,7 +53,7 @@ Acknowledge the Alarm. Once acknowledged, the 'ack_ts' field will be set to curr
 ## assignAlarm
 
 ```
-Alarm assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId)
+AlarmInfo assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId)
 ```
 
 **POST** `/api/alarm/{alarmId}/assign/{assigneeId}`
@@ -72,7 +72,7 @@ Assign the Alarm. Once assigned, the 'assign_ts' field will be set to current ti
 
 ### Return type
 
-**Alarm**
+**AlarmInfo**
 
 
 ## clearAlarm
@@ -215,7 +215,7 @@ Returns a page of alarms for the selected entity. Specifying both parameters 'se
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | |
+| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | [default to DEVICE] |
 | **entityId** | **String** | A string value representing the entity id. For example, '784f394c-42b6-435a-983c-b7beff2784f9' | |
 | **pageSize** | **Integer** | Maximum amount of entities in a one page | |
 | **page** | **Integer** | Sequence number of page starting from 0 | |
@@ -251,7 +251,7 @@ Returns a page of alarms for the selected entity. You can specify parameters to 
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | |
+| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | [default to DEVICE] |
 | **entityId** | **String** | A string value representing the entity id. For example, '784f394c-42b6-435a-983c-b7beff2784f9' | |
 | **pageSize** | **Integer** | Maximum amount of entities in a one page | |
 | **page** | **Integer** | Sequence number of page starting from 0 | |
@@ -355,7 +355,7 @@ Search the alarms by originator ('entityType' and entityId') and optional 'statu
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | |
+| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | [default to DEVICE] |
 | **entityId** | **String** | A string value representing the entity id. For example, '784f394c-42b6-435a-983c-b7beff2784f9' | |
 | **searchStatus** | **String** | A string value representing one of the AlarmSearchStatus enumeration value | [optional] [enum: ANY, ACTIVE, CLEARED, ACK, UNACK] |
 | **status** | **String** | A string value representing one of the AlarmStatus enumeration value | [optional] [enum: ACTIVE_UNACK, ACTIVE_ACK, CLEARED_UNACK, CLEARED_ACK] |
@@ -393,7 +393,7 @@ Creates or Updates the Alarm. When creating alarm, platform generates Alarm Id a
 ## unassignAlarm
 
 ```
-Alarm unassignAlarm(@Nonnull String alarmId)
+AlarmInfo unassignAlarm(@Nonnull String alarmId)
 ```
 
 **DELETE** `/api/alarm/{alarmId}/assign`
@@ -411,5 +411,5 @@ Unassign the Alarm. Once unassigned, the 'assign_ts' field will be set to curren
 
 ### Return type
 
-**Alarm**
+**AlarmInfo**
 

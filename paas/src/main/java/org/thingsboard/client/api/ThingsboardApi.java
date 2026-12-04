@@ -63,7 +63,6 @@ import org.thingsboard.client.model.AssetInfo;
 import org.thingsboard.client.model.AssetProfile;
 import org.thingsboard.client.model.AssetProfileInfo;
 import org.thingsboard.client.model.AssetSearchQuery;
-import org.thingsboard.client.model.AttributeData;
 import org.thingsboard.client.model.AutoVersionCreateConfig;
 import org.thingsboard.client.model.AvailableEntityKeys;
 import org.thingsboard.client.model.AvailableEntityKeysV2;
@@ -85,6 +84,7 @@ import org.thingsboard.client.model.CaptchaClientParams;
 import org.thingsboard.client.model.CfReprocessingValidationResult;
 import org.thingsboard.client.model.ChangePasswordRequest;
 import org.thingsboard.client.model.ClaimRequest;
+import org.thingsboard.client.model.ClaimResult;
 import org.thingsboard.client.model.CloudDomainInfo;
 import org.thingsboard.client.model.ComponentDescriptor;
 import org.thingsboard.client.model.Converter;
@@ -122,6 +122,7 @@ import org.thingsboard.client.model.EntityDataQuery;
 import org.thingsboard.client.model.EntityGroup;
 import org.thingsboard.client.model.EntityGroupId;
 import org.thingsboard.client.model.EntityGroupInfo;
+import org.thingsboard.client.model.EntityId;
 import org.thingsboard.client.model.EntityInfo;
 import org.thingsboard.client.model.EntityRelation;
 import org.thingsboard.client.model.EntityRelationInfo;
@@ -134,7 +135,6 @@ import org.thingsboard.client.model.EntityViewSearchQuery;
 import org.thingsboard.client.model.EventFilter;
 import org.thingsboard.client.model.FeaturesInfo;
 import java.io.File;
-import org.thingsboard.client.model.GetManagedRelatedEntityIds200ResponseInner;
 import org.thingsboard.client.model.GroupPermission;
 import org.thingsboard.client.model.GroupPermissionInfo;
 import org.thingsboard.client.model.HomeDashboard;
@@ -185,6 +185,7 @@ import org.thingsboard.client.model.PageDataAgentInfo;
 import org.thingsboard.client.model.PageDataAgentProfile;
 import org.thingsboard.client.model.PageDataAgentProfileInfo;
 import org.thingsboard.client.model.PageDataAiModel;
+import org.thingsboard.client.model.PageDataAiModelInfo;
 import org.thingsboard.client.model.PageDataAlarmCommentInfo;
 import org.thingsboard.client.model.PageDataAlarmData;
 import org.thingsboard.client.model.PageDataAlarmInfo;
@@ -239,6 +240,7 @@ import org.thingsboard.client.model.PageDataReport;
 import org.thingsboard.client.model.PageDataReportInfo;
 import org.thingsboard.client.model.PageDataReportTemplateInfo;
 import org.thingsboard.client.model.PageDataRole;
+import org.thingsboard.client.model.PageDataRpc;
 import org.thingsboard.client.model.PageDataRuleChain;
 import org.thingsboard.client.model.PageDataScheduledReportInfo;
 import org.thingsboard.client.model.PageDataSchedulerEventInfo;
@@ -261,7 +263,6 @@ import org.thingsboard.client.model.PlatformType;
 import org.thingsboard.client.model.QrCodeSettings;
 import org.thingsboard.client.model.Queue;
 import org.thingsboard.client.model.QueueStats;
-import org.thingsboard.client.model.ReadTsKvQueryResult;
 import org.thingsboard.client.model.RefreshTokenRequest;
 import org.thingsboard.client.model.Report;
 import org.thingsboard.client.model.ReportInfo;
@@ -299,6 +300,7 @@ import org.thingsboard.client.model.SignUpResult;
 import org.thingsboard.client.model.SignUpSelfRegistrationParams;
 import org.thingsboard.client.model.SlackConversation;
 import org.thingsboard.client.model.SlackConversationType;
+import org.thingsboard.client.model.SolutionChatMessage;
 import org.thingsboard.client.model.SolutionData;
 import org.thingsboard.client.model.SolutionExportRequest;
 import org.thingsboard.client.model.SolutionExportResponse;
@@ -306,8 +308,11 @@ import org.thingsboard.client.model.SolutionImportResult;
 import org.thingsboard.client.model.SolutionStep;
 import org.thingsboard.client.model.SolutionValidationResult;
 import org.thingsboard.client.model.SubscriptionDetails;
+import org.thingsboard.client.model.SubscriptionRenewalReminder;
 import org.thingsboard.client.model.SubscriptionUsage;
 import org.thingsboard.client.model.SystemInfo;
+import org.thingsboard.client.model.SystemVersionInfo;
+import org.thingsboard.client.model.TbChatPrompt;
 import org.thingsboard.client.model.TbChatRequest;
 import org.thingsboard.client.model.TbChatResponse;
 import org.thingsboard.client.model.TbImageDeleteResult;
@@ -329,7 +334,6 @@ import org.thingsboard.client.model.TrendzSummary;
 import org.thingsboard.client.model.TrendzSynchronizationResult;
 import org.thingsboard.client.model.TrendzUsage;
 import org.thingsboard.client.model.TrendzViewConfig;
-import org.thingsboard.client.model.TsData;
 import org.thingsboard.client.model.TwoFaAccountConfig;
 import org.thingsboard.client.model.TwoFaAccountConfigUpdateRequest;
 import org.thingsboard.client.model.TwoFaProviderInfo;
@@ -1635,6 +1639,236 @@ public class ThingsboardApi {
   }
 
   /**
+   * Activate edge instance (activateInstance)
+   * Activates edge license (V1/V2) on license portal.
+   * @param apiRequest {@link ActivateInstanceV2Args}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode activateInstanceV2(ActivateInstanceV2Args apiRequest) throws ApiException {
+    @Nonnull
+    String licenseSecret = apiRequest.licenseSecret();
+    @Nonnull
+    String releaseDate = apiRequest.releaseDate();
+    @Nonnull
+    String clusterId = apiRequest.clusterId();
+    @Nullable
+    String protocolVersion = apiRequest.protocolVersion();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = activateInstanceV2WithHttpInfo(licenseSecret, releaseDate, clusterId, protocolVersion, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Activate edge instance (activateInstance)
+   * Activates edge license (V1/V2) on license portal.
+   * @param apiRequest {@link ActivateInstanceV2Args}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> activateInstanceV2WithHttpInfo(ActivateInstanceV2Args apiRequest, Map<String, String> headers) throws ApiException {
+    String licenseSecret = apiRequest.licenseSecret();
+    String releaseDate = apiRequest.releaseDate();
+    String clusterId = apiRequest.clusterId();
+    String protocolVersion = apiRequest.protocolVersion();
+    return activateInstanceV2WithHttpInfo(licenseSecret, releaseDate, clusterId, protocolVersion, headers);
+  }
+
+  /**
+   * Activate edge instance (activateInstance)
+   * Activates edge license (V1/V2) on license portal.
+   * @param licenseSecret  (required)
+   * @param releaseDate  (required)
+   * @param clusterId  (required)
+   * @param protocolVersion  (optional)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #activateInstanceV2(ActivateInstanceV2Args)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode activateInstanceV2(@Nonnull String licenseSecret, @Nonnull String releaseDate, @Nonnull String clusterId, @Nullable String protocolVersion) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = activateInstanceV2WithHttpInfo(licenseSecret, releaseDate, clusterId, protocolVersion, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Activate edge instance (activateInstance)
+   * Activates edge license (V1/V2) on license portal.
+   * @param licenseSecret  (required)
+   * @param releaseDate  (required)
+   * @param clusterId  (required)
+   * @param protocolVersion  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #activateInstanceV2(ActivateInstanceV2Args)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> activateInstanceV2WithHttpInfo(@Nonnull String licenseSecret, @Nonnull String releaseDate, @Nonnull String clusterId, @Nullable String protocolVersion, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = activateInstanceV2RequestBuilder(licenseSecret, releaseDate, clusterId, protocolVersion, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("activateInstanceV2", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder activateInstanceV2RequestBuilder(@Nonnull String licenseSecret, @Nonnull String releaseDate, @Nonnull String clusterId, @Nullable String protocolVersion, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'licenseSecret' is set
+    if (licenseSecret == null) {
+      throw new ApiException(400, "Missing the required parameter 'licenseSecret' when calling activateInstanceV2");
+    }
+    // verify the required parameter 'releaseDate' is set
+    if (releaseDate == null) {
+      throw new ApiException(400, "Missing the required parameter 'releaseDate' when calling activateInstanceV2");
+    }
+    // verify the required parameter 'clusterId' is set
+    if (clusterId == null) {
+      throw new ApiException(400, "Missing the required parameter 'clusterId' when calling activateInstanceV2");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/v2/license/activateInstance";
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "licenseSecret";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("licenseSecret", licenseSecret));
+    localVarQueryParameterBaseName = "releaseDate";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("releaseDate", releaseDate));
+    localVarQueryParameterBaseName = "clusterId";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("clusterId", clusterId));
+    localVarQueryParameterBaseName = "protocolVersion";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("protocolVersion", protocolVersion));
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class ActivateInstanceV2Args {
+    @Nonnull
+    private String licenseSecret; //  (required)
+    @Nonnull
+    private String releaseDate; //  (required)
+    @Nonnull
+    private String clusterId; //  (required)
+    @Nullable
+    private String protocolVersion; //  (optional)
+    private ActivateInstanceV2Args(Builder builder) {
+      this.licenseSecret = builder.licenseSecret;
+      this.releaseDate = builder.releaseDate;
+      this.clusterId = builder.clusterId;
+      this.protocolVersion = builder.protocolVersion;
+    }
+    @Nonnull
+    public String licenseSecret() {
+      return licenseSecret;
+    }
+    @Nonnull
+    public String releaseDate() {
+      return releaseDate;
+    }
+    @Nonnull
+    public String clusterId() {
+      return clusterId;
+    }
+    @Nullable
+    public String protocolVersion() {
+      return protocolVersion;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private String licenseSecret;
+      private String releaseDate;
+      private String clusterId;
+      private String protocolVersion;
+      public Builder licenseSecret(@Nonnull String licenseSecret) {
+        this.licenseSecret = licenseSecret;
+        return this;
+      }
+      public Builder releaseDate(@Nonnull String releaseDate) {
+        this.releaseDate = releaseDate;
+        return this;
+      }
+      public Builder clusterId(@Nonnull String clusterId) {
+        this.clusterId = clusterId;
+        return this;
+      }
+      public Builder protocolVersion(@Nullable String protocolVersion) {
+        this.protocolVersion = protocolVersion;
+        return this;
+      }
+      public ActivateInstanceV2Args build() {
+        if (this.licenseSecret == null) {
+          throw new IllegalArgumentException("Required parameter 'licenseSecret' is not set for activateInstanceV2");
+        }
+        if (this.releaseDate == null) {
+          throw new IllegalArgumentException("Required parameter 'releaseDate' is not set for activateInstanceV2");
+        }
+        if (this.clusterId == null) {
+          throw new IllegalArgumentException("Required parameter 'clusterId' is not set for activateInstanceV2");
+        }
+        return new ActivateInstanceV2Args(this);
+      }
+    }
+  }
+
+  /**
    * Activate User
    * Checks the activation token and updates corresponding user password in the database. Now the user may start using his password to login. The response already contains the [JWT](https://jwt.io) activation and refresh tokens, to simplify the user activation flow and avoid asking user to input password again after activation. If token is valid, returns the object that contains [JWT](https://jwt.io/) access and refresh tokens. If token is not valid, returns &#39;400 Bad Request&#39;.
    * @param apiRequest {@link ActivateUserArgs}
@@ -2187,16 +2421,16 @@ public class ThingsboardApi {
    * Assign/Reassign Alarm (assignAlarm)
    * Assign the Alarm. Once assigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_ASSIGNED&#39; (or ALARM_REASSIGNED in case of assigning already assigned alarm) will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link AssignAlarmArgs}
-   * @return Alarm
+   * @return AlarmInfo
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public Alarm assignAlarm(AssignAlarmArgs apiRequest) throws ApiException {
+  public AlarmInfo assignAlarm(AssignAlarmArgs apiRequest) throws ApiException {
     @Nonnull
     String alarmId = apiRequest.alarmId();
     @Nonnull
     String assigneeId = apiRequest.assigneeId();
-    ApiResponse<Alarm> localVarResponse = assignAlarmWithHttpInfo(alarmId, assigneeId, null);
+    ApiResponse<AlarmInfo> localVarResponse = assignAlarmWithHttpInfo(alarmId, assigneeId, null);
     return localVarResponse.getData();
   }
 
@@ -2205,11 +2439,11 @@ public class ThingsboardApi {
    * Assign the Alarm. Once assigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_ASSIGNED&#39; (or ALARM_REASSIGNED in case of assigning already assigned alarm) will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link AssignAlarmArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Alarm&gt;
+   * @return ApiResponse&lt;AlarmInfo&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<Alarm> assignAlarmWithHttpInfo(AssignAlarmArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<AlarmInfo> assignAlarmWithHttpInfo(AssignAlarmArgs apiRequest, Map<String, String> headers) throws ApiException {
     String alarmId = apiRequest.alarmId();
     String assigneeId = apiRequest.assigneeId();
     return assignAlarmWithHttpInfo(alarmId, assigneeId, headers);
@@ -2220,7 +2454,7 @@ public class ThingsboardApi {
    * Assign the Alarm. Once assigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_ASSIGNED&#39; (or ALARM_REASSIGNED in case of assigning already assigned alarm) will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param alarmId A string value representing the alarm id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param assigneeId A string value representing the user id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @return Alarm
+   * @return AlarmInfo
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #assignAlarm(AssignAlarmArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -2229,8 +2463,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public Alarm assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId) throws ApiException {
-    ApiResponse<Alarm> localVarResponse = assignAlarmWithHttpInfo(alarmId, assigneeId, null);
+  public AlarmInfo assignAlarm(@Nonnull String alarmId, @Nonnull String assigneeId) throws ApiException {
+    ApiResponse<AlarmInfo> localVarResponse = assignAlarmWithHttpInfo(alarmId, assigneeId, null);
     return localVarResponse.getData();
   }
 
@@ -2240,7 +2474,7 @@ public class ThingsboardApi {
    * @param alarmId A string value representing the alarm id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param assigneeId A string value representing the user id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Alarm&gt;
+   * @return ApiResponse&lt;AlarmInfo&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #assignAlarm(AssignAlarmArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -2249,7 +2483,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<Alarm> assignAlarmWithHttpInfo(@Nonnull String alarmId, @Nonnull String assigneeId, Map<String, String> headers) throws ApiException {
+  public ApiResponse<AlarmInfo> assignAlarmWithHttpInfo(@Nonnull String alarmId, @Nonnull String assigneeId, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = assignAlarmRequestBuilder(alarmId, assigneeId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -2265,11 +2499,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<Alarm>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<AlarmInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        Alarm responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Alarm>() {});
-        return new ApiResponse<Alarm>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        AlarmInfo responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AlarmInfo>() {});
+        return new ApiResponse<AlarmInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -5166,7 +5400,9 @@ public class ThingsboardApi {
    * @param apiRequest {@link ChatArgs}
    * @return com.fasterxml.jackson.databind.JsonNode
    * @throws ApiException if fails to make API call
+   * @deprecated
    */
+  @Deprecated
   @SuppressWarnings({"deprecation", "removal"})
   public com.fasterxml.jackson.databind.JsonNode chat(ChatArgs apiRequest) throws ApiException {
     @Nonnull
@@ -5186,7 +5422,9 @@ public class ThingsboardApi {
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
    * @throws ApiException if fails to make API call
+   * @deprecated
    */
+  @Deprecated
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<com.fasterxml.jackson.databind.JsonNode> chatWithHttpInfo(ChatArgs apiRequest, Map<String, String> headers) throws ApiException {
     UUID solutionId = apiRequest.solutionId();
@@ -5662,6 +5900,157 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'body' is not set for checkInstance");
         }
         return new CheckInstanceArgs(this);
+      }
+    }
+  }
+
+  /**
+   * Check edge license (checkInstance)
+   * Checks license request (V1/V2) from edge service by forwarding request to license portal.
+   * @param apiRequest {@link CheckInstanceV2Args}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode checkInstanceV2(CheckInstanceV2Args apiRequest) throws ApiException {
+    @Nullable
+    Object body = apiRequest.body();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = checkInstanceV2WithHttpInfo(body, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Check edge license (checkInstance)
+   * Checks license request (V1/V2) from edge service by forwarding request to license portal.
+   * @param apiRequest {@link CheckInstanceV2Args}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> checkInstanceV2WithHttpInfo(CheckInstanceV2Args apiRequest, Map<String, String> headers) throws ApiException {
+    Object body = apiRequest.body();
+    return checkInstanceV2WithHttpInfo(body, headers);
+  }
+
+  /**
+   * Check edge license (checkInstance)
+   * Checks license request (V1/V2) from edge service by forwarding request to license portal.
+   * @param body  (required)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #checkInstanceV2(CheckInstanceV2Args)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode checkInstanceV2(@Nullable Object body) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = checkInstanceV2WithHttpInfo(body, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Check edge license (checkInstance)
+   * Checks license request (V1/V2) from edge service by forwarding request to license portal.
+   * @param body  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #checkInstanceV2(CheckInstanceV2Args)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> checkInstanceV2WithHttpInfo(@Nullable Object body, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = checkInstanceV2RequestBuilder(body, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("checkInstanceV2", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder checkInstanceV2RequestBuilder(@Nullable Object body, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(400, "Missing the required parameter 'body' when calling checkInstanceV2");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/v2/license/checkInstance";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(body);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class CheckInstanceV2Args {
+    @Nullable
+    private Object body; //  (required)
+    private CheckInstanceV2Args(Builder builder) {
+      this.body = builder.body;
+    }
+    @Nullable
+    public Object body() {
+      return body;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private Object body;
+      public Builder body(@Nullable Object body) {
+        this.body = body;
+        return this;
+      }
+      public CheckInstanceV2Args build() {
+        if (this.body == null) {
+          throw new IllegalArgumentException("Required parameter 'body' is not set for checkInstanceV2");
+        }
+        return new CheckInstanceV2Args(this);
       }
     }
   }
@@ -6585,18 +6974,18 @@ public class ThingsboardApi {
    * Claim device (claimDevice)
    * Claiming makes it possible to assign a device to the specific customer using device/server side claiming data (in the form of secret key).To make this happen you have to provide unique device name and optional claiming data (it is needed only for device-side claiming).Once device is claimed, the customer becomes its owner and customer users may access device data as well as control the device.  In order to enable claiming devices feature a system parameter security.claim.allowClaimingByDefault should be set to true, otherwise a server-side claimingAllowed attribute with the value true is obligatory for provisioned devices.  See official documentation for more details regarding claiming.  Available for users with &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;CLAIM_DEVICES&#39; permission for the entity (entities).
    * @param apiRequest {@link ClaimDeviceArgs}
-   * @return String
+   * @return ClaimResult
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public String claimDevice(ClaimDeviceArgs apiRequest) throws ApiException {
+  public ClaimResult claimDevice(ClaimDeviceArgs apiRequest) throws ApiException {
     @Nonnull
     String deviceName = apiRequest.deviceName();
     @Nullable
     String subCustomerId = apiRequest.subCustomerId();
     @Nullable
     ClaimRequest claimRequest = apiRequest.claimRequest();
-    ApiResponse<String> localVarResponse = claimDeviceWithHttpInfo(deviceName, subCustomerId, claimRequest, null);
+    ApiResponse<ClaimResult> localVarResponse = claimDeviceWithHttpInfo(deviceName, subCustomerId, claimRequest, null);
     return localVarResponse.getData();
   }
 
@@ -6605,11 +6994,11 @@ public class ThingsboardApi {
    * Claiming makes it possible to assign a device to the specific customer using device/server side claiming data (in the form of secret key).To make this happen you have to provide unique device name and optional claiming data (it is needed only for device-side claiming).Once device is claimed, the customer becomes its owner and customer users may access device data as well as control the device.  In order to enable claiming devices feature a system parameter security.claim.allowClaimingByDefault should be set to true, otherwise a server-side claimingAllowed attribute with the value true is obligatory for provisioned devices.  See official documentation for more details regarding claiming.  Available for users with &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;CLAIM_DEVICES&#39; permission for the entity (entities).
    * @param apiRequest {@link ClaimDeviceArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;String&gt;
+   * @return ApiResponse&lt;ClaimResult&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<String> claimDeviceWithHttpInfo(ClaimDeviceArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<ClaimResult> claimDeviceWithHttpInfo(ClaimDeviceArgs apiRequest, Map<String, String> headers) throws ApiException {
     String deviceName = apiRequest.deviceName();
     String subCustomerId = apiRequest.subCustomerId();
     ClaimRequest claimRequest = apiRequest.claimRequest();
@@ -6622,7 +7011,7 @@ public class ThingsboardApi {
    * @param deviceName Unique name of the device which is going to be claimed (required)
    * @param subCustomerId  (optional)
    * @param claimRequest  (optional)
-   * @return String
+   * @return ClaimResult
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #claimDevice(ClaimDeviceArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -6631,8 +7020,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public String claimDevice(@Nonnull String deviceName, @Nullable String subCustomerId, @Nullable ClaimRequest claimRequest) throws ApiException {
-    ApiResponse<String> localVarResponse = claimDeviceWithHttpInfo(deviceName, subCustomerId, claimRequest, null);
+  public ClaimResult claimDevice(@Nonnull String deviceName, @Nullable String subCustomerId, @Nullable ClaimRequest claimRequest) throws ApiException {
+    ApiResponse<ClaimResult> localVarResponse = claimDeviceWithHttpInfo(deviceName, subCustomerId, claimRequest, null);
     return localVarResponse.getData();
   }
 
@@ -6643,7 +7032,7 @@ public class ThingsboardApi {
    * @param subCustomerId  (optional)
    * @param claimRequest  (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;String&gt;
+   * @return ApiResponse&lt;ClaimResult&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #claimDevice(ClaimDeviceArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -6652,7 +7041,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<String> claimDeviceWithHttpInfo(@Nonnull String deviceName, @Nullable String subCustomerId, @Nullable ClaimRequest claimRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<ClaimResult> claimDeviceWithHttpInfo(@Nonnull String deviceName, @Nullable String subCustomerId, @Nullable ClaimRequest claimRequest, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = claimDeviceRequestBuilder(deviceName, subCustomerId, claimRequest, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -6668,11 +7057,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<ClaimResult>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
-        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        ClaimResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ClaimResult>() {});
+        return new ApiResponse<ClaimResult>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -9994,6 +10383,146 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'modelUuid' is not set for deleteAiModelById");
         }
         return new DeleteAiModelByIdArgs(this);
+      }
+    }
+  }
+
+  /**
+   * deleteAiResource
+   * 
+   * @param apiRequest {@link DeleteAiResourceArgs}
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public void deleteAiResource(DeleteAiResourceArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID resourceId = apiRequest.resourceId();
+    deleteAiResourceWithHttpInfo(resourceId, null);
+  }
+
+  /**
+   * deleteAiResource
+   * 
+   * @param apiRequest {@link DeleteAiResourceArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<Void> deleteAiResourceWithHttpInfo(DeleteAiResourceArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID resourceId = apiRequest.resourceId();
+    return deleteAiResourceWithHttpInfo(resourceId, headers);
+  }
+
+  /**
+   * deleteAiResource
+   * 
+   * @param resourceId  (required)
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #deleteAiResource(DeleteAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public void deleteAiResource(@Nonnull UUID resourceId) throws ApiException {
+    deleteAiResourceWithHttpInfo(resourceId, null);
+  }
+
+  /**
+   * deleteAiResource
+   * 
+   * @param resourceId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #deleteAiResource(DeleteAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<Void> deleteAiResourceWithHttpInfo(@Nonnull UUID resourceId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = deleteAiResourceRequestBuilder(resourceId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("deleteAiResource", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<Void>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder deleteAiResourceRequestBuilder(@Nonnull UUID resourceId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'resourceId' is set
+    if (resourceId == null) {
+      throw new ApiException(400, "Missing the required parameter 'resourceId' when calling deleteAiResource");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/resources/{resourceId}"
+        .replace("{resourceId}", ApiClient.urlEncode(resourceId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("DELETE", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class DeleteAiResourceArgs {
+    @Nonnull
+    private UUID resourceId; //  (required)
+    private DeleteAiResourceArgs(Builder builder) {
+      this.resourceId = builder.resourceId;
+    }
+    @Nonnull
+    public UUID resourceId() {
+      return resourceId;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID resourceId;
+      public Builder resourceId(@Nonnull UUID resourceId) {
+        this.resourceId = resourceId;
+        return this;
+      }
+      public DeleteAiResourceArgs build() {
+        if (this.resourceId == null) {
+          throw new IllegalArgumentException("Required parameter 'resourceId' is not set for deleteAiResource");
+        }
+        return new DeleteAiResourceArgs(this);
       }
     }
   }
@@ -19819,6 +20348,152 @@ public class ThingsboardApi {
   }
 
   /**
+   * downloadAiResource
+   * 
+   * @param apiRequest {@link DownloadAiResourceArgs}
+   * @return byte[]
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public byte[] downloadAiResource(DownloadAiResourceArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID resourceId = apiRequest.resourceId();
+    ApiResponse<byte[]> localVarResponse = downloadAiResourceWithHttpInfo(resourceId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * downloadAiResource
+   * 
+   * @param apiRequest {@link DownloadAiResourceArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;byte[]&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<byte[]> downloadAiResourceWithHttpInfo(DownloadAiResourceArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID resourceId = apiRequest.resourceId();
+    return downloadAiResourceWithHttpInfo(resourceId, headers);
+  }
+
+  /**
+   * downloadAiResource
+   * 
+   * @param resourceId  (required)
+   * @return byte[]
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #downloadAiResource(DownloadAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public byte[] downloadAiResource(@Nonnull UUID resourceId) throws ApiException {
+    ApiResponse<byte[]> localVarResponse = downloadAiResourceWithHttpInfo(resourceId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * downloadAiResource
+   * 
+   * @param resourceId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;byte[]&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #downloadAiResource(DownloadAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<byte[]> downloadAiResourceWithHttpInfo(@Nonnull UUID resourceId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = downloadAiResourceRequestBuilder(resourceId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("downloadAiResource", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<byte[]>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        byte[] responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<byte[]>() {});
+        return new ApiResponse<byte[]>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder downloadAiResourceRequestBuilder(@Nonnull UUID resourceId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'resourceId' is set
+    if (resourceId == null) {
+      throw new ApiException(400, "Missing the required parameter 'resourceId' when calling downloadAiResource");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/resources/{resourceId}"
+        .replace("{resourceId}", ApiClient.urlEncode(resourceId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class DownloadAiResourceArgs {
+    @Nonnull
+    private UUID resourceId; //  (required)
+    private DownloadAiResourceArgs(Builder builder) {
+      this.resourceId = builder.resourceId;
+    }
+    @Nonnull
+    public UUID resourceId() {
+      return resourceId;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID resourceId;
+      public Builder resourceId(@Nonnull UUID resourceId) {
+        this.resourceId = resourceId;
+        return this;
+      }
+      public DownloadAiResourceArgs build() {
+        if (this.resourceId == null) {
+          throw new IllegalArgumentException("Required parameter 'resourceId' is not set for downloadAiResource");
+        }
+        return new DownloadAiResourceArgs(this);
+      }
+    }
+  }
+
+  /**
    * Download Blob Entity By Id (downloadBlobEntity)
    * Download report file based on the provided Blob entity Id. Referencing non-existing Blob entity Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;READ&#39; permission for the entity (entities).
    * @param apiRequest {@link DownloadBlobEntityArgs}
@@ -20387,7 +21062,7 @@ public class ThingsboardApi {
     String localVarPath = "/api/device-connectivity/gateway-launch/{deviceId}/docker-compose/download"
         .replace("{deviceId}", ApiClient.urlEncode(deviceId.toString()));
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
-    localVarRequestBuilder.header("Accept", "application/octet-stream, application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
@@ -23012,7 +23687,7 @@ public class ThingsboardApi {
     String localVarPath = "/api/device-connectivity/{protocol}/certificate/download"
         .replace("{protocol}", ApiClient.urlEncode(protocol.toString()));
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
-    localVarRequestBuilder.header("Accept", "application/octet-stream, application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
@@ -23955,14 +24630,14 @@ public class ThingsboardApi {
    * Export integration as IoT Hub package
    * Returns a ZIP containing integration.json, uplink.json, optional downlink.json, and form.json. Sensitive fields are tokenized via @TemplateField annotations on the integration&#39;s runtime POJO.
    * @param apiRequest {@link ExportIntegrationPackageArgs}
-   * @return byte[]
+   * @return File
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public byte[] exportIntegrationPackage(ExportIntegrationPackageArgs apiRequest) throws ApiException {
+  public File exportIntegrationPackage(ExportIntegrationPackageArgs apiRequest) throws ApiException {
     @Nonnull
     String integrationId = apiRequest.integrationId();
-    ApiResponse<byte[]> localVarResponse = exportIntegrationPackageWithHttpInfo(integrationId, null);
+    ApiResponse<File> localVarResponse = exportIntegrationPackageWithHttpInfo(integrationId, null);
     return localVarResponse.getData();
   }
 
@@ -23971,11 +24646,11 @@ public class ThingsboardApi {
    * Returns a ZIP containing integration.json, uplink.json, optional downlink.json, and form.json. Sensitive fields are tokenized via @TemplateField annotations on the integration&#39;s runtime POJO.
    * @param apiRequest {@link ExportIntegrationPackageArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;byte[]&gt;
+   * @return ApiResponse&lt;File&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<byte[]> exportIntegrationPackageWithHttpInfo(ExportIntegrationPackageArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<File> exportIntegrationPackageWithHttpInfo(ExportIntegrationPackageArgs apiRequest, Map<String, String> headers) throws ApiException {
     String integrationId = apiRequest.integrationId();
     return exportIntegrationPackageWithHttpInfo(integrationId, headers);
   }
@@ -23984,7 +24659,7 @@ public class ThingsboardApi {
    * Export integration as IoT Hub package
    * Returns a ZIP containing integration.json, uplink.json, optional downlink.json, and form.json. Sensitive fields are tokenized via @TemplateField annotations on the integration&#39;s runtime POJO.
    * @param integrationId  (required)
-   * @return byte[]
+   * @return File
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #exportIntegrationPackage(ExportIntegrationPackageArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -23993,8 +24668,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public byte[] exportIntegrationPackage(@Nonnull String integrationId) throws ApiException {
-    ApiResponse<byte[]> localVarResponse = exportIntegrationPackageWithHttpInfo(integrationId, null);
+  public File exportIntegrationPackage(@Nonnull String integrationId) throws ApiException {
+    ApiResponse<File> localVarResponse = exportIntegrationPackageWithHttpInfo(integrationId, null);
     return localVarResponse.getData();
   }
 
@@ -24003,7 +24678,7 @@ public class ThingsboardApi {
    * Returns a ZIP containing integration.json, uplink.json, optional downlink.json, and form.json. Sensitive fields are tokenized via @TemplateField annotations on the integration&#39;s runtime POJO.
    * @param integrationId  (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;byte[]&gt;
+   * @return ApiResponse&lt;File&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #exportIntegrationPackage(ExportIntegrationPackageArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -24012,7 +24687,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<byte[]> exportIntegrationPackageWithHttpInfo(@Nonnull String integrationId, Map<String, String> headers) throws ApiException {
+  public ApiResponse<File> exportIntegrationPackageWithHttpInfo(@Nonnull String integrationId, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = exportIntegrationPackageRequestBuilder(integrationId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -24028,11 +24703,10 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<byte[]>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<File>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
-        String responseBody = new String(localVarResponseBody.readAllBytes());
-        byte[] responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<byte[]>() {});
-        return new ApiResponse<byte[]>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        File responseValue = downloadFileFromResponse(localVarResponse, localVarResponseBody);
+        return new ApiResponse<File>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -24056,7 +24730,7 @@ public class ThingsboardApi {
     String localVarPath = "/api/integration/{integrationId}/export-package"
         .replace("{integrationId}", ApiClient.urlEncode(integrationId.toString()));
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
-    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.header("Accept", "application/zip, application/json");
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
@@ -29240,7 +29914,7 @@ public class ThingsboardApi {
    * Get the Administration Settings object using key (getAdminSettings)
    * Get the Administration Settings object using specified string key. Referencing non-existing key will cause an error.  Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.  Security check is performed to verify that the user has &#39;READ&#39; permission for the &#39;ADMIN_SETTINGS&#39; (for &#39;SYS_ADMIN&#39; authority) or &#39;WHITE_LABELING&#39; (for &#39;TENANT_ADMIN&#39; authority) resource.
    * @param key A string value of the key (e.g. &#39;general&#39; or &#39;mail&#39;). (required)
-   * @param systemByDefault Use system settings if settings are not defined on tenant level. (optional, default to false)
+   * @param systemByDefault Deprecated, not used. (optional, default to false)
    * @return AdminSettings
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAdminSettings(GetAdminSettingsArgs)} instead.
@@ -29259,7 +29933,7 @@ public class ThingsboardApi {
    * Get the Administration Settings object using key (getAdminSettings)
    * Get the Administration Settings object using specified string key. Referencing non-existing key will cause an error.  Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.  Security check is performed to verify that the user has &#39;READ&#39; permission for the &#39;ADMIN_SETTINGS&#39; (for &#39;SYS_ADMIN&#39; authority) or &#39;WHITE_LABELING&#39; (for &#39;TENANT_ADMIN&#39; authority) resource.
    * @param key A string value of the key (e.g. &#39;general&#39; or &#39;mail&#39;). (required)
-   * @param systemByDefault Use system settings if settings are not defined on tenant level. (optional, default to false)
+   * @param systemByDefault Deprecated, not used. (optional, default to false)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AdminSettings&gt;
    * @throws ApiException if fails to make API call
@@ -29345,7 +30019,7 @@ public class ThingsboardApi {
     @Nonnull
     private String key; // A string value of the key (e.g. &#39;general&#39; or &#39;mail&#39;). (required)
     @Nullable
-    private Boolean systemByDefault; // Use system settings if settings are not defined on tenant level. (optional, default to false)
+    private Boolean systemByDefault; // Deprecated, not used. (optional, default to false)
     private GetAdminSettingsArgs(Builder builder) {
       this.key = builder.key;
       this.systemByDefault = builder.systemByDefault;
@@ -34950,6 +35624,248 @@ public class ThingsboardApi {
   }
 
   /**
+   * Get AI model infos (getAiModelInfos)
+   * Returns a page of AI model infos: AI models with the provider credentials removed, so &#39;configuration.providerConfig&#39; is always null. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;TENANT_ADMIN&#39; authority.
+   * @param apiRequest {@link GetAiModelInfosArgs}
+   * @return PageDataAiModelInfo
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public PageDataAiModelInfo getAiModelInfos(GetAiModelInfosArgs apiRequest) throws ApiException {
+    @Nonnull
+    Integer pageSize = apiRequest.pageSize();
+    @Nonnull
+    Integer page = apiRequest.page();
+    @Nullable
+    String textSearch = apiRequest.textSearch();
+    @Nullable
+    String sortProperty = apiRequest.sortProperty();
+    @Nullable
+    String sortOrder = apiRequest.sortOrder();
+    ApiResponse<PageDataAiModelInfo> localVarResponse = getAiModelInfosWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Get AI model infos (getAiModelInfos)
+   * Returns a page of AI model infos: AI models with the provider credentials removed, so &#39;configuration.providerConfig&#39; is always null. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;TENANT_ADMIN&#39; authority.
+   * @param apiRequest {@link GetAiModelInfosArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;PageDataAiModelInfo&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<PageDataAiModelInfo> getAiModelInfosWithHttpInfo(GetAiModelInfosArgs apiRequest, Map<String, String> headers) throws ApiException {
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
+    String textSearch = apiRequest.textSearch();
+    String sortProperty = apiRequest.sortProperty();
+    String sortOrder = apiRequest.sortOrder();
+    return getAiModelInfosWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, headers);
+  }
+
+  /**
+   * Get AI model infos (getAiModelInfos)
+   * Returns a page of AI model infos: AI models with the provider credentials removed, so &#39;configuration.providerConfig&#39; is always null. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;TENANT_ADMIN&#39; authority.
+   * @param pageSize Maximum amount of entities in a one page (required)
+   * @param page Sequence number of page starting from 0 (required)
+   * @param textSearch The case insensitive &#39;substring&#39; filter based on the AI model name, provider and model ID. (optional)
+   * @param sortProperty Property of entity to sort by (optional)
+   * @param sortOrder Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
+   * @return PageDataAiModelInfo
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #getAiModelInfos(GetAiModelInfosArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataAiModelInfo getAiModelInfos(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+    ApiResponse<PageDataAiModelInfo> localVarResponse = getAiModelInfosWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Get AI model infos (getAiModelInfos)
+   * Returns a page of AI model infos: AI models with the provider credentials removed, so &#39;configuration.providerConfig&#39; is always null. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;TENANT_ADMIN&#39; authority.
+   * @param pageSize Maximum amount of entities in a one page (required)
+   * @param page Sequence number of page starting from 0 (required)
+   * @param textSearch The case insensitive &#39;substring&#39; filter based on the AI model name, provider and model ID. (optional)
+   * @param sortProperty Property of entity to sort by (optional)
+   * @param sortOrder Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;PageDataAiModelInfo&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #getAiModelInfos(GetAiModelInfosArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataAiModelInfo> getAiModelInfosWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getAiModelInfosRequestBuilder(pageSize, page, textSearch, sortProperty, sortOrder, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getAiModelInfos", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<PageDataAiModelInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        PageDataAiModelInfo responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<PageDataAiModelInfo>() {});
+        return new ApiResponse<PageDataAiModelInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getAiModelInfosRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'pageSize' is set
+    if (pageSize == null) {
+      throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getAiModelInfos");
+    }
+    // verify the required parameter 'page' is set
+    if (page == null) {
+      throw new ApiException(400, "Missing the required parameter 'page' when calling getAiModelInfos");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/model/infos";
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "pageSize";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+    localVarQueryParameterBaseName = "page";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page", page));
+    localVarQueryParameterBaseName = "textSearch";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("textSearch", textSearch));
+    localVarQueryParameterBaseName = "sortProperty";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("sortProperty", sortProperty));
+    localVarQueryParameterBaseName = "sortOrder";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("sortOrder", sortOrder));
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class GetAiModelInfosArgs {
+    @Nonnull
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
+    @Nonnull
+    private Integer page; // Sequence number of page starting from 0 (required)
+    @Nullable
+    private String textSearch; // The case insensitive &#39;substring&#39; filter based on the AI model name, provider and model ID. (optional)
+    @Nullable
+    private String sortProperty; // Property of entity to sort by (optional)
+    @Nullable
+    private String sortOrder; // Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
+    private GetAiModelInfosArgs(Builder builder) {
+      this.pageSize = builder.pageSize;
+      this.page = builder.page;
+      this.textSearch = builder.textSearch;
+      this.sortProperty = builder.sortProperty;
+      this.sortOrder = builder.sortOrder;
+    }
+    @Nonnull
+    public Integer pageSize() {
+      return pageSize;
+    }
+    @Nonnull
+    public Integer page() {
+      return page;
+    }
+    @Nullable
+    public String textSearch() {
+      return textSearch;
+    }
+    @Nullable
+    public String sortProperty() {
+      return sortProperty;
+    }
+    @Nullable
+    public String sortOrder() {
+      return sortOrder;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private Integer pageSize;
+      private Integer page;
+      private String textSearch;
+      private String sortProperty;
+      private String sortOrder;
+      public Builder pageSize(@Nonnull Integer pageSize) {
+        this.pageSize = pageSize;
+        return this;
+      }
+      public Builder page(@Nonnull Integer page) {
+        this.page = page;
+        return this;
+      }
+      public Builder textSearch(@Nullable String textSearch) {
+        this.textSearch = textSearch;
+        return this;
+      }
+      public Builder sortProperty(@Nullable String sortProperty) {
+        this.sortProperty = sortProperty;
+        return this;
+      }
+      public Builder sortOrder(@Nullable String sortOrder) {
+        this.sortOrder = sortOrder;
+        return this;
+      }
+      public GetAiModelInfosArgs build() {
+        if (this.pageSize == null) {
+          throw new IllegalArgumentException("Required parameter 'pageSize' is not set for getAiModelInfos");
+        }
+        if (this.page == null) {
+          throw new IllegalArgumentException("Required parameter 'page' is not set for getAiModelInfos");
+        }
+        return new GetAiModelInfosArgs(this);
+      }
+    }
+  }
+
+  /**
    * Get AI models (getAiModels)
    * Returns a page of AI models. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param apiRequest {@link GetAiModelsArgs}
@@ -35189,6 +36105,76 @@ public class ThingsboardApi {
         return new GetAiModelsArgs(this);
       }
     }
+  }
+
+  /**
+   * getAiResourcesConfig
+   * 
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  public com.fasterxml.jackson.databind.JsonNode getAiResourcesConfig() throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = getAiResourcesConfigWithHttpInfo(null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * getAiResourcesConfig
+   * 
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> getAiResourcesConfigWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getAiResourcesConfigRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getAiResourcesConfig", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getAiResourcesConfigRequestBuilder(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/resources/config";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
   }
 
   /**
@@ -43654,9 +44640,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -43678,8 +44664,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataAsset> getAssetsByEntityGroupIdWithHttpInfo(GetAssetsByEntityGroupIdArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -43704,9 +44690,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataAsset getAssetsByEntityGroupId(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataAsset getAssetsByEntityGroupId(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataAsset> localVarResponse = getAssetsByEntityGroupIdWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get assets by Entity Group Id (getAssetsByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getAssetsByEntityGroupId(GetAssetsByEntityGroupIdArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataAsset getAssetsByEntityGroupId(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getAssetsByEntityGroupId(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get assets by Entity Group Id (getAssetsByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getAssetsByEntityGroupIdWithHttpInfo(GetAssetsByEntityGroupIdArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataAsset> getAssetsByEntityGroupIdWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getAssetsByEntityGroupIdWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -43728,7 +44734,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataAsset> getAssetsByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataAsset> getAssetsByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getAssetsByEntityGroupIdRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -43763,7 +44769,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getAssetsByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getAssetsByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getAssetsByEntityGroupId");
@@ -43819,9 +44825,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the asset name. (optional)
     @Nullable
@@ -43841,11 +44847,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -43865,8 +44871,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -43874,13 +44880,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -44072,16 +45094,16 @@ public class ThingsboardApi {
    * Get all attribute keys (getAttributeKeys)
    * Returns a set of unique attribute key names for the selected entity. The response will include merged key names set for all attribute scopes:   * SERVER_SCOPE - supported for all entity types;  * CLIENT_SCOPE - supported for devices;  * SHARED_SCOPE - supported for devices.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributeKeysArgs}
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<String> getAttributeKeys(GetAttributeKeysArgs apiRequest) throws ApiException {
+  public String getAttributeKeys(GetAttributeKeysArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
     String entityId = apiRequest.entityId();
-    ApiResponse<List<String>> localVarResponse = getAttributeKeysWithHttpInfo(entityType, entityId, null);
+    ApiResponse<String> localVarResponse = getAttributeKeysWithHttpInfo(entityType, entityId, null);
     return localVarResponse.getData();
   }
 
@@ -44090,11 +45112,11 @@ public class ThingsboardApi {
    * Returns a set of unique attribute key names for the selected entity. The response will include merged key names set for all attribute scopes:   * SERVER_SCOPE - supported for all entity types;  * CLIENT_SCOPE - supported for devices;  * SHARED_SCOPE - supported for devices.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributeKeysArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<String>> getAttributeKeysWithHttpInfo(GetAttributeKeysArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributeKeysWithHttpInfo(GetAttributeKeysArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     return getAttributeKeysWithHttpInfo(entityType, entityId, headers);
@@ -44105,7 +45127,7 @@ public class ThingsboardApi {
    * Returns a set of unique attribute key names for the selected entity. The response will include merged key names set for all attribute scopes:   * SERVER_SCOPE - supported for all entity types;  * CLIENT_SCOPE - supported for devices;  * SHARED_SCOPE - supported for devices.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributeKeys(GetAttributeKeysArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44114,8 +45136,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<String> getAttributeKeys(@Nonnull String entityType, @Nonnull String entityId) throws ApiException {
-    ApiResponse<List<String>> localVarResponse = getAttributeKeysWithHttpInfo(entityType, entityId, null);
+  public String getAttributeKeys(@Nonnull String entityType, @Nonnull String entityId) throws ApiException {
+    ApiResponse<String> localVarResponse = getAttributeKeysWithHttpInfo(entityType, entityId, null);
     return localVarResponse.getData();
   }
 
@@ -44125,7 +45147,7 @@ public class ThingsboardApi {
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributeKeys(GetAttributeKeysArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44134,7 +45156,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<String>> getAttributeKeysWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributeKeysWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getAttributeKeysRequestBuilder(entityType, entityId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -44150,11 +45172,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<String> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<String>>() {});
-        return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -44243,18 +45265,18 @@ public class ThingsboardApi {
    * Get all attribute keys by scope (getAttributeKeysByScope)
    * Returns a set of unique attribute key names for the selected entity and attributes scope:    * SERVER_SCOPE - supported for all entity types;  * CLIENT_SCOPE - supported for devices;  * SHARED_SCOPE - supported for devices.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributeKeysByScopeArgs}
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<String> getAttributeKeysByScope(GetAttributeKeysByScopeArgs apiRequest) throws ApiException {
+  public String getAttributeKeysByScope(GetAttributeKeysByScopeArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
     String entityId = apiRequest.entityId();
     @Nonnull
     String scope = apiRequest.scope();
-    ApiResponse<List<String>> localVarResponse = getAttributeKeysByScopeWithHttpInfo(entityType, entityId, scope, null);
+    ApiResponse<String> localVarResponse = getAttributeKeysByScopeWithHttpInfo(entityType, entityId, scope, null);
     return localVarResponse.getData();
   }
 
@@ -44263,11 +45285,11 @@ public class ThingsboardApi {
    * Returns a set of unique attribute key names for the selected entity and attributes scope:    * SERVER_SCOPE - supported for all entity types;  * CLIENT_SCOPE - supported for devices;  * SHARED_SCOPE - supported for devices.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributeKeysByScopeArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<String>> getAttributeKeysByScopeWithHttpInfo(GetAttributeKeysByScopeArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributeKeysByScopeWithHttpInfo(GetAttributeKeysByScopeArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     String scope = apiRequest.scope();
@@ -44280,7 +45302,7 @@ public class ThingsboardApi {
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param scope A string value representing the attributes scope. For example, &#39;SERVER_SCOPE&#39;. (required)
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributeKeysByScope(GetAttributeKeysByScopeArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44289,8 +45311,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<String> getAttributeKeysByScope(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope) throws ApiException {
-    ApiResponse<List<String>> localVarResponse = getAttributeKeysByScopeWithHttpInfo(entityType, entityId, scope, null);
+  public String getAttributeKeysByScope(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope) throws ApiException {
+    ApiResponse<String> localVarResponse = getAttributeKeysByScopeWithHttpInfo(entityType, entityId, scope, null);
     return localVarResponse.getData();
   }
 
@@ -44301,7 +45323,7 @@ public class ThingsboardApi {
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param scope A string value representing the attributes scope. For example, &#39;SERVER_SCOPE&#39;. (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributeKeysByScope(GetAttributeKeysByScopeArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44310,7 +45332,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<String>> getAttributeKeysByScopeWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributeKeysByScopeWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getAttributeKeysByScopeRequestBuilder(entityType, entityId, scope, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -44326,11 +45348,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<String> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<String>>() {});
-        return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -44439,11 +45461,11 @@ public class ThingsboardApi {
    * Get attributes (getAttributes)
    * Returns all attributes that belong to specified entity. Use optional &#39;keys&#39; parameter to return specific attributes.  Example of the result:   &#x60;&#x60;&#x60;json [   {\&quot;key\&quot;: \&quot;stringAttributeKey\&quot;, \&quot;value\&quot;: \&quot;value\&quot;, \&quot;lastUpdateTs\&quot;: 1609459200000},   {\&quot;key\&quot;: \&quot;booleanAttributeKey\&quot;, \&quot;value\&quot;: false, \&quot;lastUpdateTs\&quot;: 1609459200001},   {\&quot;key\&quot;: \&quot;doubleAttributeKey\&quot;, \&quot;value\&quot;: 42.2, \&quot;lastUpdateTs\&quot;: 1609459200002},   {\&quot;key\&quot;: \&quot;longKeyExample\&quot;, \&quot;value\&quot;: 73, \&quot;lastUpdateTs\&quot;: 1609459200003},   {\&quot;key\&quot;: \&quot;jsonKeyExample\&quot;,     \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },     \&quot;lastUpdateTs\&quot;: 1609459200004   } ] &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributesArgs}
-   * @return List&lt;AttributeData&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<AttributeData> getAttributes(GetAttributesArgs apiRequest) throws ApiException {
+  public String getAttributes(GetAttributesArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
@@ -44452,7 +45474,7 @@ public class ThingsboardApi {
     String keys = apiRequest.keys();
     @Nullable
     List<String> key = apiRequest.key();
-    ApiResponse<List<AttributeData>> localVarResponse = getAttributesWithHttpInfo(entityType, entityId, keys, key, null);
+    ApiResponse<String> localVarResponse = getAttributesWithHttpInfo(entityType, entityId, keys, key, null);
     return localVarResponse.getData();
   }
 
@@ -44461,11 +45483,11 @@ public class ThingsboardApi {
    * Returns all attributes that belong to specified entity. Use optional &#39;keys&#39; parameter to return specific attributes.  Example of the result:   &#x60;&#x60;&#x60;json [   {\&quot;key\&quot;: \&quot;stringAttributeKey\&quot;, \&quot;value\&quot;: \&quot;value\&quot;, \&quot;lastUpdateTs\&quot;: 1609459200000},   {\&quot;key\&quot;: \&quot;booleanAttributeKey\&quot;, \&quot;value\&quot;: false, \&quot;lastUpdateTs\&quot;: 1609459200001},   {\&quot;key\&quot;: \&quot;doubleAttributeKey\&quot;, \&quot;value\&quot;: 42.2, \&quot;lastUpdateTs\&quot;: 1609459200002},   {\&quot;key\&quot;: \&quot;longKeyExample\&quot;, \&quot;value\&quot;: 73, \&quot;lastUpdateTs\&quot;: 1609459200003},   {\&quot;key\&quot;: \&quot;jsonKeyExample\&quot;,     \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },     \&quot;lastUpdateTs\&quot;: 1609459200004   } ] &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributesArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;AttributeData&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<AttributeData>> getAttributesWithHttpInfo(GetAttributesArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributesWithHttpInfo(GetAttributesArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     String keys = apiRequest.keys();
@@ -44480,7 +45502,7 @@ public class ThingsboardApi {
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param keys A string value representing the comma-separated list of attributes keys. For example, &#39;active,inactivityAlarmTime&#39;. If attribute keys contain comma, duplicate &#39;key&#39; parameter for each key, for example &#39;?key&#x3D;my,key&amp;key&#x3D;my,second,key (optional)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
-   * @return List&lt;AttributeData&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributes(GetAttributesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44489,8 +45511,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<AttributeData> getAttributes(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable List<String> key) throws ApiException {
-    ApiResponse<List<AttributeData>> localVarResponse = getAttributesWithHttpInfo(entityType, entityId, keys, key, null);
+  public String getAttributes(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable List<String> key) throws ApiException {
+    ApiResponse<String> localVarResponse = getAttributesWithHttpInfo(entityType, entityId, keys, key, null);
     return localVarResponse.getData();
   }
 
@@ -44502,7 +45524,7 @@ public class ThingsboardApi {
    * @param keys A string value representing the comma-separated list of attributes keys. For example, &#39;active,inactivityAlarmTime&#39;. If attribute keys contain comma, duplicate &#39;key&#39; parameter for each key, for example &#39;?key&#x3D;my,key&amp;key&#x3D;my,second,key (optional)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;AttributeData&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributes(GetAttributesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44511,7 +45533,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<AttributeData>> getAttributesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getAttributesRequestBuilder(entityType, entityId, keys, key, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -44527,11 +45549,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<AttributeData>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<AttributeData> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<AttributeData>>() {});
-        return new ApiResponse<List<AttributeData>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -44660,11 +45682,11 @@ public class ThingsboardApi {
    * Get attributes by scope (getAttributesByScope)
    * Returns all attributes of a specified scope that belong to specified entity. List of possible attribute scopes depends on the entity type:    * SERVER_SCOPE - supported for all entity types;  * SHARED_SCOPE - supported for devices;  * CLIENT_SCOPE - supported for devices.   Use optional &#39;keys&#39; parameter to return specific attributes.  Example of the result:   &#x60;&#x60;&#x60;json [   {\&quot;key\&quot;: \&quot;stringAttributeKey\&quot;, \&quot;value\&quot;: \&quot;value\&quot;, \&quot;lastUpdateTs\&quot;: 1609459200000},   {\&quot;key\&quot;: \&quot;booleanAttributeKey\&quot;, \&quot;value\&quot;: false, \&quot;lastUpdateTs\&quot;: 1609459200001},   {\&quot;key\&quot;: \&quot;doubleAttributeKey\&quot;, \&quot;value\&quot;: 42.2, \&quot;lastUpdateTs\&quot;: 1609459200002},   {\&quot;key\&quot;: \&quot;longKeyExample\&quot;, \&quot;value\&quot;: 73, \&quot;lastUpdateTs\&quot;: 1609459200003},   {\&quot;key\&quot;: \&quot;jsonKeyExample\&quot;,     \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },     \&quot;lastUpdateTs\&quot;: 1609459200004   } ] &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributesByScopeArgs}
-   * @return List&lt;AttributeData&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<AttributeData> getAttributesByScope(GetAttributesByScopeArgs apiRequest) throws ApiException {
+  public String getAttributesByScope(GetAttributesByScopeArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
@@ -44675,7 +45697,7 @@ public class ThingsboardApi {
     String keys = apiRequest.keys();
     @Nullable
     List<String> key = apiRequest.key();
-    ApiResponse<List<AttributeData>> localVarResponse = getAttributesByScopeWithHttpInfo(entityType, entityId, scope, keys, key, null);
+    ApiResponse<String> localVarResponse = getAttributesByScopeWithHttpInfo(entityType, entityId, scope, keys, key, null);
     return localVarResponse.getData();
   }
 
@@ -44684,11 +45706,11 @@ public class ThingsboardApi {
    * Returns all attributes of a specified scope that belong to specified entity. List of possible attribute scopes depends on the entity type:    * SERVER_SCOPE - supported for all entity types;  * SHARED_SCOPE - supported for devices;  * CLIENT_SCOPE - supported for devices.   Use optional &#39;keys&#39; parameter to return specific attributes.  Example of the result:   &#x60;&#x60;&#x60;json [   {\&quot;key\&quot;: \&quot;stringAttributeKey\&quot;, \&quot;value\&quot;: \&quot;value\&quot;, \&quot;lastUpdateTs\&quot;: 1609459200000},   {\&quot;key\&quot;: \&quot;booleanAttributeKey\&quot;, \&quot;value\&quot;: false, \&quot;lastUpdateTs\&quot;: 1609459200001},   {\&quot;key\&quot;: \&quot;doubleAttributeKey\&quot;, \&quot;value\&quot;: 42.2, \&quot;lastUpdateTs\&quot;: 1609459200002},   {\&quot;key\&quot;: \&quot;longKeyExample\&quot;, \&quot;value\&quot;: 73, \&quot;lastUpdateTs\&quot;: 1609459200003},   {\&quot;key\&quot;: \&quot;jsonKeyExample\&quot;,     \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },     \&quot;lastUpdateTs\&quot;: 1609459200004   } ] &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetAttributesByScopeArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;AttributeData&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<AttributeData>> getAttributesByScopeWithHttpInfo(GetAttributesByScopeArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributesByScopeWithHttpInfo(GetAttributesByScopeArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     String scope = apiRequest.scope();
@@ -44705,7 +45727,7 @@ public class ThingsboardApi {
    * @param scope A string value representing the attributes scope. For example, &#39;SERVER_SCOPE&#39;. (required)
    * @param keys A string value representing the comma-separated list of attributes keys. For example, &#39;active,inactivityAlarmTime&#39;. If attribute keys contain comma, duplicate &#39;key&#39; parameter for each key, for example &#39;?key&#x3D;my,key&amp;key&#x3D;my,second,key (optional)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
-   * @return List&lt;AttributeData&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributesByScope(GetAttributesByScopeArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44714,8 +45736,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<AttributeData> getAttributesByScope(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, @Nullable String keys, @Nullable List<String> key) throws ApiException {
-    ApiResponse<List<AttributeData>> localVarResponse = getAttributesByScopeWithHttpInfo(entityType, entityId, scope, keys, key, null);
+  public String getAttributesByScope(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, @Nullable String keys, @Nullable List<String> key) throws ApiException {
+    ApiResponse<String> localVarResponse = getAttributesByScopeWithHttpInfo(entityType, entityId, scope, keys, key, null);
     return localVarResponse.getData();
   }
 
@@ -44728,7 +45750,7 @@ public class ThingsboardApi {
    * @param keys A string value representing the comma-separated list of attributes keys. For example, &#39;active,inactivityAlarmTime&#39;. If attribute keys contain comma, duplicate &#39;key&#39; parameter for each key, for example &#39;?key&#x3D;my,key&amp;key&#x3D;my,second,key (optional)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;AttributeData&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getAttributesByScope(GetAttributesByScopeArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -44737,7 +45759,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<AttributeData>> getAttributesByScopeWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, @Nullable String keys, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getAttributesByScopeWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull String scope, @Nullable String keys, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getAttributesByScopeRequestBuilder(entityType, entityId, scope, keys, key, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -44753,11 +45775,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<AttributeData>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<AttributeData> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<AttributeData>>() {});
-        return new ApiResponse<List<AttributeData>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -50225,9 +51247,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataConverter getConverters(GetConvertersArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     @Nullable
@@ -50252,8 +51274,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataConverter> getConvertersWithHttpInfo(GetConvertersArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -50281,9 +51303,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataConverter getConverters(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType) throws ApiException {
+  public PageDataConverter getConverters(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType) throws ApiException {
     ApiResponse<PageDataConverter> localVarResponse = getConvertersWithHttpInfo(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, integrationType, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Converters (getConverters)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getConverters(GetConvertersArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataConverter getConverters(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder, IntegrationType integrationType) throws ApiException {
+    return getConverters(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder, integrationType);
+  }
+
+  /**
+   * Get Converters (getConverters)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getConvertersWithHttpInfo(GetConvertersArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataConverter> getConvertersWithHttpInfo(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder, IntegrationType integrationType, Map<String, String> headers) throws ApiException {
+    return getConvertersWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder, integrationType, headers);
   }
 
   /**
@@ -50306,7 +51348,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataConverter> getConvertersWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataConverter> getConvertersWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getConvertersRequestBuilder(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, integrationType, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -50341,7 +51383,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getConvertersRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getConvertersRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, @Nullable IntegrationType integrationType, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getConverters");
@@ -50394,9 +51436,9 @@ public class ThingsboardApi {
 
   public static final class GetConvertersArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private Boolean isEdgeTemplate; // Fetch edge template converters (optional, default to false)
     @Nullable
@@ -50417,11 +51459,11 @@ public class ThingsboardApi {
       this.integrationType = builder.integrationType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -50448,20 +51490,36 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private Boolean isEdgeTemplate;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
       private IntegrationType integrationType;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder isEdgeTemplate(@Nullable Boolean isEdgeTemplate) {
         this.isEdgeTemplate = isEdgeTemplate;
@@ -56767,9 +57825,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -56791,8 +57849,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataCustomer> getCustomersByEntityGroupIdWithHttpInfo(GetCustomersByEntityGroupIdArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -56817,9 +57875,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataCustomer getCustomersByEntityGroupId(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataCustomer getCustomersByEntityGroupId(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataCustomer> localVarResponse = getCustomersByEntityGroupIdWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get customers by Entity Group Id (getCustomersByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getCustomersByEntityGroupId(GetCustomersByEntityGroupIdArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataCustomer getCustomersByEntityGroupId(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getCustomersByEntityGroupId(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get customers by Entity Group Id (getCustomersByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getCustomersByEntityGroupIdWithHttpInfo(GetCustomersByEntityGroupIdArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataCustomer> getCustomersByEntityGroupIdWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getCustomersByEntityGroupIdWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -56841,7 +57919,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataCustomer> getCustomersByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataCustomer> getCustomersByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getCustomersByEntityGroupIdRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -56876,7 +57954,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getCustomersByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getCustomersByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getCustomersByEntityGroupId");
@@ -56932,9 +58010,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the customer title. (optional)
     @Nullable
@@ -56954,11 +58032,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -56978,8 +58056,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -56987,13 +58065,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -60189,9 +61283,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -60213,8 +61307,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataDevice> getDevicesByEntityGroupIdWithHttpInfo(GetDevicesByEntityGroupIdArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -60239,9 +61333,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataDevice getDevicesByEntityGroupId(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataDevice getDevicesByEntityGroupId(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataDevice> localVarResponse = getDevicesByEntityGroupIdWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get devices by Entity Group Id (getDevicesByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getDevicesByEntityGroupId(GetDevicesByEntityGroupIdArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataDevice getDevicesByEntityGroupId(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getDevicesByEntityGroupId(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get devices by Entity Group Id (getDevicesByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getDevicesByEntityGroupIdWithHttpInfo(GetDevicesByEntityGroupIdArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataDevice> getDevicesByEntityGroupIdWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getDevicesByEntityGroupIdWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -60263,7 +61377,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataDevice> getDevicesByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataDevice> getDevicesByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getDevicesByEntityGroupIdRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -60298,7 +61412,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getDevicesByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getDevicesByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getDevicesByEntityGroupId");
@@ -60354,9 +61468,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the device name. (optional)
     @Nullable
@@ -60376,11 +61490,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -60400,8 +61514,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -60409,13 +61523,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -61760,9 +62890,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -61785,8 +62915,8 @@ public class ThingsboardApi {
   public ApiResponse<PageDataEntityGroupInfo> getEdgeEntityGroupsWithHttpInfo(GetEdgeEntityGroupsArgs apiRequest, Map<String, String> headers) throws ApiException {
     String edgeId = apiRequest.edgeId();
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -61812,9 +62942,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityGroupInfo getEdgeEntityGroups(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityGroupInfo getEdgeEntityGroups(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityGroupInfo> localVarResponse = getEdgeEntityGroupsWithHttpInfo(edgeId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Edge Entity Groups by entity type (getEdgeEntityGroups)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgeEntityGroups(GetEdgeEntityGroupsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityGroupInfo getEdgeEntityGroups(String edgeId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEdgeEntityGroups(edgeId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Edge Entity Groups by entity type (getEdgeEntityGroups)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgeEntityGroupsWithHttpInfo(GetEdgeEntityGroupsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityGroupInfo> getEdgeEntityGroupsWithHttpInfo(String edgeId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEdgeEntityGroupsWithHttpInfo(edgeId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -61837,7 +62987,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityGroupInfo> getEdgeEntityGroupsWithHttpInfo(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityGroupInfo> getEdgeEntityGroupsWithHttpInfo(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEdgeEntityGroupsRequestBuilder(edgeId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -61872,7 +63022,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEdgeEntityGroupsRequestBuilder(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEdgeEntityGroupsRequestBuilder(@Nonnull String edgeId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'edgeId' is set
     if (edgeId == null) {
       throw new ApiException(400, "Missing the required parameter 'edgeId' when calling getEdgeEntityGroups");
@@ -61935,9 +63085,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // EntityGroup type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -61962,11 +63112,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -61987,8 +63137,8 @@ public class ThingsboardApi {
     public static class Builder {
       private String edgeId;
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -62000,13 +63150,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -63632,9 +64798,9 @@ public class ThingsboardApi {
     @Nonnull
     String edgeId = apiRequest.edgeId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -63656,8 +64822,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataSchedulerEventInfo> getEdgeSchedulerEventsWithHttpInfo(GetEdgeSchedulerEventsArgs apiRequest, Map<String, String> headers) throws ApiException {
     String edgeId = apiRequest.edgeId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -63682,9 +64848,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataSchedulerEventInfo getEdgeSchedulerEvents(@Nonnull String edgeId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataSchedulerEventInfo getEdgeSchedulerEvents(@Nonnull String edgeId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataSchedulerEventInfo> localVarResponse = getEdgeSchedulerEventsWithHttpInfo(edgeId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Edge Scheduler Events (getEdgeSchedulerEvents)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgeSchedulerEvents(GetEdgeSchedulerEventsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataSchedulerEventInfo getEdgeSchedulerEvents(String edgeId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEdgeSchedulerEvents(edgeId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Edge Scheduler Events (getEdgeSchedulerEvents)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgeSchedulerEventsWithHttpInfo(GetEdgeSchedulerEventsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataSchedulerEventInfo> getEdgeSchedulerEventsWithHttpInfo(String edgeId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEdgeSchedulerEventsWithHttpInfo(edgeId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -63706,7 +64892,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataSchedulerEventInfo> getEdgeSchedulerEventsWithHttpInfo(@Nonnull String edgeId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataSchedulerEventInfo> getEdgeSchedulerEventsWithHttpInfo(@Nonnull String edgeId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEdgeSchedulerEventsRequestBuilder(edgeId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -63741,7 +64927,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEdgeSchedulerEventsRequestBuilder(@Nonnull String edgeId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEdgeSchedulerEventsRequestBuilder(@Nonnull String edgeId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'edgeId' is set
     if (edgeId == null) {
       throw new ApiException(400, "Missing the required parameter 'edgeId' when calling getEdgeSchedulerEvents");
@@ -63797,9 +64983,9 @@ public class ThingsboardApi {
     @Nonnull
     private String edgeId; // A string value representing the edge id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the scheduler event name. (optional)
     @Nullable
@@ -63819,11 +65005,11 @@ public class ThingsboardApi {
       return edgeId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -63843,8 +65029,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String edgeId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -63852,13 +65038,29 @@ public class ThingsboardApi {
         this.edgeId = edgeId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -64382,9 +65584,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -64406,8 +65608,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEdge> getEdgesByEntityGroupIdWithHttpInfo(GetEdgesByEntityGroupIdArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -64432,9 +65634,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEdge getEdgesByEntityGroupId(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEdge getEdgesByEntityGroupId(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEdge> localVarResponse = getEdgesByEntityGroupIdWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get edges by Entity Group Id (getEdgesByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgesByEntityGroupId(GetEdgesByEntityGroupIdArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEdge getEdgesByEntityGroupId(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEdgesByEntityGroupId(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get edges by Entity Group Id (getEdgesByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEdgesByEntityGroupIdWithHttpInfo(GetEdgesByEntityGroupIdArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEdge> getEdgesByEntityGroupIdWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEdgesByEntityGroupIdWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -64456,7 +65678,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEdge> getEdgesByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEdge> getEdgesByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEdgesByEntityGroupIdRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -64491,7 +65713,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEdgesByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEdgesByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getEdgesByEntityGroupId");
@@ -64547,9 +65769,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the edge name. (optional)
     @Nullable
@@ -64569,11 +65791,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -64593,8 +65815,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -64602,13 +65824,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -64719,9 +65957,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -64743,8 +65981,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataShortEntityView> getEntitiesWithHttpInfo(GetEntitiesArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -64769,9 +66007,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataShortEntityView getEntities(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataShortEntityView getEntities(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataShortEntityView> localVarResponse = getEntitiesWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Group Entities (getEntities)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntities(GetEntitiesArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataShortEntityView getEntities(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntities(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Group Entities (getEntities)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntitiesWithHttpInfo(GetEntitiesArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataShortEntityView> getEntitiesWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntitiesWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -64793,7 +66051,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataShortEntityView> getEntitiesWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataShortEntityView> getEntitiesWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntitiesRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -64828,7 +66086,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntitiesRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntitiesRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getEntities");
@@ -64884,9 +66142,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -64906,11 +66164,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -64930,8 +66188,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -64939,13 +66197,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -66085,9 +67359,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -66111,8 +67385,8 @@ public class ThingsboardApi {
     String ownerType = apiRequest.ownerType();
     String ownerId = apiRequest.ownerId();
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -66139,9 +67413,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityInfo getEntityGroupEntityInfosByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityInfo getEntityGroupEntityInfosByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityInfo> localVarResponse = getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Group Entity Infos by owner and entity type and page link (getEntityGroupEntityInfosByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosByOwnerAndTypeAndPageLink(GetEntityGroupEntityInfosByOwnerAndTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityInfo getEntityGroupEntityInfosByOwnerAndTypeAndPageLink(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupEntityInfosByOwnerAndTypeAndPageLink(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Group Entity Infos by owner and entity type and page link (getEntityGroupEntityInfosByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(GetEntityGroupEntityInfosByOwnerAndTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -66165,7 +67459,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkRequestBuilder(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -66200,7 +67494,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupEntityInfosByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'ownerType' is set
     if (ownerType == null) {
       throw new ApiException(400, "Missing the required parameter 'ownerType' when calling getEntityGroupEntityInfosByOwnerAndTypeAndPageLink");
@@ -66270,9 +67564,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -66302,11 +67596,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -66328,8 +67622,8 @@ public class ThingsboardApi {
       private String ownerType;
       private String ownerId;
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -66345,13 +67639,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -66398,9 +67708,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     Boolean includeShared = apiRequest.includeShared();
     @Nullable
@@ -66424,8 +67734,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(GetEntityGroupEntityInfosByTypeAndPageLinkArgs apiRequest, Map<String, String> headers) throws ApiException {
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     Boolean includeShared = apiRequest.includeShared();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -66452,9 +67762,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityInfo getEntityGroupEntityInfosByTypeAndPageLink(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityInfo getEntityGroupEntityInfosByTypeAndPageLink(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityInfo> localVarResponse = getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(groupType, pageSize, page, includeShared, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Group Entity Infos by entity type and page link (getEntityGroupEntityInfosByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosByTypeAndPageLink(GetEntityGroupEntityInfosByTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityInfo getEntityGroupEntityInfosByTypeAndPageLink(String groupType, String pageSize, String page, Boolean includeShared, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupEntityInfosByTypeAndPageLink(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), includeShared, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Group Entity Infos by entity type and page link (getEntityGroupEntityInfosByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(GetEntityGroupEntityInfosByTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(String groupType, String pageSize, String page, Boolean includeShared, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), includeShared, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -66477,7 +67807,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(groupType, pageSize, page, includeShared, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -66512,7 +67842,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'groupType' is set
     if (groupType == null) {
       throw new ApiException(400, "Missing the required parameter 'groupType' when calling getEntityGroupEntityInfosByTypeAndPageLink");
@@ -66570,9 +67900,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private Boolean includeShared; // Whether to include shared entity groups. (optional)
     @Nullable
@@ -66595,11 +67925,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -66623,8 +67953,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private Boolean includeShared;
       private String textSearch;
       private String sortProperty;
@@ -66633,13 +67963,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder includeShared(@Nullable Boolean includeShared) {
         this.includeShared = includeShared;
@@ -66688,9 +68034,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -66714,8 +68060,8 @@ public class ThingsboardApi {
     String ownerType = apiRequest.ownerType();
     String ownerId = apiRequest.ownerId();
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -66742,9 +68088,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityInfo getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityInfo getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityInfo> localVarResponse = getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Group Entity Infos for all owners starting from specified than ending with owner of current user (getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink(GetEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityInfo getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Group Entity Infos for all owners starting from specified than ending with owner of current user (getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(GetEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -66768,7 +68134,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityInfo> getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -66803,7 +68169,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'ownerType' is set
     if (ownerType == null) {
       throw new ApiException(400, "Missing the required parameter 'ownerType' when calling getEntityGroupEntityInfosHierarchyByOwnerAndTypeAndPageLink");
@@ -66873,9 +68239,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -66905,11 +68271,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -66931,8 +68297,8 @@ public class ThingsboardApi {
       private String ownerType;
       private String ownerId;
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -66948,13 +68314,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -67310,9 +68692,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -67336,8 +68718,8 @@ public class ThingsboardApi {
     String ownerType = apiRequest.ownerType();
     String ownerId = apiRequest.ownerId();
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -67364,9 +68746,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityGroupInfo getEntityGroupsByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityGroupInfo getEntityGroupsByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityGroupInfo> localVarResponse = getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Groups by owner and entity type and page link (getEntityGroupsByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsByOwnerAndTypeAndPageLink(GetEntityGroupsByOwnerAndTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityGroupInfo getEntityGroupsByOwnerAndTypeAndPageLink(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupsByOwnerAndTypeAndPageLink(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Groups by owner and entity type and page link (getEntityGroupsByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(GetEntityGroupsByOwnerAndTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -67390,7 +68792,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupsByOwnerAndTypeAndPageLinkRequestBuilder(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -67425,7 +68827,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupsByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupsByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'ownerType' is set
     if (ownerType == null) {
       throw new ApiException(400, "Missing the required parameter 'ownerType' when calling getEntityGroupsByOwnerAndTypeAndPageLink");
@@ -67495,9 +68897,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -67527,11 +68929,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -67553,8 +68955,8 @@ public class ThingsboardApi {
       private String ownerType;
       private String ownerId;
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -67570,13 +68972,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -67623,9 +69041,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     Boolean includeShared = apiRequest.includeShared();
     @Nullable
@@ -67649,8 +69067,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByTypeAndPageLinkWithHttpInfo(GetEntityGroupsByTypeAndPageLinkArgs apiRequest, Map<String, String> headers) throws ApiException {
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     Boolean includeShared = apiRequest.includeShared();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -67677,9 +69095,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityGroupInfo getEntityGroupsByTypeAndPageLink(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityGroupInfo getEntityGroupsByTypeAndPageLink(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityGroupInfo> localVarResponse = getEntityGroupsByTypeAndPageLinkWithHttpInfo(groupType, pageSize, page, includeShared, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Groups by entity type and page link (getEntityGroupsByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsByTypeAndPageLink(GetEntityGroupsByTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityGroupInfo getEntityGroupsByTypeAndPageLink(String groupType, String pageSize, String page, Boolean includeShared, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupsByTypeAndPageLink(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), includeShared, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Groups by entity type and page link (getEntityGroupsByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsByTypeAndPageLinkWithHttpInfo(GetEntityGroupsByTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByTypeAndPageLinkWithHttpInfo(String groupType, String pageSize, String page, Boolean includeShared, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupsByTypeAndPageLinkWithHttpInfo(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), includeShared, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -67702,7 +69140,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupsByTypeAndPageLinkRequestBuilder(groupType, pageSize, page, includeShared, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -67737,7 +69175,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupsByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupsByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean includeShared, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'groupType' is set
     if (groupType == null) {
       throw new ApiException(400, "Missing the required parameter 'groupType' when calling getEntityGroupsByTypeAndPageLink");
@@ -67795,9 +69233,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private Boolean includeShared; // Whether to include shared entity groups. (optional)
     @Nullable
@@ -67820,11 +69258,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -67848,8 +69286,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private Boolean includeShared;
       private String textSearch;
       private String sortProperty;
@@ -67858,13 +69296,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder includeShared(@Nullable Boolean includeShared) {
         this.includeShared = includeShared;
@@ -68084,9 +69538,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -68110,8 +69564,8 @@ public class ThingsboardApi {
     String ownerType = apiRequest.ownerType();
     String ownerId = apiRequest.ownerId();
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -68138,9 +69592,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityGroupInfo getEntityGroupsHierarchyByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityGroupInfo getEntityGroupsHierarchyByOwnerAndTypeAndPageLink(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityGroupInfo> localVarResponse = getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Groups for all owners starting from specified than ending with owner of current user (getEntityGroupsHierarchyByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsHierarchyByOwnerAndTypeAndPageLink(GetEntityGroupsHierarchyByOwnerAndTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityGroupInfo getEntityGroupsHierarchyByOwnerAndTypeAndPageLink(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityGroupsHierarchyByOwnerAndTypeAndPageLink(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Groups for all owners starting from specified than ending with owner of current user (getEntityGroupsHierarchyByOwnerAndTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(GetEntityGroupsHierarchyByOwnerAndTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(String ownerType, String ownerId, String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(ownerType, ownerId, groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -68164,7 +69638,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityGroupInfo> getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkWithHttpInfo(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(ownerType, ownerId, groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -68199,7 +69673,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityGroupsHierarchyByOwnerAndTypeAndPageLinkRequestBuilder(@Nonnull String ownerType, @Nonnull String ownerId, @Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'ownerType' is set
     if (ownerType == null) {
       throw new ApiException(400, "Missing the required parameter 'ownerType' when calling getEntityGroupsHierarchyByOwnerAndTypeAndPageLink");
@@ -68269,9 +69743,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -68301,11 +69775,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -68327,8 +69801,8 @@ public class ThingsboardApi {
       private String ownerType;
       private String ownerId;
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -68344,13 +69818,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -68759,9 +70249,9 @@ public class ThingsboardApi {
     @Nonnull
     String entityGroupId = apiRequest.entityGroupId();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -68783,8 +70273,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityView> getEntityViewsByEntityGroupIdWithHttpInfo(GetEntityViewsByEntityGroupIdArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityGroupId = apiRequest.entityGroupId();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -68809,9 +70299,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityView getEntityViewsByEntityGroupId(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityView getEntityViewsByEntityGroupId(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityView> localVarResponse = getEntityViewsByEntityGroupIdWithHttpInfo(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get entity views by Entity Group Id (getEntityViewsByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityViewsByEntityGroupId(GetEntityViewsByEntityGroupIdArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityView getEntityViewsByEntityGroupId(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getEntityViewsByEntityGroupId(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get entity views by Entity Group Id (getEntityViewsByEntityGroupId)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getEntityViewsByEntityGroupIdWithHttpInfo(GetEntityViewsByEntityGroupIdArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityView> getEntityViewsByEntityGroupIdWithHttpInfo(String entityGroupId, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getEntityViewsByEntityGroupIdWithHttpInfo(entityGroupId, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -68833,7 +70343,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityView> getEntityViewsByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityView> getEntityViewsByEntityGroupIdWithHttpInfo(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getEntityViewsByEntityGroupIdRequestBuilder(entityGroupId, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -68868,7 +70378,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getEntityViewsByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEntityViewsByEntityGroupIdRequestBuilder(@Nonnull String entityGroupId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityGroupId' is set
     if (entityGroupId == null) {
       throw new ApiException(400, "Missing the required parameter 'entityGroupId' when calling getEntityViewsByEntityGroupId");
@@ -68924,9 +70434,9 @@ public class ThingsboardApi {
     @Nonnull
     private String entityGroupId; // A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the entity view name. (optional)
     @Nullable
@@ -68946,11 +70456,11 @@ public class ThingsboardApi {
       return entityGroupId;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -68970,8 +70480,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String entityGroupId;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -68979,13 +70489,29 @@ public class ThingsboardApi {
         this.entityGroupId = entityGroupId;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -72203,6 +73729,152 @@ public class ThingsboardApi {
   }
 
   /**
+   * getInstallProgress
+   * 
+   * @param apiRequest {@link GetInstallProgressArgs}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode getInstallProgress(GetInstallProgressArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID solutionId = apiRequest.solutionId();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = getInstallProgressWithHttpInfo(solutionId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * getInstallProgress
+   * 
+   * @param apiRequest {@link GetInstallProgressArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> getInstallProgressWithHttpInfo(GetInstallProgressArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID solutionId = apiRequest.solutionId();
+    return getInstallProgressWithHttpInfo(solutionId, headers);
+  }
+
+  /**
+   * getInstallProgress
+   * 
+   * @param solutionId  (required)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #getInstallProgress(GetInstallProgressArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode getInstallProgress(@Nonnull UUID solutionId) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = getInstallProgressWithHttpInfo(solutionId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * getInstallProgress
+   * 
+   * @param solutionId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #getInstallProgress(GetInstallProgressArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> getInstallProgressWithHttpInfo(@Nonnull UUID solutionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getInstallProgressRequestBuilder(solutionId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getInstallProgress", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getInstallProgressRequestBuilder(@Nonnull UUID solutionId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'solutionId' is set
+    if (solutionId == null) {
+      throw new ApiException(400, "Missing the required parameter 'solutionId' when calling getInstallProgress");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/solution/{solutionId}/progress"
+        .replace("{solutionId}", ApiClient.urlEncode(solutionId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class GetInstallProgressArgs {
+    @Nonnull
+    private UUID solutionId; //  (required)
+    private GetInstallProgressArgs(Builder builder) {
+      this.solutionId = builder.solutionId;
+    }
+    @Nonnull
+    public UUID solutionId() {
+      return solutionId;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID solutionId;
+      public Builder solutionId(@Nonnull UUID solutionId) {
+        this.solutionId = solutionId;
+        return this;
+      }
+      public GetInstallProgressArgs build() {
+        if (this.solutionId == null) {
+          throw new IllegalArgumentException("Required parameter 'solutionId' is not set for getInstallProgress");
+        }
+        return new GetInstallProgressArgs(this);
+      }
+    }
+  }
+
+  /**
    * Get Integration (getIntegrationById)
    * Fetch the Integration object based on the provided Integration Id. The server checks that the integration is owned by the same tenant.    Security check is performed to verify that the user has &#39;READ&#39; permission for the entity (entities).
    * @param apiRequest {@link GetIntegrationByIdArgs}
@@ -72504,9 +74176,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataIntegrationInfo getIntegrationInfos(GetIntegrationInfosArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     @Nullable
@@ -72529,8 +74201,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataIntegrationInfo> getIntegrationInfosWithHttpInfo(GetIntegrationInfosArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -72556,9 +74228,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataIntegrationInfo getIntegrationInfos(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataIntegrationInfo getIntegrationInfos(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataIntegrationInfo> localVarResponse = getIntegrationInfosWithHttpInfo(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Integration Infos (getIntegrationInfos)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getIntegrationInfos(GetIntegrationInfosArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataIntegrationInfo getIntegrationInfos(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getIntegrationInfos(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Integration Infos (getIntegrationInfos)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getIntegrationInfosWithHttpInfo(GetIntegrationInfosArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataIntegrationInfo> getIntegrationInfosWithHttpInfo(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getIntegrationInfosWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -72580,7 +74272,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataIntegrationInfo> getIntegrationInfosWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataIntegrationInfo> getIntegrationInfosWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getIntegrationInfosRequestBuilder(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -72615,7 +74307,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getIntegrationInfosRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getIntegrationInfosRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getIntegrationInfos");
@@ -72666,9 +74358,9 @@ public class ThingsboardApi {
 
   public static final class GetIntegrationInfosArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private Boolean isEdgeTemplate; // Fetch edge template integrations (optional, default to false)
     @Nullable
@@ -72686,11 +74378,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -72713,19 +74405,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private Boolean isEdgeTemplate;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder isEdgeTemplate(@Nullable Boolean isEdgeTemplate) {
         this.isEdgeTemplate = isEdgeTemplate;
@@ -72765,9 +74473,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataIntegration getIntegrations(GetIntegrationsArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     @Nullable
@@ -72790,8 +74498,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataIntegration> getIntegrationsWithHttpInfo(GetIntegrationsArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     Boolean isEdgeTemplate = apiRequest.isEdgeTemplate();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -72817,9 +74525,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataIntegration getIntegrations(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataIntegration getIntegrations(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataIntegration> localVarResponse = getIntegrationsWithHttpInfo(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Integrations (getIntegrations)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getIntegrations(GetIntegrationsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataIntegration getIntegrations(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getIntegrations(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Integrations (getIntegrations)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getIntegrationsWithHttpInfo(GetIntegrationsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataIntegration> getIntegrationsWithHttpInfo(String pageSize, String page, Boolean isEdgeTemplate, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getIntegrationsWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), isEdgeTemplate, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -72841,7 +74569,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataIntegration> getIntegrationsWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataIntegration> getIntegrationsWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getIntegrationsRequestBuilder(pageSize, page, isEdgeTemplate, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -72876,7 +74604,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getIntegrationsRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getIntegrationsRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable Boolean isEdgeTemplate, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getIntegrations");
@@ -72927,9 +74655,9 @@ public class ThingsboardApi {
 
   public static final class GetIntegrationsArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private Boolean isEdgeTemplate; // Fetch edge template integrations (optional, default to false)
     @Nullable
@@ -72947,11 +74675,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -72974,19 +74702,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private Boolean isEdgeTemplate;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder isEdgeTemplate(@Nullable Boolean isEdgeTemplate) {
         this.isEdgeTemplate = isEdgeTemplate;
@@ -74950,11 +76694,11 @@ public class ThingsboardApi {
    * Get latest time series value (getLatestTimeseries)
    * Returns all time series that belong to specified entity. Use optional &#39;keys&#39; parameter to return specific time series. The result is a JSON object. The format of the values depends on the &#39;useStrictDataTypes&#39; parameter. By default, all time series values are converted to strings:   &#x60;&#x60;&#x60;json {   \&quot;stringTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;value\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;booleanTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;false\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;doubleTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;42.2\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;longTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;73\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;jsonTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;{\\\&quot;someNumber\\\&quot;: 42,\\\&quot;someArray\\\&quot;: [1,2,3],\\\&quot;someNestedObject\\\&quot;: {\\\&quot;key\\\&quot;: \\\&quot;value\\\&quot;}}\&quot;, \&quot;ts\&quot;: 1609459200000}] }  &#x60;&#x60;&#x60;   However, it is possible to request the values without conversion (&#39;useStrictDataTypes&#39;&#x3D;true):   &#x60;&#x60;&#x60;json {   \&quot;stringTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;value\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;booleanTsKey\&quot;: [{ \&quot;value\&quot;: false, \&quot;ts\&quot;: 1609459200000}],   \&quot;doubleTsKey\&quot;: [{ \&quot;value\&quot;: 42.2, \&quot;ts\&quot;: 1609459200000}],   \&quot;longTsKey\&quot;: [{ \&quot;value\&quot;: 73, \&quot;ts\&quot;: 1609459200000}],   \&quot;jsonTsKey\&quot;: [{      \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },      \&quot;ts\&quot;: 1609459200000}] }  &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetLatestTimeseriesArgs}
-   * @return Map&lt;String, List&lt;TsData&gt;&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public Map<String, List<TsData>> getLatestTimeseries(GetLatestTimeseriesArgs apiRequest) throws ApiException {
+  public String getLatestTimeseries(GetLatestTimeseriesArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
@@ -74965,7 +76709,7 @@ public class ThingsboardApi {
     Boolean useStrictDataTypes = apiRequest.useStrictDataTypes();
     @Nullable
     List<String> key = apiRequest.key();
-    ApiResponse<Map<String, List<TsData>>> localVarResponse = getLatestTimeseriesWithHttpInfo(entityType, entityId, keys, useStrictDataTypes, key, null);
+    ApiResponse<String> localVarResponse = getLatestTimeseriesWithHttpInfo(entityType, entityId, keys, useStrictDataTypes, key, null);
     return localVarResponse.getData();
   }
 
@@ -74974,11 +76718,11 @@ public class ThingsboardApi {
    * Returns all time series that belong to specified entity. Use optional &#39;keys&#39; parameter to return specific time series. The result is a JSON object. The format of the values depends on the &#39;useStrictDataTypes&#39; parameter. By default, all time series values are converted to strings:   &#x60;&#x60;&#x60;json {   \&quot;stringTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;value\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;booleanTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;false\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;doubleTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;42.2\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;longTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;73\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;jsonTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;{\\\&quot;someNumber\\\&quot;: 42,\\\&quot;someArray\\\&quot;: [1,2,3],\\\&quot;someNestedObject\\\&quot;: {\\\&quot;key\\\&quot;: \\\&quot;value\\\&quot;}}\&quot;, \&quot;ts\&quot;: 1609459200000}] }  &#x60;&#x60;&#x60;   However, it is possible to request the values without conversion (&#39;useStrictDataTypes&#39;&#x3D;true):   &#x60;&#x60;&#x60;json {   \&quot;stringTsKey\&quot;: [{ \&quot;value\&quot;: \&quot;value\&quot;, \&quot;ts\&quot;: 1609459200000}],   \&quot;booleanTsKey\&quot;: [{ \&quot;value\&quot;: false, \&quot;ts\&quot;: 1609459200000}],   \&quot;doubleTsKey\&quot;: [{ \&quot;value\&quot;: 42.2, \&quot;ts\&quot;: 1609459200000}],   \&quot;longTsKey\&quot;: [{ \&quot;value\&quot;: 73, \&quot;ts\&quot;: 1609459200000}],   \&quot;jsonTsKey\&quot;: [{      \&quot;value\&quot;: {       \&quot;someNumber\&quot;: 42,       \&quot;someArray\&quot;: [1,2,3],       \&quot;someNestedObject\&quot;: {\&quot;key\&quot;: \&quot;value\&quot;}     },      \&quot;ts\&quot;: 1609459200000}] }  &#x60;&#x60;&#x60;   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetLatestTimeseriesArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Map&lt;String, List&lt;TsData&gt;&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<Map<String, List<TsData>>> getLatestTimeseriesWithHttpInfo(GetLatestTimeseriesArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getLatestTimeseriesWithHttpInfo(GetLatestTimeseriesArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     String keys = apiRequest.keys();
@@ -74995,7 +76739,7 @@ public class ThingsboardApi {
    * @param keys A string value representing the comma-separated list of telemetry keys. If keys are not selected, the result will return all latest time series. For example, &#39;temperature,humidity&#39;. If telemetry keys contain comma, duplicate &#39;key&#39; parameter for each key, for example &#39;?key&#x3D;my,key&amp;key&#x3D;my,second,key (optional)
    * @param useStrictDataTypes Enables/disables conversion of telemetry values to strings. Conversion is enabled by default. Set parameter to &#39;true&#39; in order to disable the conversion. (optional, default to false)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
-   * @return Map&lt;String, List&lt;TsData&gt;&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getLatestTimeseries(GetLatestTimeseriesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -75004,8 +76748,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public Map<String, List<TsData>> getLatestTimeseries(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key) throws ApiException {
-    ApiResponse<Map<String, List<TsData>>> localVarResponse = getLatestTimeseriesWithHttpInfo(entityType, entityId, keys, useStrictDataTypes, key, null);
+  public String getLatestTimeseries(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key) throws ApiException {
+    ApiResponse<String> localVarResponse = getLatestTimeseriesWithHttpInfo(entityType, entityId, keys, useStrictDataTypes, key, null);
     return localVarResponse.getData();
   }
 
@@ -75018,7 +76762,7 @@ public class ThingsboardApi {
    * @param useStrictDataTypes Enables/disables conversion of telemetry values to strings. Conversion is enabled by default. Set parameter to &#39;true&#39; in order to disable the conversion. (optional, default to false)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Map&lt;String, List&lt;TsData&gt;&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getLatestTimeseries(GetLatestTimeseriesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -75027,7 +76771,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<Map<String, List<TsData>>> getLatestTimeseriesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getLatestTimeseriesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nullable String keys, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getLatestTimeseriesRequestBuilder(entityType, entityId, keys, useStrictDataTypes, key, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -75043,11 +76787,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<Map<String, List<TsData>>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        Map<String, List<TsData>> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, List<TsData>>>() {});
-        return new ApiResponse<Map<String, List<TsData>>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -76732,14 +78476,14 @@ public class ThingsboardApi {
    * Get Managed Related Entity Ids (getManagedRelatedEntityIds)
    * Returns the ids of entities of the given type that are already linked to an agent application.  Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param apiRequest {@link GetManagedRelatedEntityIdsArgs}
-   * @return List&lt;GetManagedRelatedEntityIds200ResponseInner&gt;
+   * @return List&lt;EntityId&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<GetManagedRelatedEntityIds200ResponseInner> getManagedRelatedEntityIds(GetManagedRelatedEntityIdsArgs apiRequest) throws ApiException {
+  public List<EntityId> getManagedRelatedEntityIds(GetManagedRelatedEntityIdsArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
-    ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>> localVarResponse = getManagedRelatedEntityIdsWithHttpInfo(entityType, null);
+    ApiResponse<List<EntityId>> localVarResponse = getManagedRelatedEntityIdsWithHttpInfo(entityType, null);
     return localVarResponse.getData();
   }
 
@@ -76748,11 +78492,11 @@ public class ThingsboardApi {
    * Returns the ids of entities of the given type that are already linked to an agent application.  Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param apiRequest {@link GetManagedRelatedEntityIdsArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;GetManagedRelatedEntityIds200ResponseInner&gt;&gt;
+   * @return ApiResponse&lt;List&lt;EntityId&gt;&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>> getManagedRelatedEntityIdsWithHttpInfo(GetManagedRelatedEntityIdsArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<List<EntityId>> getManagedRelatedEntityIdsWithHttpInfo(GetManagedRelatedEntityIdsArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     return getManagedRelatedEntityIdsWithHttpInfo(entityType, headers);
   }
@@ -76761,7 +78505,7 @@ public class ThingsboardApi {
    * Get Managed Related Entity Ids (getManagedRelatedEntityIds)
    * Returns the ids of entities of the given type that are already linked to an agent application.  Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param entityType Related entity type (EDGE or DEVICE) (required)
-   * @return List&lt;GetManagedRelatedEntityIds200ResponseInner&gt;
+   * @return List&lt;EntityId&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getManagedRelatedEntityIds(GetManagedRelatedEntityIdsArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -76770,8 +78514,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<GetManagedRelatedEntityIds200ResponseInner> getManagedRelatedEntityIds(@Nonnull String entityType) throws ApiException {
-    ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>> localVarResponse = getManagedRelatedEntityIdsWithHttpInfo(entityType, null);
+  public List<EntityId> getManagedRelatedEntityIds(@Nonnull String entityType) throws ApiException {
+    ApiResponse<List<EntityId>> localVarResponse = getManagedRelatedEntityIdsWithHttpInfo(entityType, null);
     return localVarResponse.getData();
   }
 
@@ -76780,7 +78524,7 @@ public class ThingsboardApi {
    * Returns the ids of entities of the given type that are already linked to an agent application.  Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param entityType Related entity type (EDGE or DEVICE) (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;GetManagedRelatedEntityIds200ResponseInner&gt;&gt;
+   * @return ApiResponse&lt;List&lt;EntityId&gt;&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getManagedRelatedEntityIds(GetManagedRelatedEntityIdsArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -76789,7 +78533,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>> getManagedRelatedEntityIdsWithHttpInfo(@Nonnull String entityType, Map<String, String> headers) throws ApiException {
+  public ApiResponse<List<EntityId>> getManagedRelatedEntityIdsWithHttpInfo(@Nonnull String entityType, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getManagedRelatedEntityIdsRequestBuilder(entityType, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -76805,11 +78549,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<List<EntityId>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<GetManagedRelatedEntityIds200ResponseInner> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<GetManagedRelatedEntityIds200ResponseInner>>() {});
-        return new ApiResponse<List<GetManagedRelatedEntityIds200ResponseInner>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        List<EntityId> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<EntityId>>() {});
+        return new ApiResponse<List<EntityId>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -81670,9 +83414,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataEntityInfo getOwnerInfos(GetOwnerInfosArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -81693,8 +83437,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityInfo> getOwnerInfosWithHttpInfo(GetOwnerInfosArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -81718,9 +83462,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityInfo getOwnerInfos(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityInfo getOwnerInfos(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityInfo> localVarResponse = getOwnerInfosWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Owner Infos (getOwnerInfos)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getOwnerInfos(GetOwnerInfosArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityInfo getOwnerInfos(String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getOwnerInfos(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Owner Infos (getOwnerInfos)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getOwnerInfosWithHttpInfo(GetOwnerInfosArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityInfo> getOwnerInfosWithHttpInfo(String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getOwnerInfosWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -81741,7 +83505,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityInfo> getOwnerInfosWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityInfo> getOwnerInfosWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getOwnerInfosRequestBuilder(pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -81776,7 +83540,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getOwnerInfosRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getOwnerInfosRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getOwnerInfos");
@@ -81825,9 +83589,9 @@ public class ThingsboardApi {
 
   public static final class GetOwnerInfosArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -81842,11 +83606,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -81865,18 +83629,34 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -81912,9 +83692,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataContactBasedObject getOwners(GetOwnersArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -81935,8 +83715,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataContactBasedObject> getOwnersWithHttpInfo(GetOwnersArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -81960,9 +83740,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataContactBasedObject getOwners(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataContactBasedObject getOwners(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataContactBasedObject> localVarResponse = getOwnersWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Owners (getOwners)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getOwners(GetOwnersArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataContactBasedObject getOwners(String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getOwners(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Owners (getOwners)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getOwnersWithHttpInfo(GetOwnersArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataContactBasedObject> getOwnersWithHttpInfo(String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getOwnersWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -81983,7 +83783,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataContactBasedObject> getOwnersWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataContactBasedObject> getOwnersWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getOwnersRequestBuilder(pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -82018,7 +83818,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getOwnersRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getOwnersRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getOwners");
@@ -82067,9 +83867,9 @@ public class ThingsboardApi {
 
   public static final class GetOwnersArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -82084,11 +83884,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -82107,18 +83907,34 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -82294,11 +84110,11 @@ public class ThingsboardApi {
    * Get persistent RPC requests
    * Allows to query RPC calls for specific device using pagination.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetPersistedRpcByDeviceArgs}
-   * @return String
+   * @return PageDataRpc
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public String getPersistedRpcByDevice(GetPersistedRpcByDeviceArgs apiRequest) throws ApiException {
+  public PageDataRpc getPersistedRpcByDevice(GetPersistedRpcByDeviceArgs apiRequest) throws ApiException {
     @Nonnull
     String deviceId = apiRequest.deviceId();
     @Nonnull
@@ -82313,7 +84129,7 @@ public class ThingsboardApi {
     String sortProperty = apiRequest.sortProperty();
     @Nullable
     String sortOrder = apiRequest.sortOrder();
-    ApiResponse<String> localVarResponse = getPersistedRpcByDeviceWithHttpInfo(deviceId, pageSize, page, rpcStatus, textSearch, sortProperty, sortOrder, null);
+    ApiResponse<PageDataRpc> localVarResponse = getPersistedRpcByDeviceWithHttpInfo(deviceId, pageSize, page, rpcStatus, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
   }
 
@@ -82322,11 +84138,11 @@ public class ThingsboardApi {
    * Allows to query RPC calls for specific device using pagination.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetPersistedRpcByDeviceArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;String&gt;
+   * @return ApiResponse&lt;PageDataRpc&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<String> getPersistedRpcByDeviceWithHttpInfo(GetPersistedRpcByDeviceArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataRpc> getPersistedRpcByDeviceWithHttpInfo(GetPersistedRpcByDeviceArgs apiRequest, Map<String, String> headers) throws ApiException {
     String deviceId = apiRequest.deviceId();
     Integer pageSize = apiRequest.pageSize();
     Integer page = apiRequest.page();
@@ -82347,7 +84163,7 @@ public class ThingsboardApi {
    * @param textSearch Not implemented. Leave empty. (optional)
    * @param sortProperty Property of entity to sort by (optional)
    * @param sortOrder Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
-   * @return String
+   * @return PageDataRpc
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getPersistedRpcByDevice(GetPersistedRpcByDeviceArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -82356,8 +84172,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public String getPersistedRpcByDevice(@Nonnull String deviceId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String rpcStatus, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
-    ApiResponse<String> localVarResponse = getPersistedRpcByDeviceWithHttpInfo(deviceId, pageSize, page, rpcStatus, textSearch, sortProperty, sortOrder, null);
+  public PageDataRpc getPersistedRpcByDevice(@Nonnull String deviceId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String rpcStatus, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+    ApiResponse<PageDataRpc> localVarResponse = getPersistedRpcByDeviceWithHttpInfo(deviceId, pageSize, page, rpcStatus, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
   }
 
@@ -82372,7 +84188,7 @@ public class ThingsboardApi {
    * @param sortProperty Property of entity to sort by (optional)
    * @param sortOrder Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;String&gt;
+   * @return ApiResponse&lt;PageDataRpc&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getPersistedRpcByDevice(GetPersistedRpcByDeviceArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -82381,7 +84197,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<String> getPersistedRpcByDeviceWithHttpInfo(@Nonnull String deviceId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String rpcStatus, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataRpc> getPersistedRpcByDeviceWithHttpInfo(@Nonnull String deviceId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String rpcStatus, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getPersistedRpcByDeviceRequestBuilder(deviceId, pageSize, page, rpcStatus, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -82397,11 +84213,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<PageDataRpc>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
-        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        PageDataRpc responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<PageDataRpc>() {});
+        return new ApiResponse<PageDataRpc>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -85908,7 +87724,7 @@ public class ThingsboardApi {
 
   /**
    * Get resource info (getResourceInfo)
-   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param apiRequest {@link GetResourceInfoArgs}
    * @return TbResourceInfo
    * @throws ApiException if fails to make API call
@@ -85927,7 +87743,7 @@ public class ThingsboardApi {
 
   /**
    * Get resource info (getResourceInfo)
-   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param apiRequest {@link GetResourceInfoArgs}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;TbResourceInfo&gt;
@@ -85943,7 +87759,7 @@ public class ThingsboardApi {
 
   /**
    * Get resource info (getResourceInfo)
-   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param resourceType Type of the resource (required)
    * @param scope Scope of the resource (required)
    * @param key Key of the resource, e.g. &#39;extension.js&#39; (required)
@@ -85963,7 +87779,7 @@ public class ThingsboardApi {
 
   /**
    * Get resource info (getResourceInfo)
-   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Get info for the resource with the given type, scope and key. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param resourceType Type of the resource (required)
    * @param scope Scope of the resource (required)
    * @param key Key of the resource, e.g. &#39;extension.js&#39; (required)
@@ -86250,7 +88066,7 @@ public class ThingsboardApi {
 
   /**
    * Get Resource Infos (getResources)
-   * Returns a page of Resource Info objects owned by tenant or sysadmin. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Returns a page of Resource Info objects owned by tenant or sysadmin. Customer users may request only &#39;JS_MODULE&#39; resources, so the &#39;resourceType&#39; parameter is mandatory for them. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param apiRequest {@link GetResourcesArgs}
    * @return PageDataTbResourceInfo
    * @throws ApiException if fails to make API call
@@ -86277,7 +88093,7 @@ public class ThingsboardApi {
 
   /**
    * Get Resource Infos (getResources)
-   * Returns a page of Resource Info objects owned by tenant or sysadmin. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Returns a page of Resource Info objects owned by tenant or sysadmin. Customer users may request only &#39;JS_MODULE&#39; resources, so the &#39;resourceType&#39; parameter is mandatory for them. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param apiRequest {@link GetResourcesArgs}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;PageDataTbResourceInfo&gt;
@@ -86297,7 +88113,7 @@ public class ThingsboardApi {
 
   /**
    * Get Resource Infos (getResources)
-   * Returns a page of Resource Info objects owned by tenant or sysadmin. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Returns a page of Resource Info objects owned by tenant or sysadmin. Customer users may request only &#39;JS_MODULE&#39; resources, so the &#39;resourceType&#39; parameter is mandatory for them. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param pageSize Maximum amount of entities in a one page (required)
    * @param page Sequence number of page starting from 0 (required)
    * @param resourceType A list of resource types, separated by comma &#39;,&#39;. (optional)
@@ -86321,7 +88137,7 @@ public class ThingsboardApi {
 
   /**
    * Get Resource Infos (getResources)
-   * Returns a page of Resource Info objects owned by tenant or sysadmin. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; authority.
+   * Returns a page of Resource Info objects owned by tenant or sysadmin. Customer users may request only &#39;JS_MODULE&#39; resources, so the &#39;resourceType&#39; parameter is mandatory for them. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details. Resource Info is a lightweight object that includes main information about the Resource excluding the heavyweight data.   Available for any authorized user. 
    * @param pageSize Maximum amount of entities in a one page (required)
    * @param page Sequence number of page starting from 0 (required)
    * @param resourceType A list of resource types, separated by comma &#39;,&#39;. (optional)
@@ -86684,9 +88500,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataRole getRoles(GetRolesArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String type = apiRequest.type();
     @Nullable
@@ -86709,8 +88525,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataRole> getRolesWithHttpInfo(GetRolesArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String type = apiRequest.type();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -86736,9 +88552,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataRole getRoles(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataRole getRoles(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataRole> localVarResponse = getRolesWithHttpInfo(pageSize, page, type, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Roles (getRoles)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getRoles(GetRolesArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataRole getRoles(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getRoles(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Roles (getRoles)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getRolesWithHttpInfo(GetRolesArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataRole> getRolesWithHttpInfo(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getRolesWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -86760,7 +88596,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataRole> getRolesWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataRole> getRolesWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getRolesRequestBuilder(pageSize, page, type, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -86795,7 +88631,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getRolesRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getRolesRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getRoles");
@@ -86846,9 +88682,9 @@ public class ThingsboardApi {
 
   public static final class GetRolesArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String type; // Type of the role (optional)
     @Nullable
@@ -86866,11 +88702,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -86893,19 +88729,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String type;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder type(@Nullable String type) {
         this.type = type;
@@ -88108,9 +89960,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataScheduledReportInfo getScheduledReportEvents(GetScheduledReportEventsArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     UUID reportTemplateId = apiRequest.reportTemplateId();
     @Nullable
@@ -88137,8 +89989,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataScheduledReportInfo> getScheduledReportEventsWithHttpInfo(GetScheduledReportEventsArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     UUID reportTemplateId = apiRequest.reportTemplateId();
     UUID userId = apiRequest.userId();
     Boolean includeCustomers = apiRequest.includeCustomers();
@@ -88168,9 +90020,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataScheduledReportInfo getScheduledReportEvents(@Nonnull String pageSize, @Nonnull String page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataScheduledReportInfo getScheduledReportEvents(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataScheduledReportInfo> localVarResponse = getScheduledReportEventsWithHttpInfo(pageSize, page, reportTemplateId, userId, includeCustomers, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Scheduled Report Events (getScheduledReportEvents)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getScheduledReportEvents(GetScheduledReportEventsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataScheduledReportInfo getScheduledReportEvents(String pageSize, String page, UUID reportTemplateId, UUID userId, Boolean includeCustomers, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getScheduledReportEvents(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), reportTemplateId, userId, includeCustomers, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Scheduled Report Events (getScheduledReportEvents)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getScheduledReportEventsWithHttpInfo(GetScheduledReportEventsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataScheduledReportInfo> getScheduledReportEventsWithHttpInfo(String pageSize, String page, UUID reportTemplateId, UUID userId, Boolean includeCustomers, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getScheduledReportEventsWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), reportTemplateId, userId, includeCustomers, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -88194,7 +90066,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataScheduledReportInfo> getScheduledReportEventsWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataScheduledReportInfo> getScheduledReportEventsWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getScheduledReportEventsRequestBuilder(pageSize, page, reportTemplateId, userId, includeCustomers, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -88229,7 +90101,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getScheduledReportEventsRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getScheduledReportEventsRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable UUID reportTemplateId, @Nullable UUID userId, @Nullable Boolean includeCustomers, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getScheduledReportEvents");
@@ -88284,9 +90156,9 @@ public class ThingsboardApi {
 
   public static final class GetScheduledReportEventsArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private UUID reportTemplateId; // Report template id (optional)
     @Nullable
@@ -88310,11 +90182,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -88345,21 +90217,37 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private UUID reportTemplateId;
       private UUID userId;
       private Boolean includeCustomers;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder reportTemplateId(@Nullable UUID reportTemplateId) {
         this.reportTemplateId = reportTemplateId;
@@ -90137,9 +92025,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -90161,8 +92049,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityInfo> getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(GetSharedEntityGroupEntityInfosByTypeAndPageLinkArgs apiRequest, Map<String, String> headers) throws ApiException {
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -90187,9 +92075,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityInfo getSharedEntityGroupEntityInfosByTypeAndPageLink(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityInfo getSharedEntityGroupEntityInfosByTypeAndPageLink(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityInfo> localVarResponse = getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Shared Entity Group Entity Infos by entity type and page link (getSharedEntityGroupEntityInfosByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getSharedEntityGroupEntityInfosByTypeAndPageLink(GetSharedEntityGroupEntityInfosByTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityInfo getSharedEntityGroupEntityInfosByTypeAndPageLink(String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getSharedEntityGroupEntityInfosByTypeAndPageLink(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Shared Entity Group Entity Infos by entity type and page link (getSharedEntityGroupEntityInfosByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(GetSharedEntityGroupEntityInfosByTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityInfo> getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -90211,7 +92119,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityInfo> getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityInfo> getSharedEntityGroupEntityInfosByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getSharedEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -90246,7 +92154,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getSharedEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getSharedEntityGroupEntityInfosByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'groupType' is set
     if (groupType == null) {
       throw new ApiException(400, "Missing the required parameter 'groupType' when calling getSharedEntityGroupEntityInfosByTypeAndPageLink");
@@ -90302,9 +92210,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -90324,11 +92232,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -90348,8 +92256,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -90357,13 +92265,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -90404,9 +92328,9 @@ public class ThingsboardApi {
     @Nonnull
     String groupType = apiRequest.groupType();
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -90428,8 +92352,8 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityGroupInfo> getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(GetSharedEntityGroupsByTypeAndPageLinkArgs apiRequest, Map<String, String> headers) throws ApiException {
     String groupType = apiRequest.groupType();
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -90454,9 +92378,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityGroupInfo getSharedEntityGroupsByTypeAndPageLink(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityGroupInfo getSharedEntityGroupsByTypeAndPageLink(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityGroupInfo> localVarResponse = getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(groupType, pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Shared Entity Groups by entity type and page link (getSharedEntityGroupsByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getSharedEntityGroupsByTypeAndPageLink(GetSharedEntityGroupsByTypeAndPageLinkArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityGroupInfo getSharedEntityGroupsByTypeAndPageLink(String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getSharedEntityGroupsByTypeAndPageLink(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Shared Entity Groups by entity type and page link (getSharedEntityGroupsByTypeAndPageLink)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(GetSharedEntityGroupsByTypeAndPageLinkArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityGroupInfo> getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(String groupType, String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(groupType, pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -90478,7 +92422,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityGroupInfo> getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityGroupInfo> getSharedEntityGroupsByTypeAndPageLinkWithHttpInfo(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getSharedEntityGroupsByTypeAndPageLinkRequestBuilder(groupType, pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -90513,7 +92457,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getSharedEntityGroupsByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getSharedEntityGroupsByTypeAndPageLinkRequestBuilder(@Nonnull String groupType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'groupType' is set
     if (groupType == null) {
       throw new ApiException(400, "Missing the required parameter 'groupType' when calling getSharedEntityGroupsByTypeAndPageLink");
@@ -90569,9 +92513,9 @@ public class ThingsboardApi {
     @Nonnull
     private String groupType; // Entity Group type (required)
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;startsWith&#39; filter based on the entity group name. (optional)
     @Nullable
@@ -90591,11 +92535,11 @@ public class ThingsboardApi {
       return groupType;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -90615,8 +92559,8 @@ public class ThingsboardApi {
     }
     public static class Builder {
       private String groupType;
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
@@ -90624,13 +92568,29 @@ public class ThingsboardApi {
         this.groupType = groupType;
         return this;
       }
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -91419,6 +93379,76 @@ public class ThingsboardApi {
         return new GetSystemOrTenantResourcesByIdsArgs(this);
       }
     }
+  }
+
+  /**
+   * Get platform version (getSystemVersionInfo)
+   * Returns the version and edition of the platform build.  Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @return SystemVersionInfo
+   * @throws ApiException if fails to make API call
+   */
+  public SystemVersionInfo getSystemVersionInfo() throws ApiException {
+    ApiResponse<SystemVersionInfo> localVarResponse = getSystemVersionInfoWithHttpInfo(null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Get platform version (getSystemVersionInfo)
+   * Returns the version and edition of the platform build.  Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SystemVersionInfo&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SystemVersionInfo> getSystemVersionInfoWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getSystemVersionInfoRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("getSystemVersionInfo", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<SystemVersionInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        SystemVersionInfo responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<SystemVersionInfo>() {});
+        return new ApiResponse<SystemVersionInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder getSystemVersionInfoRequestBuilder(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/system/info";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
   }
 
   /**
@@ -98991,18 +101021,18 @@ public class ThingsboardApi {
    * Get time series data by read queries (getTimeseriesByReadTsKvQueries)
    * Returns aggregated time series values according to queries for specified entity. &#x60;&#x60;&#x60;json [   {     \&quot;queryId\&quot;: 49,     \&quot;data\&quot;: [       {         \&quot;ts\&quot;: 1751450399999,         \&quot;kv\&quot;: {           \&quot;key\&quot;: \&quot;temperature\&quot;,           \&quot;value\&quot;: 26,           \&quot;doubleValue\&quot;: 26,           \&quot;valueAsString\&quot;: \&quot;26.0\&quot;,           \&quot;dataType\&quot;: \&quot;DOUBLE\&quot;,           \&quot;longValue\&quot;: null,           \&quot;booleanValue\&quot;: null,           \&quot;jsonValue\&quot;: null,           \&quot;strValue\&quot;: null         },         \&quot;version\&quot;: null       }     ],     \&quot;lastEntryTs\&quot;: 1750264592675   },   {     \&quot;queryId\&quot;: 50,     \&quot;data\&quot;: [],     \&quot;lastEntryTs\&quot;: 1751317200000   } ] &#x60;&#x60;&#x60;  Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesByReadTsKvQueriesArgs}
-   * @return List&lt;ReadTsKvQueryResult&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<ReadTsKvQueryResult> getTimeseriesByReadTsKvQueries(GetTimeseriesByReadTsKvQueriesArgs apiRequest) throws ApiException {
+  public String getTimeseriesByReadTsKvQueries(GetTimeseriesByReadTsKvQueriesArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
     String entityId = apiRequest.entityId();
     @Nonnull
     List<BaseReadTsKvQuery> baseReadTsKvQuery = apiRequest.baseReadTsKvQuery();
-    ApiResponse<List<ReadTsKvQueryResult>> localVarResponse = getTimeseriesByReadTsKvQueriesWithHttpInfo(entityType, entityId, baseReadTsKvQuery, null);
+    ApiResponse<String> localVarResponse = getTimeseriesByReadTsKvQueriesWithHttpInfo(entityType, entityId, baseReadTsKvQuery, null);
     return localVarResponse.getData();
   }
 
@@ -99011,11 +101041,11 @@ public class ThingsboardApi {
    * Returns aggregated time series values according to queries for specified entity. &#x60;&#x60;&#x60;json [   {     \&quot;queryId\&quot;: 49,     \&quot;data\&quot;: [       {         \&quot;ts\&quot;: 1751450399999,         \&quot;kv\&quot;: {           \&quot;key\&quot;: \&quot;temperature\&quot;,           \&quot;value\&quot;: 26,           \&quot;doubleValue\&quot;: 26,           \&quot;valueAsString\&quot;: \&quot;26.0\&quot;,           \&quot;dataType\&quot;: \&quot;DOUBLE\&quot;,           \&quot;longValue\&quot;: null,           \&quot;booleanValue\&quot;: null,           \&quot;jsonValue\&quot;: null,           \&quot;strValue\&quot;: null         },         \&quot;version\&quot;: null       }     ],     \&quot;lastEntryTs\&quot;: 1750264592675   },   {     \&quot;queryId\&quot;: 50,     \&quot;data\&quot;: [],     \&quot;lastEntryTs\&quot;: 1751317200000   } ] &#x60;&#x60;&#x60;  Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesByReadTsKvQueriesArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;ReadTsKvQueryResult&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<ReadTsKvQueryResult>> getTimeseriesByReadTsKvQueriesWithHttpInfo(GetTimeseriesByReadTsKvQueriesArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesByReadTsKvQueriesWithHttpInfo(GetTimeseriesByReadTsKvQueriesArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     List<BaseReadTsKvQuery> baseReadTsKvQuery = apiRequest.baseReadTsKvQuery();
@@ -99028,7 +101058,7 @@ public class ThingsboardApi {
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param baseReadTsKvQuery A JSON array of time series read queries. (required)
-   * @return List&lt;ReadTsKvQueryResult&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesByReadTsKvQueries(GetTimeseriesByReadTsKvQueriesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99037,8 +101067,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<ReadTsKvQueryResult> getTimeseriesByReadTsKvQueries(@Nonnull String entityType, @Nonnull String entityId, @Nonnull List<BaseReadTsKvQuery> baseReadTsKvQuery) throws ApiException {
-    ApiResponse<List<ReadTsKvQueryResult>> localVarResponse = getTimeseriesByReadTsKvQueriesWithHttpInfo(entityType, entityId, baseReadTsKvQuery, null);
+  public String getTimeseriesByReadTsKvQueries(@Nonnull String entityType, @Nonnull String entityId, @Nonnull List<BaseReadTsKvQuery> baseReadTsKvQuery) throws ApiException {
+    ApiResponse<String> localVarResponse = getTimeseriesByReadTsKvQueriesWithHttpInfo(entityType, entityId, baseReadTsKvQuery, null);
     return localVarResponse.getData();
   }
 
@@ -99049,7 +101079,7 @@ public class ThingsboardApi {
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param baseReadTsKvQuery A JSON array of time series read queries. (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;ReadTsKvQueryResult&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesByReadTsKvQueries(GetTimeseriesByReadTsKvQueriesArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99058,7 +101088,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<ReadTsKvQueryResult>> getTimeseriesByReadTsKvQueriesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull List<BaseReadTsKvQuery> baseReadTsKvQuery, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesByReadTsKvQueriesWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull List<BaseReadTsKvQuery> baseReadTsKvQuery, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getTimeseriesByReadTsKvQueriesRequestBuilder(entityType, entityId, baseReadTsKvQuery, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -99074,11 +101104,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<ReadTsKvQueryResult>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<ReadTsKvQueryResult> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<ReadTsKvQueryResult>>() {});
-        return new ApiResponse<List<ReadTsKvQueryResult>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -99192,11 +101222,11 @@ public class ThingsboardApi {
    * Get time series data (getTimeseriesHistory)
    * Returns a range of time series values for specified entity. Returns not aggregated data by default. Use aggregation function (&#39;agg&#39;) and aggregation interval (&#39;interval&#39;) to enable aggregation of the results on the database / server side. The aggregation is generally more efficient then fetching all records.   &#x60;&#x60;&#x60;json {   \&quot;temperature\&quot;: [     {       \&quot;value\&quot;: 36.7,       \&quot;ts\&quot;: 1609459200000     },     {       \&quot;value\&quot;: 36.6,       \&quot;ts\&quot;: 1609459201000     }   ] } &#x60;&#x60;&#x60;  Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesHistoryArgs}
-   * @return Map&lt;String, List&lt;TsData&gt;&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public Map<String, List<TsData>> getTimeseriesHistory(GetTimeseriesHistoryArgs apiRequest) throws ApiException {
+  public String getTimeseriesHistory(GetTimeseriesHistoryArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
@@ -99214,7 +101244,7 @@ public class ThingsboardApi {
     @Nullable
     String timeZone = apiRequest.timeZone();
     @Nullable
-    String limit = apiRequest.limit();
+    Integer limit = apiRequest.limit();
     @Nullable
     String agg = apiRequest.agg();
     @Nullable
@@ -99223,7 +101253,7 @@ public class ThingsboardApi {
     Boolean useStrictDataTypes = apiRequest.useStrictDataTypes();
     @Nullable
     List<String> key = apiRequest.key();
-    ApiResponse<Map<String, List<TsData>>> localVarResponse = getTimeseriesHistoryWithHttpInfo(entityType, entityId, startTs, endTs, keys, intervalType, interval, timeZone, limit, agg, orderBy, useStrictDataTypes, key, null);
+    ApiResponse<String> localVarResponse = getTimeseriesHistoryWithHttpInfo(entityType, entityId, startTs, endTs, keys, intervalType, interval, timeZone, limit, agg, orderBy, useStrictDataTypes, key, null);
     return localVarResponse.getData();
   }
 
@@ -99232,11 +101262,11 @@ public class ThingsboardApi {
    * Returns a range of time series values for specified entity. Returns not aggregated data by default. Use aggregation function (&#39;agg&#39;) and aggregation interval (&#39;interval&#39;) to enable aggregation of the results on the database / server side. The aggregation is generally more efficient then fetching all records.   &#x60;&#x60;&#x60;json {   \&quot;temperature\&quot;: [     {       \&quot;value\&quot;: 36.7,       \&quot;ts\&quot;: 1609459200000     },     {       \&quot;value\&quot;: 36.6,       \&quot;ts\&quot;: 1609459201000     }   ] } &#x60;&#x60;&#x60;  Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesHistoryArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Map&lt;String, List&lt;TsData&gt;&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<Map<String, List<TsData>>> getTimeseriesHistoryWithHttpInfo(GetTimeseriesHistoryArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesHistoryWithHttpInfo(GetTimeseriesHistoryArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     Long startTs = apiRequest.startTs();
@@ -99245,7 +101275,7 @@ public class ThingsboardApi {
     String intervalType = apiRequest.intervalType();
     Long interval = apiRequest.interval();
     String timeZone = apiRequest.timeZone();
-    String limit = apiRequest.limit();
+    Integer limit = apiRequest.limit();
     String agg = apiRequest.agg();
     String orderBy = apiRequest.orderBy();
     Boolean useStrictDataTypes = apiRequest.useStrictDataTypes();
@@ -99264,12 +101294,12 @@ public class ThingsboardApi {
    * @param intervalType A string value representing the type fo the interval. (optional)
    * @param interval A long value representing the aggregation interval range in milliseconds. (optional, default to 0)
    * @param timeZone A string value representing the timezone that will be used to calculate exact timestamps for &#39;WEEK&#39;, &#39;WEEK_ISO&#39;, &#39;MONTH&#39; and &#39;QUARTER&#39; interval types. (optional)
-   * @param limit An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional)
+   * @param limit An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional, default to 100)
    * @param agg A string value representing the aggregation function. If the interval is not specified, &#39;agg&#39; parameter will use &#39;NONE&#39; value. (optional)
    * @param orderBy Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
    * @param useStrictDataTypes Enables/disables conversion of telemetry values to strings. Conversion is enabled by default. Set parameter to &#39;true&#39; in order to disable the conversion. (optional, default to false)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
-   * @return Map&lt;String, List&lt;TsData&gt;&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesHistory(GetTimeseriesHistoryArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99278,8 +101308,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public Map<String, List<TsData>> getTimeseriesHistory(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable String limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key) throws ApiException {
-    ApiResponse<Map<String, List<TsData>>> localVarResponse = getTimeseriesHistoryWithHttpInfo(entityType, entityId, startTs, endTs, keys, intervalType, interval, timeZone, limit, agg, orderBy, useStrictDataTypes, key, null);
+  public String getTimeseriesHistory(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable Integer limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key) throws ApiException {
+    ApiResponse<String> localVarResponse = getTimeseriesHistoryWithHttpInfo(entityType, entityId, startTs, endTs, keys, intervalType, interval, timeZone, limit, agg, orderBy, useStrictDataTypes, key, null);
     return localVarResponse.getData();
   }
 
@@ -99294,13 +101324,13 @@ public class ThingsboardApi {
    * @param intervalType A string value representing the type fo the interval. (optional)
    * @param interval A long value representing the aggregation interval range in milliseconds. (optional, default to 0)
    * @param timeZone A string value representing the timezone that will be used to calculate exact timestamps for &#39;WEEK&#39;, &#39;WEEK_ISO&#39;, &#39;MONTH&#39; and &#39;QUARTER&#39; interval types. (optional)
-   * @param limit An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional)
+   * @param limit An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional, default to 100)
    * @param agg A string value representing the aggregation function. If the interval is not specified, &#39;agg&#39; parameter will use &#39;NONE&#39; value. (optional)
    * @param orderBy Sort order. ASC (ASCENDING) or DESC (DESCENDING) (optional)
    * @param useStrictDataTypes Enables/disables conversion of telemetry values to strings. Conversion is enabled by default. Set parameter to &#39;true&#39; in order to disable the conversion. (optional, default to false)
    * @param key Repeatable key query parameter (alternative to comma-separated &#39;keys&#39;) (optional)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Map&lt;String, List&lt;TsData&gt;&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesHistory(GetTimeseriesHistoryArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99309,7 +101339,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<Map<String, List<TsData>>> getTimeseriesHistoryWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable String limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesHistoryWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable Integer limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getTimeseriesHistoryRequestBuilder(entityType, entityId, startTs, endTs, keys, intervalType, interval, timeZone, limit, agg, orderBy, useStrictDataTypes, key, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -99325,11 +101355,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<Map<String, List<TsData>>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        Map<String, List<TsData>> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Map<String, List<TsData>>>() {});
-        return new ApiResponse<Map<String, List<TsData>>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -99344,7 +101374,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getTimeseriesHistoryRequestBuilder(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable String limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getTimeseriesHistoryRequestBuilder(@Nonnull String entityType, @Nonnull String entityId, @Nonnull Long startTs, @Nonnull Long endTs, @Nullable String keys, @Nullable String intervalType, @Nullable Long interval, @Nullable String timeZone, @Nullable Integer limit, @Nullable String agg, @Nullable String orderBy, @Nullable Boolean useStrictDataTypes, @Nullable List<String> key, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'entityType' is set
     if (entityType == null) {
       throw new ApiException(400, "Missing the required parameter 'entityType' when calling getTimeseriesHistory");
@@ -99431,7 +101461,7 @@ public class ThingsboardApi {
     @Nullable
     private String timeZone; // A string value representing the timezone that will be used to calculate exact timestamps for &#39;WEEK&#39;, &#39;WEEK_ISO&#39;, &#39;MONTH&#39; and &#39;QUARTER&#39; interval types. (optional)
     @Nullable
-    private String limit; // An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional)
+    private Integer limit; // An integer value that represents a max number of time series data points to fetch. This parameter is used only in the case if &#39;agg&#39; parameter is set to &#39;NONE&#39;. (optional, default to 100)
     @Nullable
     private String agg; // A string value representing the aggregation function. If the interval is not specified, &#39;agg&#39; parameter will use &#39;NONE&#39; value. (optional)
     @Nullable
@@ -99488,7 +101518,7 @@ public class ThingsboardApi {
       return timeZone;
     }
     @Nullable
-    public String limit() {
+    public Integer limit() {
       return limit;
     }
     @Nullable
@@ -99519,7 +101549,7 @@ public class ThingsboardApi {
       private String intervalType;
       private Long interval;
       private String timeZone;
-      private String limit;
+      private Integer limit;
       private String agg;
       private String orderBy;
       private Boolean useStrictDataTypes;
@@ -99556,7 +101586,7 @@ public class ThingsboardApi {
         this.timeZone = timeZone;
         return this;
       }
-      public Builder limit(@Nullable String limit) {
+      public Builder limit(@Nullable Integer limit) {
         this.limit = limit;
         return this;
       }
@@ -99598,16 +101628,16 @@ public class ThingsboardApi {
    * Get time series keys (getTimeseriesKeys)
    * Returns a set of unique time series key names for the selected entity.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesKeysArgs}
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public List<String> getTimeseriesKeys(GetTimeseriesKeysArgs apiRequest) throws ApiException {
+  public String getTimeseriesKeys(GetTimeseriesKeysArgs apiRequest) throws ApiException {
     @Nonnull
     String entityType = apiRequest.entityType();
     @Nonnull
     String entityId = apiRequest.entityId();
-    ApiResponse<List<String>> localVarResponse = getTimeseriesKeysWithHttpInfo(entityType, entityId, null);
+    ApiResponse<String> localVarResponse = getTimeseriesKeysWithHttpInfo(entityType, entityId, null);
     return localVarResponse.getData();
   }
 
@@ -99616,11 +101646,11 @@ public class ThingsboardApi {
    * Returns a set of unique time series key names for the selected entity.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link GetTimeseriesKeysArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<List<String>> getTimeseriesKeysWithHttpInfo(GetTimeseriesKeysArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesKeysWithHttpInfo(GetTimeseriesKeysArgs apiRequest, Map<String, String> headers) throws ApiException {
     String entityType = apiRequest.entityType();
     String entityId = apiRequest.entityId();
     return getTimeseriesKeysWithHttpInfo(entityType, entityId, headers);
@@ -99631,7 +101661,7 @@ public class ThingsboardApi {
    * Returns a set of unique time series key names for the selected entity.   Referencing a non-existing entity Id or invalid entity type will cause an error.   Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @return List&lt;String&gt;
+   * @return String
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesKeys(GetTimeseriesKeysArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99640,8 +101670,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public List<String> getTimeseriesKeys(@Nonnull String entityType, @Nonnull String entityId) throws ApiException {
-    ApiResponse<List<String>> localVarResponse = getTimeseriesKeysWithHttpInfo(entityType, entityId, null);
+  public String getTimeseriesKeys(@Nonnull String entityType, @Nonnull String entityId) throws ApiException {
+    ApiResponse<String> localVarResponse = getTimeseriesKeysWithHttpInfo(entityType, entityId, null);
     return localVarResponse.getData();
   }
 
@@ -99651,7 +101681,7 @@ public class ThingsboardApi {
    * @param entityType A string value representing the entity type. For example, &#39;DEVICE&#39; (required)
    * @param entityId A string value representing the entity id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;List&lt;String&gt;&gt;
+   * @return ApiResponse&lt;String&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #getTimeseriesKeys(GetTimeseriesKeysArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -99660,7 +101690,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<List<String>> getTimeseriesKeysWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> getTimeseriesKeysWithHttpInfo(@Nonnull String entityType, @Nonnull String entityId, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getTimeseriesKeysRequestBuilder(entityType, entityId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -99676,11 +101706,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        List<String> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<String>>() {});
-        return new ApiResponse<List<String>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        String responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<String>() {});
+        return new ApiResponse<String>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -101757,9 +103787,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataAsset getUserAssets(GetUserAssetsArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String type = apiRequest.type();
     @Nullable
@@ -101784,8 +103814,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataAsset> getUserAssetsWithHttpInfo(GetUserAssetsArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String type = apiRequest.type();
     String assetProfileId = apiRequest.assetProfileId();
     String textSearch = apiRequest.textSearch();
@@ -101813,9 +103843,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataAsset getUserAssets(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataAsset getUserAssets(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataAsset> localVarResponse = getUserAssetsWithHttpInfo(pageSize, page, type, assetProfileId, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Assets (getUserAssets)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserAssets(GetUserAssetsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataAsset getUserAssets(String pageSize, String page, String type, String assetProfileId, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getUserAssets(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, assetProfileId, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Assets (getUserAssets)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserAssetsWithHttpInfo(GetUserAssetsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataAsset> getUserAssetsWithHttpInfo(String pageSize, String page, String type, String assetProfileId, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getUserAssetsWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, assetProfileId, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -101838,7 +103888,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataAsset> getUserAssetsWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataAsset> getUserAssetsWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getUserAssetsRequestBuilder(pageSize, page, type, assetProfileId, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -101873,7 +103923,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getUserAssetsRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getUserAssetsRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String assetProfileId, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getUserAssets");
@@ -101926,9 +103976,9 @@ public class ThingsboardApi {
 
   public static final class GetUserAssetsArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String type; // Asset type (optional)
     @Nullable
@@ -101949,11 +103999,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -101980,20 +104030,36 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String type;
       private String assetProfileId;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder type(@Nullable String type) {
         this.type = type;
@@ -102183,9 +104249,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataCustomer getUserCustomers(GetUserCustomersArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String textSearch = apiRequest.textSearch();
     @Nullable
@@ -102206,8 +104272,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataCustomer> getUserCustomersWithHttpInfo(GetUserCustomersArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
     String sortOrder = apiRequest.sortOrder();
@@ -102231,9 +104297,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataCustomer getUserCustomers(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataCustomer getUserCustomers(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataCustomer> localVarResponse = getUserCustomersWithHttpInfo(pageSize, page, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Customers (getUserCustomers)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserCustomers(GetUserCustomersArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataCustomer getUserCustomers(String pageSize, String page, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getUserCustomers(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Customers (getUserCustomers)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserCustomersWithHttpInfo(GetUserCustomersArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataCustomer> getUserCustomersWithHttpInfo(String pageSize, String page, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getUserCustomersWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -102254,7 +104340,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataCustomer> getUserCustomersWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataCustomer> getUserCustomersWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getUserCustomersRequestBuilder(pageSize, page, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -102289,7 +104375,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getUserCustomersRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getUserCustomersRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getUserCustomers");
@@ -102338,9 +104424,9 @@ public class ThingsboardApi {
 
   public static final class GetUserCustomersArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String textSearch; // The case insensitive &#39;substring&#39; filter based on the customer title. (optional)
     @Nullable
@@ -102355,11 +104441,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -102378,18 +104464,34 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder textSearch(@Nullable String textSearch) {
         this.textSearch = textSearch;
@@ -102724,9 +104826,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataDevice getUserDevices(GetUserDevicesArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String type = apiRequest.type();
     @Nullable
@@ -102749,8 +104851,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataDevice> getUserDevicesWithHttpInfo(GetUserDevicesArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String type = apiRequest.type();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -102776,9 +104878,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataDevice getUserDevices(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataDevice getUserDevices(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataDevice> localVarResponse = getUserDevicesWithHttpInfo(pageSize, page, type, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Devices (getUserDevices)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserDevices(GetUserDevicesArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataDevice getUserDevices(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getUserDevices(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Devices (getUserDevices)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserDevicesWithHttpInfo(GetUserDevicesArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataDevice> getUserDevicesWithHttpInfo(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getUserDevicesWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -102800,7 +104922,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataDevice> getUserDevicesWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataDevice> getUserDevicesWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getUserDevicesRequestBuilder(pageSize, page, type, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -102835,7 +104957,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getUserDevicesRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getUserDevicesRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getUserDevices");
@@ -102886,9 +105008,9 @@ public class ThingsboardApi {
 
   public static final class GetUserDevicesArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String type; // Device type as the name of the device profile (optional)
     @Nullable
@@ -102906,11 +105028,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -102933,19 +105055,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String type;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder type(@Nullable String type) {
         this.type = type;
@@ -102985,9 +105123,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataEdge getUserEdges(GetUserEdgesArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String type = apiRequest.type();
     @Nullable
@@ -103010,8 +105148,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEdge> getUserEdgesWithHttpInfo(GetUserEdgesArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String type = apiRequest.type();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -103037,9 +105175,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEdge getUserEdges(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEdge getUserEdges(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEdge> localVarResponse = getUserEdgesWithHttpInfo(pageSize, page, type, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Edges (getUserEdges)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserEdges(GetUserEdgesArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEdge getUserEdges(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getUserEdges(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Edges (getUserEdges)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserEdgesWithHttpInfo(GetUserEdgesArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEdge> getUserEdgesWithHttpInfo(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getUserEdgesWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -103061,7 +105219,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEdge> getUserEdgesWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEdge> getUserEdgesWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getUserEdgesRequestBuilder(pageSize, page, type, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -103096,7 +105254,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getUserEdgesRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getUserEdgesRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getUserEdges");
@@ -103147,9 +105305,9 @@ public class ThingsboardApi {
 
   public static final class GetUserEdgesArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String type; // A string value representing the edge type. For example, &#39;default&#39; (optional)
     @Nullable
@@ -103167,11 +105325,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -103194,19 +105352,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String type;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder type(@Nullable String type) {
         this.type = type;
@@ -103246,9 +105420,9 @@ public class ThingsboardApi {
   @SuppressWarnings({"deprecation", "removal"})
   public PageDataEntityView getUserEntityViews(GetUserEntityViewsArgs apiRequest) throws ApiException {
     @Nonnull
-    String pageSize = apiRequest.pageSize();
+    Integer pageSize = apiRequest.pageSize();
     @Nonnull
-    String page = apiRequest.page();
+    Integer page = apiRequest.page();
     @Nullable
     String type = apiRequest.type();
     @Nullable
@@ -103271,8 +105445,8 @@ public class ThingsboardApi {
    */
   @SuppressWarnings({"deprecation", "removal"})
   public ApiResponse<PageDataEntityView> getUserEntityViewsWithHttpInfo(GetUserEntityViewsArgs apiRequest, Map<String, String> headers) throws ApiException {
-    String pageSize = apiRequest.pageSize();
-    String page = apiRequest.page();
+    Integer pageSize = apiRequest.pageSize();
+    Integer page = apiRequest.page();
     String type = apiRequest.type();
     String textSearch = apiRequest.textSearch();
     String sortProperty = apiRequest.sortProperty();
@@ -103298,9 +105472,29 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public PageDataEntityView getUserEntityViews(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
+  public PageDataEntityView getUserEntityViews(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) throws ApiException {
     ApiResponse<PageDataEntityView> localVarResponse = getUserEntityViewsWithHttpInfo(pageSize, page, type, textSearch, sortProperty, sortOrder, null);
     return localVarResponse.getData();
+  }
+
+  /**
+   * Get Entity Views (getUserEntityViews)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserEntityViews(GetUserEntityViewsArgs)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public PageDataEntityView getUserEntityViews(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder) throws ApiException {
+    return getUserEntityViews(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder);
+  }
+
+  /**
+   * Get Entity Views (getUserEntityViews)
+   * @deprecated Earlier client versions took {@code pageSize} {@code page} as {@code String};
+   *     they are integers. Use {@link #getUserEntityViewsWithHttpInfo(GetUserEntityViewsArgs, Map)} with integer values.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<PageDataEntityView> getUserEntityViewsWithHttpInfo(String pageSize, String page, String type, String textSearch, String sortProperty, String sortOrder, Map<String, String> headers) throws ApiException {
+    return getUserEntityViewsWithHttpInfo(pageSize == null ? null : Integer.valueOf(pageSize), page == null ? null : Integer.valueOf(page), type, textSearch, sortProperty, sortOrder, headers);
   }
 
   /**
@@ -103322,7 +105516,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<PageDataEntityView> getUserEntityViewsWithHttpInfo(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  public ApiResponse<PageDataEntityView> getUserEntityViewsWithHttpInfo(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = getUserEntityViewsRequestBuilder(pageSize, page, type, textSearch, sortProperty, sortOrder, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -103357,7 +105551,7 @@ public class ThingsboardApi {
     }
   }
 
-  private HttpRequest.Builder getUserEntityViewsRequestBuilder(@Nonnull String pageSize, @Nonnull String page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getUserEntityViewsRequestBuilder(@Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String type, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'pageSize' is set
     if (pageSize == null) {
       throw new ApiException(400, "Missing the required parameter 'pageSize' when calling getUserEntityViews");
@@ -103408,9 +105602,9 @@ public class ThingsboardApi {
 
   public static final class GetUserEntityViewsArgs {
     @Nonnull
-    private String pageSize; // Maximum amount of entities in a one page (required)
+    private Integer pageSize; // Maximum amount of entities in a one page (required)
     @Nonnull
-    private String page; // Sequence number of page starting from 0 (required)
+    private Integer page; // Sequence number of page starting from 0 (required)
     @Nullable
     private String type; //   ## Entity View Filter  Allows to filter entity views based on their type and the **&#39;starts with&#39;** expression over their name. For example, this entity filter selects all &#39;Concrete Mixer&#39; entity views which name starts with &#39;CAT&#39;:  &#x60;&#x60;&#x60;json {   \&quot;type\&quot;: \&quot;entityViewType\&quot;,   \&quot;entityViewType\&quot;: \&quot;Concrete Mixer\&quot;,   \&quot;entityViewNameFilter\&quot;: \&quot;CAT\&quot; } &#x60;&#x60;&#x60; (optional)
     @Nullable
@@ -103428,11 +105622,11 @@ public class ThingsboardApi {
       this.sortOrder = builder.sortOrder;
     }
     @Nonnull
-    public String pageSize() {
+    public Integer pageSize() {
       return pageSize;
     }
     @Nonnull
-    public String page() {
+    public Integer page() {
       return page;
     }
     @Nullable
@@ -103455,19 +105649,35 @@ public class ThingsboardApi {
       return new Builder();
     }
     public static class Builder {
-      private String pageSize;
-      private String page;
+      private Integer pageSize;
+      private Integer page;
       private String type;
       private String textSearch;
       private String sortProperty;
       private String sortOrder;
-      public Builder pageSize(@Nonnull String pageSize) {
+      public Builder pageSize(@Nonnull Integer pageSize) {
         this.pageSize = pageSize;
         return this;
       }
-      public Builder page(@Nonnull String page) {
+      /**
+       * @deprecated Earlier client versions took {@code pageSize} as {@code String}; it is an integer.
+       *     Use {@link #pageSize(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder pageSize(String pageSize) {
+        return pageSize(pageSize == null ? null : Integer.valueOf(pageSize));
+      }
+      public Builder page(@Nonnull Integer page) {
         this.page = page;
         return this;
+      }
+      /**
+       * @deprecated Earlier client versions took {@code page} as {@code String}; it is an integer.
+       *     Use {@link #page(Integer)}.
+       */
+      @Deprecated(forRemoval = true)
+      public Builder page(String page) {
+        return page(page == null ? null : Integer.valueOf(page));
       }
       public Builder type(@Nullable String type) {
         this.type = type;
@@ -111100,76 +113310,6 @@ public class ThingsboardApi {
   }
 
   /**
-   * isDisplayWelcome
-   * 
-   * @return Boolean
-   * @throws ApiException if fails to make API call
-   */
-  public Boolean isDisplayWelcome() throws ApiException {
-    ApiResponse<Boolean> localVarResponse = isDisplayWelcomeWithHttpInfo(null);
-    return localVarResponse.getData();
-  }
-
-  /**
-   * isDisplayWelcome
-   * 
-   * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Boolean&gt;
-   * @throws ApiException if fails to make API call
-   */
-  public ApiResponse<Boolean> isDisplayWelcomeWithHttpInfo(Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = isDisplayWelcomeRequestBuilder(headers);
-    try {
-      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
-          localVarRequestBuilder.build(),
-          HttpResponse.BodyHandlers.ofInputStream());
-      if (memberVarResponseInterceptor != null) {
-        memberVarResponseInterceptor.accept(localVarResponse);
-      }
-      InputStream localVarResponseBody = null;
-      try {
-        if (localVarResponse.statusCode()/ 100 != 2) {
-          throw getApiException("isDisplayWelcome", localVarResponse);
-        }
-        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
-        if (localVarResponseBody == null) {
-          return new ApiResponse<Boolean>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
-        }
-        String responseBody = new String(localVarResponseBody.readAllBytes());
-        Boolean responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Boolean>() {});
-        return new ApiResponse<Boolean>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
-      } finally {
-        if (localVarResponseBody != null) {
-          localVarResponseBody.close();
-        }
-      }
-    } catch (IOException e) {
-      throw new ApiException(e);
-    }
-    catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-      throw new ApiException(e);
-    }
-  }
-
-  private HttpRequest.Builder isDisplayWelcomeRequestBuilder(Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
-    String localVarPath = "/api/signup/displayWelcome";
-    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
-    localVarRequestBuilder.header("Accept", "application/json");
-    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
-    if (memberVarReadTimeout != null) {
-      localVarRequestBuilder.timeout(memberVarReadTimeout);
-    }
-    // Add custom headers if provided
-    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
-    if (memberVarInterceptor != null) {
-      memberVarInterceptor.accept(localVarRequestBuilder);
-    }
-    return localVarRequestBuilder;
-  }
-
-  /**
    * Is edge upgrade enabled (isEdgeUpgradeAvailable)
    * Returns &#39;true&#39; if upgrade available for connected edge, &#39;false&#39; - otherwise.
    * @param apiRequest {@link IsEdgeUpgradeAvailableArgs}
@@ -111797,6 +113937,76 @@ public class ThingsboardApi {
   private HttpRequest.Builder listBranchesRequestBuilder(Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
     String localVarPath = "/api/entities/vc/branches";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * listChatStatuses
+   * 
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  public com.fasterxml.jackson.databind.JsonNode listChatStatuses() throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = listChatStatusesWithHttpInfo(null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * listChatStatuses
+   * 
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> listChatStatusesWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listChatStatusesRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("listChatStatuses", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder listChatStatusesRequestBuilder(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/chats/status";
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
     localVarRequestBuilder.header("Accept", "application/json");
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
@@ -119248,7 +121458,7 @@ public class ThingsboardApi {
 
   /**
    * Resend Activation Email (resendEmailActivation)
-   * Request to resend the activation email for the user. Checks that user was not activated yet.
+   * Request to resend the activation email for a user who signed up through this domain or mobile application and has not verified the email yet.
    * @param apiRequest {@link ResendEmailActivationArgs}
    * @throws ApiException if fails to make API call
    */
@@ -119265,7 +121475,7 @@ public class ThingsboardApi {
 
   /**
    * Resend Activation Email (resendEmailActivation)
-   * Request to resend the activation email for the user. Checks that user was not activated yet.
+   * Request to resend the activation email for a user who signed up through this domain or mobile application and has not verified the email yet.
    * @param apiRequest {@link ResendEmailActivationArgs}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
@@ -119281,7 +121491,7 @@ public class ThingsboardApi {
 
   /**
    * Resend Activation Email (resendEmailActivation)
-   * Request to resend the activation email for the user. Checks that user was not activated yet.
+   * Request to resend the activation email for a user who signed up through this domain or mobile application and has not verified the email yet.
    * @param email Email of the user. (required)
    * @param pkgName Optional package name of the mobile application. (optional)
    * @param platform Platform type (optional)
@@ -119299,7 +121509,7 @@ public class ThingsboardApi {
 
   /**
    * Resend Activation Email (resendEmailActivation)
-   * Request to resend the activation email for the user. Checks that user was not activated yet.
+   * Request to resend the activation email for a user who signed up through this domain or mobile application and has not verified the email yet.
    * @param email Email of the user. (required)
    * @param pkgName Optional package name of the mobile application. (optional)
    * @param platform Platform type (optional)
@@ -119729,6 +121939,199 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'body' is not set for resolveToolApproval");
         }
         return new ResolveToolApprovalArgs(this);
+      }
+    }
+  }
+
+  /**
+   * resumeChat
+   * 
+   * @param apiRequest {@link ResumeChatArgs}
+   * @return List&lt;Object&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public List<Object> resumeChat(ResumeChatArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID chatId = apiRequest.chatId();
+    @Nonnull
+    String xAuthorization = apiRequest.xAuthorization();
+    @Nullable
+    String acceptLanguage = apiRequest.acceptLanguage();
+    ApiResponse<List<Object>> localVarResponse = resumeChatWithHttpInfo(chatId, xAuthorization, acceptLanguage, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * resumeChat
+   * 
+   * @param apiRequest {@link ResumeChatArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;List&lt;Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<List<Object>> resumeChatWithHttpInfo(ResumeChatArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID chatId = apiRequest.chatId();
+    String xAuthorization = apiRequest.xAuthorization();
+    String acceptLanguage = apiRequest.acceptLanguage();
+    return resumeChatWithHttpInfo(chatId, xAuthorization, acceptLanguage, headers);
+  }
+
+  /**
+   * resumeChat
+   * 
+   * @param chatId  (required)
+   * @param xAuthorization  (required)
+   * @param acceptLanguage  (optional)
+   * @return List&lt;Object&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #resumeChat(ResumeChatArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public List<Object> resumeChat(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nullable String acceptLanguage) throws ApiException {
+    ApiResponse<List<Object>> localVarResponse = resumeChatWithHttpInfo(chatId, xAuthorization, acceptLanguage, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * resumeChat
+   * 
+   * @param chatId  (required)
+   * @param xAuthorization  (required)
+   * @param acceptLanguage  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;List&lt;Object&gt;&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #resumeChat(ResumeChatArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<List<Object>> resumeChatWithHttpInfo(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nullable String acceptLanguage, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = resumeChatRequestBuilder(chatId, xAuthorization, acceptLanguage, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("resumeChat", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<List<Object>>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        List<Object> responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<List<Object>>() {});
+        return new ApiResponse<List<Object>>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder resumeChatRequestBuilder(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nullable String acceptLanguage, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'chatId' is set
+    if (chatId == null) {
+      throw new ApiException(400, "Missing the required parameter 'chatId' when calling resumeChat");
+    }
+    // verify the required parameter 'xAuthorization' is set
+    if (xAuthorization == null) {
+      throw new ApiException(400, "Missing the required parameter 'xAuthorization' when calling resumeChat");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/chats/{chatId}/resume"
+        .replace("{chatId}", ApiClient.urlEncode(chatId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    if (xAuthorization != null) {
+      localVarRequestBuilder.header("X-Authorization", xAuthorization.toString());
+    }
+    if (acceptLanguage != null) {
+      localVarRequestBuilder.header("Accept-Language", acceptLanguage.toString());
+    }
+    localVarRequestBuilder.header("Accept", "text/event-stream, application/json");
+    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class ResumeChatArgs {
+    @Nonnull
+    private UUID chatId; //  (required)
+    @Nonnull
+    private String xAuthorization; //  (required)
+    @Nullable
+    private String acceptLanguage; //  (optional)
+    private ResumeChatArgs(Builder builder) {
+      this.chatId = builder.chatId;
+      this.xAuthorization = builder.xAuthorization;
+      this.acceptLanguage = builder.acceptLanguage;
+    }
+    @Nonnull
+    public UUID chatId() {
+      return chatId;
+    }
+    @Nonnull
+    public String xAuthorization() {
+      return xAuthorization;
+    }
+    @Nullable
+    public String acceptLanguage() {
+      return acceptLanguage;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID chatId;
+      private String xAuthorization;
+      private String acceptLanguage;
+      public Builder chatId(@Nonnull UUID chatId) {
+        this.chatId = chatId;
+        return this;
+      }
+      public Builder xAuthorization(@Nonnull String xAuthorization) {
+        this.xAuthorization = xAuthorization;
+        return this;
+      }
+      public Builder acceptLanguage(@Nullable String acceptLanguage) {
+        this.acceptLanguage = acceptLanguage;
+        return this;
+      }
+      public ResumeChatArgs build() {
+        if (this.chatId == null) {
+          throw new IllegalArgumentException("Required parameter 'chatId' is not set for resumeChat");
+        }
+        if (this.xAuthorization == null) {
+          throw new IllegalArgumentException("Required parameter 'xAuthorization' is not set for resumeChat");
+        }
+        return new ResumeChatArgs(this);
       }
     }
   }
@@ -130916,7 +133319,7 @@ public class ThingsboardApi {
    * Save Or update User (saveUser)
    * Create or update the User. When creating user, platform generates User Id as [time-based UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_(date-time_and_MAC_address)). The newly created User Id will be present in the response. Specify existing User Id to update the device. Referencing non-existing User Id will cause &#39;Not Found&#39; error.  Device email is unique for entire platform setup.  Remove &#39;id&#39;, &#39;tenantId&#39; and optionally &#39;customerId&#39; from the request body example (below) to create new User entity. Security check is performed to verify that the user has &#39;WRITE&#39; permission for the entity (entities).
    * @param user  (required)
-   * @param sendActivationMail Send activation email (or use activation link) (optional)
+   * @param sendActivationMail Send activation email (or use activation link) (optional, default to true)
    * @param entityGroupId  (optional)
    * @param entityGroupIds A list of entity group ids, separated by comma &#39;,&#39; (optional)
    * @return User
@@ -130937,7 +133340,7 @@ public class ThingsboardApi {
    * Save Or update User (saveUser)
    * Create or update the User. When creating user, platform generates User Id as [time-based UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_(date-time_and_MAC_address)). The newly created User Id will be present in the response. Specify existing User Id to update the device. Referencing non-existing User Id will cause &#39;Not Found&#39; error.  Device email is unique for entire platform setup.  Remove &#39;id&#39;, &#39;tenantId&#39; and optionally &#39;customerId&#39; from the request body example (below) to create new User entity. Security check is performed to verify that the user has &#39;WRITE&#39; permission for the entity (entities).
    * @param user  (required)
-   * @param sendActivationMail Send activation email (or use activation link) (optional)
+   * @param sendActivationMail Send activation email (or use activation link) (optional, default to true)
    * @param entityGroupId  (optional)
    * @param entityGroupIds A list of entity group ids, separated by comma &#39;,&#39; (optional)
    * @param headers Optional headers to include in the request
@@ -131034,7 +133437,7 @@ public class ThingsboardApi {
     @Nonnull
     private User user; //  (required)
     @Nullable
-    private String sendActivationMail; // Send activation email (or use activation link) (optional)
+    private String sendActivationMail; // Send activation email (or use activation link) (optional, default to true)
     @Nullable
     private String entityGroupId; //  (optional)
     @Nullable
@@ -133160,6 +135563,182 @@ public class ThingsboardApi {
   }
 
   /**
+   * Send request to a saved AI chat model (sendChatRequestToAiModel)
+   * Submits a single prompt - made up of an optional system message and a required user message - to the AI chat model with the specified &#x60;id&#x60;, using its saved configuration, and returns either the generated answer or an error envelope. The user must have the &#39;INVOKE&#39; permission for AI models, and customer users additionally require the model to have customer access enabled. Roles that grant all operations, such as the default &#39;Customer Administrator&#39; role, include &#39;INVOKE&#39;, so enabling customer access makes the model callable by every customer user with such a role.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @param apiRequest {@link SendChatRequestToAiModelArgs}
+   * @return TbChatResponse
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public TbChatResponse sendChatRequestToAiModel(SendChatRequestToAiModelArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID modelUuid = apiRequest.modelUuid();
+    @Nonnull
+    TbChatPrompt tbChatPrompt = apiRequest.tbChatPrompt();
+    ApiResponse<TbChatResponse> localVarResponse = sendChatRequestToAiModelWithHttpInfo(modelUuid, tbChatPrompt, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Send request to a saved AI chat model (sendChatRequestToAiModel)
+   * Submits a single prompt - made up of an optional system message and a required user message - to the AI chat model with the specified &#x60;id&#x60;, using its saved configuration, and returns either the generated answer or an error envelope. The user must have the &#39;INVOKE&#39; permission for AI models, and customer users additionally require the model to have customer access enabled. Roles that grant all operations, such as the default &#39;Customer Administrator&#39; role, include &#39;INVOKE&#39;, so enabling customer access makes the model callable by every customer user with such a role.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @param apiRequest {@link SendChatRequestToAiModelArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;TbChatResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<TbChatResponse> sendChatRequestToAiModelWithHttpInfo(SendChatRequestToAiModelArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID modelUuid = apiRequest.modelUuid();
+    TbChatPrompt tbChatPrompt = apiRequest.tbChatPrompt();
+    return sendChatRequestToAiModelWithHttpInfo(modelUuid, tbChatPrompt, headers);
+  }
+
+  /**
+   * Send request to a saved AI chat model (sendChatRequestToAiModel)
+   * Submits a single prompt - made up of an optional system message and a required user message - to the AI chat model with the specified &#x60;id&#x60;, using its saved configuration, and returns either the generated answer or an error envelope. The user must have the &#39;INVOKE&#39; permission for AI models, and customer users additionally require the model to have customer access enabled. Roles that grant all operations, such as the default &#39;Customer Administrator&#39; role, include &#39;INVOKE&#39;, so enabling customer access makes the model callable by every customer user with such a role.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @param modelUuid ID of the AI model record (required)
+   * @param tbChatPrompt  (required)
+   * @return TbChatResponse
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendChatRequestToAiModel(SendChatRequestToAiModelArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public TbChatResponse sendChatRequestToAiModel(@Nonnull UUID modelUuid, @Nonnull TbChatPrompt tbChatPrompt) throws ApiException {
+    ApiResponse<TbChatResponse> localVarResponse = sendChatRequestToAiModelWithHttpInfo(modelUuid, tbChatPrompt, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Send request to a saved AI chat model (sendChatRequestToAiModel)
+   * Submits a single prompt - made up of an optional system message and a required user message - to the AI chat model with the specified &#x60;id&#x60;, using its saved configuration, and returns either the generated answer or an error envelope. The user must have the &#39;INVOKE&#39; permission for AI models, and customer users additionally require the model to have customer access enabled. Roles that grant all operations, such as the default &#39;Customer Administrator&#39; role, include &#39;INVOKE&#39;, so enabling customer access makes the model callable by every customer user with such a role.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
+   * @param modelUuid ID of the AI model record (required)
+   * @param tbChatPrompt  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;TbChatResponse&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendChatRequestToAiModel(SendChatRequestToAiModelArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<TbChatResponse> sendChatRequestToAiModelWithHttpInfo(@Nonnull UUID modelUuid, @Nonnull TbChatPrompt tbChatPrompt, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = sendChatRequestToAiModelRequestBuilder(modelUuid, tbChatPrompt, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("sendChatRequestToAiModel", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<TbChatResponse>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        TbChatResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<TbChatResponse>() {});
+        return new ApiResponse<TbChatResponse>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder sendChatRequestToAiModelRequestBuilder(@Nonnull UUID modelUuid, @Nonnull TbChatPrompt tbChatPrompt, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'modelUuid' is set
+    if (modelUuid == null) {
+      throw new ApiException(400, "Missing the required parameter 'modelUuid' when calling sendChatRequestToAiModel");
+    }
+    // verify the required parameter 'tbChatPrompt' is set
+    if (tbChatPrompt == null) {
+      throw new ApiException(400, "Missing the required parameter 'tbChatPrompt' when calling sendChatRequestToAiModel");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/model/{modelUuid}/chat"
+        .replace("{modelUuid}", ApiClient.urlEncode(modelUuid.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(tbChatPrompt);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class SendChatRequestToAiModelArgs {
+    @Nonnull
+    private UUID modelUuid; // ID of the AI model record (required)
+    @Nonnull
+    private TbChatPrompt tbChatPrompt; //  (required)
+    private SendChatRequestToAiModelArgs(Builder builder) {
+      this.modelUuid = builder.modelUuid;
+      this.tbChatPrompt = builder.tbChatPrompt;
+    }
+    @Nonnull
+    public UUID modelUuid() {
+      return modelUuid;
+    }
+    @Nonnull
+    public TbChatPrompt tbChatPrompt() {
+      return tbChatPrompt;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID modelUuid;
+      private TbChatPrompt tbChatPrompt;
+      public Builder modelUuid(@Nonnull UUID modelUuid) {
+        this.modelUuid = modelUuid;
+        return this;
+      }
+      public Builder tbChatPrompt(@Nonnull TbChatPrompt tbChatPrompt) {
+        this.tbChatPrompt = tbChatPrompt;
+        return this;
+      }
+      public SendChatRequestToAiModelArgs build() {
+        if (this.modelUuid == null) {
+          throw new IllegalArgumentException("Required parameter 'modelUuid' is not set for sendChatRequestToAiModel");
+        }
+        if (this.tbChatPrompt == null) {
+          throw new IllegalArgumentException("Required parameter 'tbChatPrompt' is not set for sendChatRequestToAiModel");
+        }
+        return new SendChatRequestToAiModelArgs(this);
+      }
+    }
+  }
+
+  /**
    * Send entity limit increase request notification to System/Tenant administrators (sendEntitiesLimitIncreaseRequest)
    * Send entity limit increase request notification by Tenant Administrator or Customer User to System/Tenant administrators.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link SendEntitiesLimitIncreaseRequestArgs}
@@ -133295,6 +135874,207 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'entityType' is not set for sendEntitiesLimitIncreaseRequest");
         }
         return new SendEntitiesLimitIncreaseRequestArgs(this);
+      }
+    }
+  }
+
+  /**
+   * sendMessage
+   * 
+   * @param apiRequest {@link SendMessageArgs}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode sendMessage(SendMessageArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID solutionId = apiRequest.solutionId();
+    @Nonnull
+    SolutionStep step = apiRequest.step();
+    @Nonnull
+    SolutionChatMessage solutionChatMessage = apiRequest.solutionChatMessage();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = sendMessageWithHttpInfo(solutionId, step, solutionChatMessage, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * sendMessage
+   * 
+   * @param apiRequest {@link SendMessageArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> sendMessageWithHttpInfo(SendMessageArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID solutionId = apiRequest.solutionId();
+    SolutionStep step = apiRequest.step();
+    SolutionChatMessage solutionChatMessage = apiRequest.solutionChatMessage();
+    return sendMessageWithHttpInfo(solutionId, step, solutionChatMessage, headers);
+  }
+
+  /**
+   * sendMessage
+   * 
+   * @param solutionId  (required)
+   * @param step  (required)
+   * @param solutionChatMessage  (required)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendMessage(SendMessageArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode sendMessage(@Nonnull UUID solutionId, @Nonnull SolutionStep step, @Nonnull SolutionChatMessage solutionChatMessage) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = sendMessageWithHttpInfo(solutionId, step, solutionChatMessage, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * sendMessage
+   * 
+   * @param solutionId  (required)
+   * @param step  (required)
+   * @param solutionChatMessage  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendMessage(SendMessageArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> sendMessageWithHttpInfo(@Nonnull UUID solutionId, @Nonnull SolutionStep step, @Nonnull SolutionChatMessage solutionChatMessage, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = sendMessageRequestBuilder(solutionId, step, solutionChatMessage, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("sendMessage", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder sendMessageRequestBuilder(@Nonnull UUID solutionId, @Nonnull SolutionStep step, @Nonnull SolutionChatMessage solutionChatMessage, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'solutionId' is set
+    if (solutionId == null) {
+      throw new ApiException(400, "Missing the required parameter 'solutionId' when calling sendMessage");
+    }
+    // verify the required parameter 'step' is set
+    if (step == null) {
+      throw new ApiException(400, "Missing the required parameter 'step' when calling sendMessage");
+    }
+    // verify the required parameter 'solutionChatMessage' is set
+    if (solutionChatMessage == null) {
+      throw new ApiException(400, "Missing the required parameter 'solutionChatMessage' when calling sendMessage");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/solution/{solutionId}/{step}/messages"
+        .replace("{solutionId}", ApiClient.urlEncode(solutionId.toString()))
+        .replace("{step}", ApiClient.urlEncode(step.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(solutionChatMessage);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class SendMessageArgs {
+    @Nonnull
+    private UUID solutionId; //  (required)
+    @Nonnull
+    private SolutionStep step; //  (required)
+    @Nonnull
+    private SolutionChatMessage solutionChatMessage; //  (required)
+    private SendMessageArgs(Builder builder) {
+      this.solutionId = builder.solutionId;
+      this.step = builder.step;
+      this.solutionChatMessage = builder.solutionChatMessage;
+    }
+    @Nonnull
+    public UUID solutionId() {
+      return solutionId;
+    }
+    @Nonnull
+    public SolutionStep step() {
+      return step;
+    }
+    @Nonnull
+    public SolutionChatMessage solutionChatMessage() {
+      return solutionChatMessage;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID solutionId;
+      private SolutionStep step;
+      private SolutionChatMessage solutionChatMessage;
+      public Builder solutionId(@Nonnull UUID solutionId) {
+        this.solutionId = solutionId;
+        return this;
+      }
+      public Builder step(@Nonnull SolutionStep step) {
+        this.step = step;
+        return this;
+      }
+      public Builder solutionChatMessage(@Nonnull SolutionChatMessage solutionChatMessage) {
+        this.solutionChatMessage = solutionChatMessage;
+        return this;
+      }
+      public SendMessageArgs build() {
+        if (this.solutionId == null) {
+          throw new IllegalArgumentException("Required parameter 'solutionId' is not set for sendMessage");
+        }
+        if (this.step == null) {
+          throw new IllegalArgumentException("Required parameter 'step' is not set for sendMessage");
+        }
+        if (this.solutionChatMessage == null) {
+          throw new IllegalArgumentException("Required parameter 'solutionChatMessage' is not set for sendMessage");
+        }
+        return new SendMessageArgs(this);
       }
     }
   }
@@ -133725,6 +136505,151 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'body' is not set for sendResetPasswordEmail");
         }
         return new SendResetPasswordEmailArgs(this);
+      }
+    }
+  }
+
+  /**
+   * sendSubscriptionRenewalReminderEmail
+   * 
+   * @param apiRequest {@link SendSubscriptionRenewalReminderEmailArgs}
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public void sendSubscriptionRenewalReminderEmail(SendSubscriptionRenewalReminderEmailArgs apiRequest) throws ApiException {
+    @Nonnull
+    SubscriptionRenewalReminder subscriptionRenewalReminder = apiRequest.subscriptionRenewalReminder();
+    sendSubscriptionRenewalReminderEmailWithHttpInfo(subscriptionRenewalReminder, null);
+  }
+
+  /**
+   * sendSubscriptionRenewalReminderEmail
+   * 
+   * @param apiRequest {@link SendSubscriptionRenewalReminderEmailArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<Void> sendSubscriptionRenewalReminderEmailWithHttpInfo(SendSubscriptionRenewalReminderEmailArgs apiRequest, Map<String, String> headers) throws ApiException {
+    SubscriptionRenewalReminder subscriptionRenewalReminder = apiRequest.subscriptionRenewalReminder();
+    return sendSubscriptionRenewalReminderEmailWithHttpInfo(subscriptionRenewalReminder, headers);
+  }
+
+  /**
+   * sendSubscriptionRenewalReminderEmail
+   * 
+   * @param subscriptionRenewalReminder  (required)
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendSubscriptionRenewalReminderEmail(SendSubscriptionRenewalReminderEmailArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public void sendSubscriptionRenewalReminderEmail(@Nonnull SubscriptionRenewalReminder subscriptionRenewalReminder) throws ApiException {
+    sendSubscriptionRenewalReminderEmailWithHttpInfo(subscriptionRenewalReminder, null);
+  }
+
+  /**
+   * sendSubscriptionRenewalReminderEmail
+   * 
+   * @param subscriptionRenewalReminder  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #sendSubscriptionRenewalReminderEmail(SendSubscriptionRenewalReminderEmailArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<Void> sendSubscriptionRenewalReminderEmailWithHttpInfo(@Nonnull SubscriptionRenewalReminder subscriptionRenewalReminder, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = sendSubscriptionRenewalReminderEmailRequestBuilder(subscriptionRenewalReminder, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("sendSubscriptionRenewalReminderEmail", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<Void>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder sendSubscriptionRenewalReminderEmailRequestBuilder(@Nonnull SubscriptionRenewalReminder subscriptionRenewalReminder, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'subscriptionRenewalReminder' is set
+    if (subscriptionRenewalReminder == null) {
+      throw new ApiException(400, "Missing the required parameter 'subscriptionRenewalReminder' when calling sendSubscriptionRenewalReminderEmail");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/billingEndpoint/sendSubscriptionRenewalReminder";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(subscriptionRenewalReminder);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class SendSubscriptionRenewalReminderEmailArgs {
+    @Nonnull
+    private SubscriptionRenewalReminder subscriptionRenewalReminder; //  (required)
+    private SendSubscriptionRenewalReminderEmailArgs(Builder builder) {
+      this.subscriptionRenewalReminder = builder.subscriptionRenewalReminder;
+    }
+    @Nonnull
+    public SubscriptionRenewalReminder subscriptionRenewalReminder() {
+      return subscriptionRenewalReminder;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private SubscriptionRenewalReminder subscriptionRenewalReminder;
+      public Builder subscriptionRenewalReminder(@Nonnull SubscriptionRenewalReminder subscriptionRenewalReminder) {
+        this.subscriptionRenewalReminder = subscriptionRenewalReminder;
+        return this;
+      }
+      public SendSubscriptionRenewalReminderEmailArgs build() {
+        if (this.subscriptionRenewalReminder == null) {
+          throw new IllegalArgumentException("Required parameter 'subscriptionRenewalReminder' is not set for sendSubscriptionRenewalReminderEmail");
+        }
+        return new SendSubscriptionRenewalReminderEmailArgs(this);
       }
     }
   }
@@ -135566,72 +138491,6 @@ public class ThingsboardApi {
   }
 
   /**
-   * setNotDisplayWelcome
-   * 
-   * @throws ApiException if fails to make API call
-   */
-  public void setNotDisplayWelcome() throws ApiException {
-    setNotDisplayWelcomeWithHttpInfo(null);
-  }
-
-  /**
-   * setNotDisplayWelcome
-   * 
-   * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Void&gt;
-   * @throws ApiException if fails to make API call
-   */
-  public ApiResponse<Void> setNotDisplayWelcomeWithHttpInfo(Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = setNotDisplayWelcomeRequestBuilder(headers);
-    try {
-      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
-          localVarRequestBuilder.build(),
-          HttpResponse.BodyHandlers.ofInputStream());
-      if (memberVarResponseInterceptor != null) {
-        memberVarResponseInterceptor.accept(localVarResponse);
-      }
-      InputStream localVarResponseBody = null;
-      try {
-        if (localVarResponse.statusCode()/ 100 != 2) {
-          throw getApiException("setNotDisplayWelcome", localVarResponse);
-        }
-        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
-        if (localVarResponseBody != null) {
-          localVarResponseBody.readAllBytes();
-        }
-        return new ApiResponse<Void>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
-      } finally {
-        if (localVarResponseBody != null) {
-          localVarResponseBody.close();
-        }
-      }
-    } catch (IOException e) {
-      throw new ApiException(e);
-    }
-    catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-      throw new ApiException(e);
-    }
-  }
-
-  private HttpRequest.Builder setNotDisplayWelcomeRequestBuilder(Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
-    String localVarPath = "/api/signup/notDisplayWelcome";
-    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
-    localVarRequestBuilder.header("Accept", "application/json");
-    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
-    if (memberVarReadTimeout != null) {
-      localVarRequestBuilder.timeout(memberVarReadTimeout);
-    }
-    // Add custom headers if provided
-    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
-    if (memberVarInterceptor != null) {
-      memberVarInterceptor.accept(localVarRequestBuilder);
-    }
-    return localVarRequestBuilder;
-  }
-
-  /**
    * Set Root Rule Chain (setRootRuleChain)
    * Makes the rule chain to be root rule chain. Updates previous root rule chain as well.   Available for users with &#39;TENANT_ADMIN&#39; authority.
    * @param apiRequest {@link SetRootRuleChainArgs}
@@ -135956,7 +138815,7 @@ public class ThingsboardApi {
    * Enable/Disable User credentials (setUserCredentialsEnabled)
    * Enables or Disables user credentials. Useful when you would like to block user account without deleting it. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for the entity (entities).
    * @param userId A string value representing the user id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @param userCredentialsEnabled Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional)
+   * @param userCredentialsEnabled Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional, default to true)
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #setUserCredentialsEnabled(SetUserCredentialsEnabledArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -135973,7 +138832,7 @@ public class ThingsboardApi {
    * Enable/Disable User credentials (setUserCredentialsEnabled)
    * Enables or Disables user credentials. Useful when you would like to block user account without deleting it. You can specify parameters to filter the results. The result is wrapped with PageData object that allows you to iterate over result set using pagination. See response schema for more details.   Available for users with &#39;SYS_ADMIN&#39; or &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for the entity (entities).
    * @param userId A string value representing the user id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @param userCredentialsEnabled Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional)
+   * @param userCredentialsEnabled Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional, default to true)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
    * @throws ApiException if fails to make API call
@@ -136057,7 +138916,7 @@ public class ThingsboardApi {
     @Nonnull
     private String userId; // A string value representing the user id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
     @Nullable
-    private String userCredentialsEnabled; // Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional)
+    private String userCredentialsEnabled; // Enable (\&quot;true\&quot;) or disable (\&quot;false\&quot;) the credentials. (optional, default to true)
     private SetUserCredentialsEnabledArgs(Builder builder) {
       this.userId = builder.userId;
       this.userCredentialsEnabled = builder.userCredentialsEnabled;
@@ -136095,7 +138954,7 @@ public class ThingsboardApi {
 
   /**
    * Share the Entity Group (shareEntityGroup)
-   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
+   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature. Each role in &#39;roleIds&#39; must be a group role readable by the current user, and each of its operations must be granted to the current user for the entity group or its entities.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
    * @param apiRequest {@link ShareEntityGroupArgs}
    * @throws ApiException if fails to make API call
    */
@@ -136110,7 +138969,7 @@ public class ThingsboardApi {
 
   /**
    * Share the Entity Group (shareEntityGroup)
-   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
+   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature. Each role in &#39;roleIds&#39; must be a group role readable by the current user, and each of its operations must be granted to the current user for the entity group or its entities.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
    * @param apiRequest {@link ShareEntityGroupArgs}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Void&gt;
@@ -136125,7 +138984,7 @@ public class ThingsboardApi {
 
   /**
    * Share the Entity Group (shareEntityGroup)
-   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
+   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature. Each role in &#39;roleIds&#39; must be a group role readable by the current user, and each of its operations must be granted to the current user for the entity group or its entities.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
    * @param entityGroupId A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param shareGroupRequest  (required)
    * @throws ApiException if fails to make API call
@@ -136142,7 +139001,7 @@ public class ThingsboardApi {
 
   /**
    * Share the Entity Group (shareEntityGroup)
-   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
+   * Share the entity group with certain user group based on the provided Share Group Request. The request is quite flexible and processing of the request involves multiple security checks using platform RBAC feature. Each role in &#39;roleIds&#39; must be a group role readable by the current user, and each of its operations must be granted to the current user for the entity group or its entities.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority. Security check is performed to verify that the user has &#39;WRITE&#39; permission for specified group.
    * @param entityGroupId A string value representing the Entity Group Id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param shareGroupRequest  (required)
    * @param headers Optional headers to include in the request
@@ -136842,6 +139701,292 @@ public class ThingsboardApi {
       memberVarInterceptor.accept(localVarRequestBuilder);
     }
     return localVarRequestBuilder;
+  }
+
+  /**
+   * stopChat
+   * 
+   * @param apiRequest {@link StopChatArgs}
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public void stopChat(StopChatArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID chatId = apiRequest.chatId();
+    stopChatWithHttpInfo(chatId, null);
+  }
+
+  /**
+   * stopChat
+   * 
+   * @param apiRequest {@link StopChatArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<Void> stopChatWithHttpInfo(StopChatArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID chatId = apiRequest.chatId();
+    return stopChatWithHttpInfo(chatId, headers);
+  }
+
+  /**
+   * stopChat
+   * 
+   * @param chatId  (required)
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #stopChat(StopChatArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public void stopChat(@Nonnull UUID chatId) throws ApiException {
+    stopChatWithHttpInfo(chatId, null);
+  }
+
+  /**
+   * stopChat
+   * 
+   * @param chatId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #stopChat(StopChatArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<Void> stopChatWithHttpInfo(@Nonnull UUID chatId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = stopChatRequestBuilder(chatId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("stopChat", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<Void>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder stopChatRequestBuilder(@Nonnull UUID chatId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'chatId' is set
+    if (chatId == null) {
+      throw new ApiException(400, "Missing the required parameter 'chatId' when calling stopChat");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/chats/{chatId}/stop"
+        .replace("{chatId}", ApiClient.urlEncode(chatId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class StopChatArgs {
+    @Nonnull
+    private UUID chatId; //  (required)
+    private StopChatArgs(Builder builder) {
+      this.chatId = builder.chatId;
+    }
+    @Nonnull
+    public UUID chatId() {
+      return chatId;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID chatId;
+      public Builder chatId(@Nonnull UUID chatId) {
+        this.chatId = chatId;
+        return this;
+      }
+      public StopChatArgs build() {
+        if (this.chatId == null) {
+          throw new IllegalArgumentException("Required parameter 'chatId' is not set for stopChat");
+        }
+        return new StopChatArgs(this);
+      }
+    }
+  }
+
+  /**
+   * stopSolution
+   * 
+   * @param apiRequest {@link StopSolutionArgs}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode stopSolution(StopSolutionArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID solutionId = apiRequest.solutionId();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = stopSolutionWithHttpInfo(solutionId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * stopSolution
+   * 
+   * @param apiRequest {@link StopSolutionArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> stopSolutionWithHttpInfo(StopSolutionArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID solutionId = apiRequest.solutionId();
+    return stopSolutionWithHttpInfo(solutionId, headers);
+  }
+
+  /**
+   * stopSolution
+   * 
+   * @param solutionId  (required)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #stopSolution(StopSolutionArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode stopSolution(@Nonnull UUID solutionId) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = stopSolutionWithHttpInfo(solutionId, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * stopSolution
+   * 
+   * @param solutionId  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #stopSolution(StopSolutionArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> stopSolutionWithHttpInfo(@Nonnull UUID solutionId, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = stopSolutionRequestBuilder(solutionId, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("stopSolution", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder stopSolutionRequestBuilder(@Nonnull UUID solutionId, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'solutionId' is set
+    if (solutionId == null) {
+      throw new ApiException(400, "Missing the required parameter 'solutionId' when calling stopSolution");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/solution/{solutionId}/stop"
+        .replace("{solutionId}", ApiClient.urlEncode(solutionId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class StopSolutionArgs {
+    @Nonnull
+    private UUID solutionId; //  (required)
+    private StopSolutionArgs(Builder builder) {
+      this.solutionId = builder.solutionId;
+    }
+    @Nonnull
+    public UUID solutionId() {
+      return solutionId;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID solutionId;
+      public Builder solutionId(@Nonnull UUID solutionId) {
+        this.solutionId = solutionId;
+        return this;
+      }
+      public StopSolutionArgs build() {
+        if (this.solutionId == null) {
+          throw new IllegalArgumentException("Required parameter 'solutionId' is not set for stopSolution");
+        }
+        return new StopSolutionArgs(this);
+      }
+    }
   }
 
   /**
@@ -138693,14 +141838,14 @@ public class ThingsboardApi {
    * Unassign Alarm (unassignAlarm)
    * Unassign the Alarm. Once unassigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_UNASSIGNED&#39; will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link UnassignAlarmArgs}
-   * @return Alarm
+   * @return AlarmInfo
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public Alarm unassignAlarm(UnassignAlarmArgs apiRequest) throws ApiException {
+  public AlarmInfo unassignAlarm(UnassignAlarmArgs apiRequest) throws ApiException {
     @Nonnull
     String alarmId = apiRequest.alarmId();
-    ApiResponse<Alarm> localVarResponse = unassignAlarmWithHttpInfo(alarmId, null);
+    ApiResponse<AlarmInfo> localVarResponse = unassignAlarmWithHttpInfo(alarmId, null);
     return localVarResponse.getData();
   }
 
@@ -138709,11 +141854,11 @@ public class ThingsboardApi {
    * Unassign the Alarm. Once unassigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_UNASSIGNED&#39; will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param apiRequest {@link UnassignAlarmArgs}
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Alarm&gt;
+   * @return ApiResponse&lt;AlarmInfo&gt;
    * @throws ApiException if fails to make API call
    */
   @SuppressWarnings({"deprecation", "removal"})
-  public ApiResponse<Alarm> unassignAlarmWithHttpInfo(UnassignAlarmArgs apiRequest, Map<String, String> headers) throws ApiException {
+  public ApiResponse<AlarmInfo> unassignAlarmWithHttpInfo(UnassignAlarmArgs apiRequest, Map<String, String> headers) throws ApiException {
     String alarmId = apiRequest.alarmId();
     return unassignAlarmWithHttpInfo(alarmId, headers);
   }
@@ -138722,7 +141867,7 @@ public class ThingsboardApi {
    * Unassign Alarm (unassignAlarm)
    * Unassign the Alarm. Once unassigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_UNASSIGNED&#39; will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param alarmId A string value representing the alarm id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
-   * @return Alarm
+   * @return AlarmInfo
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #unassignAlarm(UnassignAlarmArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -138731,8 +141876,8 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public Alarm unassignAlarm(@Nonnull String alarmId) throws ApiException {
-    ApiResponse<Alarm> localVarResponse = unassignAlarmWithHttpInfo(alarmId, null);
+  public AlarmInfo unassignAlarm(@Nonnull String alarmId) throws ApiException {
+    ApiResponse<AlarmInfo> localVarResponse = unassignAlarmWithHttpInfo(alarmId, null);
     return localVarResponse.getData();
   }
 
@@ -138741,7 +141886,7 @@ public class ThingsboardApi {
    * Unassign the Alarm. Once unassigned, the &#39;assign_ts&#39; field will be set to current timestamp and special rule chain event &#39;ALARM_UNASSIGNED&#39; will be generated. Referencing non-existing Alarm Id will cause an error.  Available for users with &#39;TENANT_ADMIN&#39; or &#39;CUSTOMER_USER&#39; authority.
    * @param alarmId A string value representing the alarm id. For example, &#39;784f394c-42b6-435a-983c-b7beff2784f9&#39; (required)
    * @param headers Optional headers to include in the request
-   * @return ApiResponse&lt;Alarm&gt;
+   * @return ApiResponse&lt;AlarmInfo&gt;
    * @throws ApiException if fails to make API call
    * @deprecated Use {@link #unassignAlarm(UnassignAlarmArgs)} instead.
    *     This overload passes each parameter positionally, so its signature changes whenever a
@@ -138750,7 +141895,7 @@ public class ThingsboardApi {
    *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
    */
   @Deprecated(forRemoval = true)
-  public ApiResponse<Alarm> unassignAlarmWithHttpInfo(@Nonnull String alarmId, Map<String, String> headers) throws ApiException {
+  public ApiResponse<AlarmInfo> unassignAlarmWithHttpInfo(@Nonnull String alarmId, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = unassignAlarmRequestBuilder(alarmId, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
@@ -138766,11 +141911,11 @@ public class ThingsboardApi {
         }
         localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
         if (localVarResponseBody == null) {
-          return new ApiResponse<Alarm>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+          return new ApiResponse<AlarmInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
         }
         String responseBody = new String(localVarResponseBody.readAllBytes());
-        Alarm responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Alarm>() {});
-        return new ApiResponse<Alarm>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+        AlarmInfo responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AlarmInfo>() {});
+        return new ApiResponse<AlarmInfo>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
       } finally {
         if (localVarResponseBody != null) {
           localVarResponseBody.close();
@@ -143600,6 +146745,176 @@ public class ThingsboardApi {
   }
 
   /**
+   * updateSolution
+   * 
+   * @param apiRequest {@link UpdateSolutionArgs}
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public void updateSolution(UpdateSolutionArgs apiRequest) throws ApiException {
+    @Nonnull
+    UUID solutionId = apiRequest.solutionId();
+    @Nullable
+    Object body = apiRequest.body();
+    updateSolutionWithHttpInfo(solutionId, body, null);
+  }
+
+  /**
+   * updateSolution
+   * 
+   * @param apiRequest {@link UpdateSolutionArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<Void> updateSolutionWithHttpInfo(UpdateSolutionArgs apiRequest, Map<String, String> headers) throws ApiException {
+    UUID solutionId = apiRequest.solutionId();
+    Object body = apiRequest.body();
+    return updateSolutionWithHttpInfo(solutionId, body, headers);
+  }
+
+  /**
+   * updateSolution
+   * 
+   * @param solutionId  (required)
+   * @param body  (required)
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #updateSolution(UpdateSolutionArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public void updateSolution(@Nonnull UUID solutionId, @Nullable Object body) throws ApiException {
+    updateSolutionWithHttpInfo(solutionId, body, null);
+  }
+
+  /**
+   * updateSolution
+   * 
+   * @param solutionId  (required)
+   * @param body  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Void&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #updateSolution(UpdateSolutionArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<Void> updateSolutionWithHttpInfo(@Nonnull UUID solutionId, @Nullable Object body, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateSolutionRequestBuilder(solutionId, body, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateSolution", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody != null) {
+          localVarResponseBody.readAllBytes();
+        }
+        return new ApiResponse<Void>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateSolutionRequestBuilder(@Nonnull UUID solutionId, @Nullable Object body, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'solutionId' is set
+    if (solutionId == null) {
+      throw new ApiException(400, "Missing the required parameter 'solutionId' when calling updateSolution");
+    }
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(400, "Missing the required parameter 'body' when calling updateSolution");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/solution/{solutionId}/update"
+        .replace("{solutionId}", ApiClient.urlEncode(solutionId.toString()));
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(body);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class UpdateSolutionArgs {
+    @Nonnull
+    private UUID solutionId; //  (required)
+    @Nullable
+    private Object body; //  (required)
+    private UpdateSolutionArgs(Builder builder) {
+      this.solutionId = builder.solutionId;
+      this.body = builder.body;
+    }
+    @Nonnull
+    public UUID solutionId() {
+      return solutionId;
+    }
+    @Nullable
+    public Object body() {
+      return body;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private UUID solutionId;
+      private Object body;
+      public Builder solutionId(@Nonnull UUID solutionId) {
+        this.solutionId = solutionId;
+        return this;
+      }
+      public Builder body(@Nullable Object body) {
+        this.body = body;
+        return this;
+      }
+      public UpdateSolutionArgs build() {
+        if (this.solutionId == null) {
+          throw new IllegalArgumentException("Required parameter 'solutionId' is not set for updateSolution");
+        }
+        if (this.body == null) {
+          throw new IllegalArgumentException("Required parameter 'body' is not set for updateSolution");
+        }
+        return new UpdateSolutionArgs(this);
+      }
+    }
+  }
+
+  /**
    * Update 2FA account config (updateTwoFaAccountConfig)
    * Update config for a given provider type.  Update request example: &#x60;&#x60;&#x60; {   \&quot;useByDefault\&quot;: true } &#x60;&#x60;&#x60; Returns whole account&#39;s 2FA settings object.   Available for any authorized user. 
    * @param apiRequest {@link UpdateTwoFaAccountConfigArgs}
@@ -144300,6 +147615,185 @@ public class ThingsboardApi {
           throw new IllegalArgumentException("Required parameter 'agentUpgradeRequest' is not set for upgradeAgent");
         }
         return new UpgradeAgentArgs(this);
+      }
+    }
+  }
+
+  /**
+   * uploadAiResource
+   * 
+   * @param apiRequest {@link UploadAiResourceArgs}
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public com.fasterxml.jackson.databind.JsonNode uploadAiResource(UploadAiResourceArgs apiRequest) throws ApiException {
+    @Nonnull
+    File _file = apiRequest._file();
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = uploadAiResourceWithHttpInfo(_file, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * uploadAiResource
+   * 
+   * @param apiRequest {@link UploadAiResourceArgs}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   */
+  @SuppressWarnings({"deprecation", "removal"})
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> uploadAiResourceWithHttpInfo(UploadAiResourceArgs apiRequest, Map<String, String> headers) throws ApiException {
+    File _file = apiRequest._file();
+    return uploadAiResourceWithHttpInfo(_file, headers);
+  }
+
+  /**
+   * uploadAiResource
+   * 
+   * @param _file  (required)
+   * @return com.fasterxml.jackson.databind.JsonNode
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #uploadAiResource(UploadAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public com.fasterxml.jackson.databind.JsonNode uploadAiResource(@Nonnull File _file) throws ApiException {
+    ApiResponse<com.fasterxml.jackson.databind.JsonNode> localVarResponse = uploadAiResourceWithHttpInfo(_file, null);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * uploadAiResource
+   * 
+   * @param _file  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;com.fasterxml.jackson.databind.JsonNode&gt;
+   * @throws ApiException if fails to make API call
+   * @deprecated Use {@link #uploadAiResource(UploadAiResourceArgs)} instead.
+   *     This overload passes each parameter positionally, so its signature changes whenever a
+   *     parameter is added to this endpoint — breaking source and binary compatibility for
+   *     existing callers on version upgrades. The request-object overload stays compatible because
+   *     new parameters are added as optional builder fields. Scheduled for removal in a future release.
+   */
+  @Deprecated(forRemoval = true)
+  public ApiResponse<com.fasterxml.jackson.databind.JsonNode> uploadAiResourceWithHttpInfo(@Nonnull File _file, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = uploadAiResourceRequestBuilder(_file, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("uploadAiResource", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), null);
+        }
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        com.fasterxml.jackson.databind.JsonNode responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<com.fasterxml.jackson.databind.JsonNode>() {});
+        return new ApiResponse<com.fasterxml.jackson.databind.JsonNode>(localVarResponse.statusCode(), localVarResponse.headers().map(), responseValue);
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder uploadAiResourceRequestBuilder(@Nonnull File _file, Map<String, String> headers) throws ApiException {
+    // verify the required parameter '_file' is set
+    if (_file == null) {
+      throw new ApiException(400, "Missing the required parameter '_file' when calling uploadAiResource");
+    }
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+    String localVarPath = "/api/ai/resources";
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    localVarRequestBuilder.header("Accept", "application/json");
+    MultipartEntityBuilder multiPartBuilder = MultipartEntityBuilder.create();
+    boolean hasFiles = false;
+    multiPartBuilder.addBinaryBody("file", _file);
+    hasFiles = true;
+    HttpEntity entity = multiPartBuilder.build();
+    HttpRequest.BodyPublisher formDataPublisher;
+    if (hasFiles) {
+        Pipe pipe;
+        try {
+            pipe = Pipe.open();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        new Thread(() -> {
+            try (OutputStream outputStream = Channels.newOutputStream(pipe.sink())) {
+                entity.writeTo(outputStream);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }).start();
+        formDataPublisher = HttpRequest.BodyPublishers.ofInputStream(() -> Channels.newInputStream(pipe.source()));
+    } else {
+        ByteArrayOutputStream formOutputStream = new ByteArrayOutputStream();
+        try {
+            entity.writeTo(formOutputStream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        byte[] formBytes = formOutputStream.toByteArray();
+        formDataPublisher = HttpRequest.BodyPublishers
+            .ofInputStream(() -> new ByteArrayInputStream(formBytes));
+    }
+    localVarRequestBuilder
+        .header("Content-Type", entity.getContentType().getValue())
+        .method("POST", formDataPublisher);
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  public static final class UploadAiResourceArgs {
+    @Nonnull
+    private File _file; //  (required)
+    private UploadAiResourceArgs(Builder builder) {
+      this._file = builder._file;
+    }
+    @Nonnull
+    public File _file() {
+      return _file;
+    }
+    public static Builder builder() {
+      return new Builder();
+    }
+    public static class Builder {
+      private File _file;
+      public Builder _file(@Nonnull File _file) {
+        this._file = _file;
+        return this;
+      }
+      public UploadAiResourceArgs build() {
+        if (this._file == null) {
+          throw new IllegalArgumentException("Required parameter '_file' is not set for uploadAiResource");
+        }
+        return new UploadAiResourceArgs(this);
       }
     }
   }

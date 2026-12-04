@@ -1,14 +1,16 @@
 
-# TsData
+# ClaimResponse
 
-`org.thingsboard.client.model.TsData`
+`org.thingsboard.client.model.ClaimResponse`
 
-## Properties
+## Enum Values
 
-| Name | Type | Description | Notes |
-|------------ | ------------- | ------------- | -------------|
-| **ts** | **Long** | Timestamp last updated timeseries, in milliseconds | [optional] [readonly] |
-| **value** | **Object** |  | [optional] |
+
+* `SUCCESS` (value: `"SUCCESS"`)
+
+* `FAILURE` (value: `"FAILURE"`)
+
+* `CLAIMED` (value: `"CLAIMED"`)
 
 
 

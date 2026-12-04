@@ -19,7 +19,7 @@
 #### ReportComponent
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| subType | ReportComponentSubType |  |  |
+| subType | ReportComponentSubType |  | [optional] |
 | type | ReportComponentType |  |  |
 
 #### ErrorComponentAllOfException
@@ -28,7 +28,7 @@
 | cause | ErrorComponentAllOfExceptionCause |  | [optional] |
 | stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
 | message | String |  | [optional] |
-| suppressed | List<ErrorComponentAllOfExceptionCause> |  | [optional] |
+| suppressed | List<ErrorComponentAllOfExceptionCauseSuppressed> |  | [optional] |
 | localizedMessage | String |  | [optional] |
 
 #### ReportComponentSubType (enum)
@@ -42,6 +42,7 @@
 |------|------|-------------|-------|
 | stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
 | message | String |  | [optional] |
+| suppressed | List<ErrorComponentAllOfExceptionCauseSuppressed> |  | [optional] |
 | localizedMessage | String |  | [optional] |
 
 #### ErrorComponentAllOfExceptionCauseStackTrace
@@ -55,6 +56,21 @@
 | lineNumber | Integer |  | [optional] |
 | className | String |  | [optional] |
 | nativeMethod | Boolean |  | [optional] |
+
+#### ErrorComponentAllOfExceptionCauseSuppressed
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| cause | ErrorComponentAllOfExceptionCauseCause |  | [optional] |
+| stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
+| message | String |  | [optional] |
+| localizedMessage | String |  | [optional] |
+
+#### ErrorComponentAllOfExceptionCauseCause
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
+| message | String |  | [optional] |
+| localizedMessage | String |  | [optional] |
 
 ---
 

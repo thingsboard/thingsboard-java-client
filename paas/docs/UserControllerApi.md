@@ -754,7 +754,7 @@ Create or update the User. When creating user, platform generates User Id as [ti
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **user** | **User** |  | |
-| **sendActivationMail** | **String** | Send activation email (or use activation link) | [optional] |
+| **sendActivationMail** | **String** | Send activation email (or use activation link) | [optional] [default to true] |
 | **entityGroupId** | **String** |  | [optional] |
 | **entityGroupIds** | **List<String>** | A list of entity group ids, separated by comma ',' | [optional] |
 
@@ -829,7 +829,7 @@ Enables or Disables user credentials. Useful when you would like to block user a
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **userId** | **String** | A string value representing the user id. For example, '784f394c-42b6-435a-983c-b7beff2784f9' | |
-| **userCredentialsEnabled** | **String** | Enable (\"true\") or disable (\"false\") the credentials. | [optional] |
+| **userCredentialsEnabled** | **String** | Enable (\"true\") or disable (\"false\") the credentials. | [optional] [default to true] |
 
 ### Return type
 
