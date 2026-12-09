@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Code written against the 4.4.0 client. It must keep compiling when the client is regenerated
+ * Code written against the 4.4.2 client. It must keep compiling when the client is regenerated
  * from a spec with corrected types (see openapi/client-compat.json); do not update it to a newer API.
  * The API calls go to a closed port, so they only check that the calls compile and reach the HTTP client.
  */
