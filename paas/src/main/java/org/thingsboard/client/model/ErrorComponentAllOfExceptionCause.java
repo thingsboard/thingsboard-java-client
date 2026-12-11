@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.thingsboard.client.model.ErrorComponentAllOfExceptionCauseStackTrace;
+import org.thingsboard.client.model.ErrorComponentAllOfExceptionCauseSuppressed;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -42,6 +43,7 @@ import org.thingsboard.client.ApiClient;
 @JsonPropertyOrder({
   ErrorComponentAllOfExceptionCause.JSON_PROPERTY_STACK_TRACE,
   ErrorComponentAllOfExceptionCause.JSON_PROPERTY_MESSAGE,
+  ErrorComponentAllOfExceptionCause.JSON_PROPERTY_SUPPRESSED,
   ErrorComponentAllOfExceptionCause.JSON_PROPERTY_LOCALIZED_MESSAGE
 })
 @Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
@@ -53,6 +55,10 @@ public class ErrorComponentAllOfExceptionCause {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @Nullable
   private String message;
+
+  public static final String JSON_PROPERTY_SUPPRESSED = "suppressed";
+  @Nullable
+  private List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LOCALIZED_MESSAGE = "localizedMessage";
   @Nullable
@@ -117,6 +123,38 @@ public class ErrorComponentAllOfExceptionCause {
   }
 
 
+  public ErrorComponentAllOfExceptionCause suppressed(@Nullable List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed) {
+    this.suppressed = suppressed;
+    return this;
+  }
+
+  public ErrorComponentAllOfExceptionCause addSuppressedItem(ErrorComponentAllOfExceptionCauseSuppressed suppressedItem) {
+    if (this.suppressed == null) {
+      this.suppressed = new ArrayList<>();
+    }
+    this.suppressed.add(suppressedItem);
+    return this;
+  }
+
+  /**
+   * Get suppressed
+   * @return suppressed
+   */
+  @Nullable
+  @JsonProperty(value = JSON_PROPERTY_SUPPRESSED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<ErrorComponentAllOfExceptionCauseSuppressed> getSuppressed() {
+    return suppressed;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SUPPRESSED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSuppressed(@Nullable List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed) {
+    this.suppressed = suppressed;
+  }
+
+
   public ErrorComponentAllOfExceptionCause localizedMessage(@Nullable String localizedMessage) {
     this.localizedMessage = localizedMessage;
     return this;
@@ -155,12 +193,13 @@ public class ErrorComponentAllOfExceptionCause {
     ErrorComponentAllOfExceptionCause errorComponentAllOfExceptionCause = (ErrorComponentAllOfExceptionCause) o;
     return Objects.equals(this.stackTrace, errorComponentAllOfExceptionCause.stackTrace) &&
         Objects.equals(this.message, errorComponentAllOfExceptionCause.message) &&
+        Objects.equals(this.suppressed, errorComponentAllOfExceptionCause.suppressed) &&
         Objects.equals(this.localizedMessage, errorComponentAllOfExceptionCause.localizedMessage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(stackTrace, message, localizedMessage);
+    return Objects.hash(stackTrace, message, suppressed, localizedMessage);
   }
 
   @Override
@@ -169,6 +208,7 @@ public class ErrorComponentAllOfExceptionCause {
     sb.append("class ErrorComponentAllOfExceptionCause {\n");
     sb.append("    stackTrace: ").append(toIndentedString(stackTrace)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    suppressed: ").append(toIndentedString(suppressed)).append("\n");
     sb.append("    localizedMessage: ").append(toIndentedString(localizedMessage)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -230,6 +270,16 @@ public class ErrorComponentAllOfExceptionCause {
     // add `message` to the URL query string
     if (getMessage() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%smessage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMessage()))));
+    }
+
+    // add `suppressed` to the URL query string
+    if (getSuppressed() != null) {
+      for (int i = 0; i < getSuppressed().size(); i++) {
+        if (getSuppressed().get(i) != null) {
+          joiner.add(getSuppressed().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%ssuppressed%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `localizedMessage` to the URL query string

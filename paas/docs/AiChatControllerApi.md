@@ -12,8 +12,11 @@
 com.fasterxml.jackson.databind.JsonNode createChat(@Nonnull Object body) // createChat
 void deleteChat(@Nonnull UUID chatId) // deleteChat
 com.fasterxml.jackson.databind.JsonNode getChatMessages(@Nonnull UUID chatId) // getChatMessages
+com.fasterxml.jackson.databind.JsonNode listChatStatuses() // listChatStatuses
 com.fasterxml.jackson.databind.JsonNode listChats() // listChats
+List<Object> resumeChat(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nullable String acceptLanguage) // resumeChat
 List<Object> sendChatMessage(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nonnull Object body, @Nullable String acceptLanguage) // sendChatMessage
+void stopChat(@Nonnull UUID chatId) // stopChat
 void updateChat(@Nonnull UUID chatId, @Nonnull Object body) // updateChat
 ```
 
@@ -84,6 +87,21 @@ getChatMessages
 **com.fasterxml.jackson.databind.JsonNode**
 
 
+## listChatStatuses
+
+```
+com.fasterxml.jackson.databind.JsonNode listChatStatuses()
+```
+
+**GET** `/api/ai/chats/status`
+
+listChatStatuses
+
+### Return type
+
+**com.fasterxml.jackson.databind.JsonNode**
+
+
 ## listChats
 
 ```
@@ -97,6 +115,30 @@ listChats
 ### Return type
 
 **com.fasterxml.jackson.databind.JsonNode**
+
+
+## resumeChat
+
+```
+List<Object> resumeChat(@Nonnull UUID chatId, @Nonnull String xAuthorization, @Nullable String acceptLanguage)
+```
+
+**POST** `/api/ai/chats/{chatId}/resume`
+
+resumeChat
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **chatId** | **UUID** |  | |
+| **xAuthorization** | **String** |  | |
+| **acceptLanguage** | **String** |  | [optional] |
+
+### Return type
+
+**List<Object>**
 
 
 ## sendChatMessage
@@ -122,6 +164,28 @@ sendChatMessage
 ### Return type
 
 **List<Object>**
+
+
+## stopChat
+
+```
+void stopChat(@Nonnull UUID chatId)
+```
+
+**POST** `/api/ai/chats/{chatId}/stop`
+
+stopChat
+
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **chatId** | **UUID** |  | |
+
+### Return type
+
+null (empty response body)
 
 
 ## updateChat

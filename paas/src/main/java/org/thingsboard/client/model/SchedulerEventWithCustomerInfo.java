@@ -111,7 +111,7 @@ public class SchedulerEventWithCustomerInfo {
 
   public static final String JSON_PROPERTY_CUSTOMER_IS_PUBLIC = "customerIsPublic";
   @Nullable
-  private Boolean customerIsPublic;
+  private String customerIsPublic;
 
   public static final String JSON_PROPERTY_TIMESTAMPS = "timestamps";
   @Nullable
@@ -129,7 +129,7 @@ public class SchedulerEventWithCustomerInfo {
     @JsonProperty(JSON_PROPERTY_CREATED_TIME) Long createdTime, 
     @JsonProperty(JSON_PROPERTY_TENANT_ID) TenantId tenantId, 
     @JsonProperty(JSON_PROPERTY_ORIGINATOR_ID) EntityId originatorId, 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_IS_PUBLIC) Boolean customerIsPublic, 
+    @JsonProperty(JSON_PROPERTY_CUSTOMER_IS_PUBLIC) String customerIsPublic, 
     @JsonProperty(JSON_PROPERTY_OWNER_ID) EntityId ownerId
   ) {
   this();
@@ -405,7 +405,7 @@ public class SchedulerEventWithCustomerInfo {
   @Nullable
   @JsonProperty(value = JSON_PROPERTY_CUSTOMER_IS_PUBLIC, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getCustomerIsPublic() {
+  public String getCustomerIsPublic() {
     return customerIsPublic;
   }
 

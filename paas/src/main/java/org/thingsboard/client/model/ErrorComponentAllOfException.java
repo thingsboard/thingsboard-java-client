@@ -33,6 +33,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.thingsboard.client.model.ErrorComponentAllOfExceptionCause;
 import org.thingsboard.client.model.ErrorComponentAllOfExceptionCauseStackTrace;
+import org.thingsboard.client.model.ErrorComponentAllOfExceptionCauseSuppressed;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -63,7 +64,7 @@ public class ErrorComponentAllOfException {
 
   public static final String JSON_PROPERTY_SUPPRESSED = "suppressed";
   @Nullable
-  private List<ErrorComponentAllOfExceptionCause> suppressed = new ArrayList<>();
+  private List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed = new ArrayList<>();
 
   public static final String JSON_PROPERTY_LOCALIZED_MESSAGE = "localizedMessage";
   @Nullable
@@ -152,12 +153,12 @@ public class ErrorComponentAllOfException {
   }
 
 
-  public ErrorComponentAllOfException suppressed(@Nullable List<ErrorComponentAllOfExceptionCause> suppressed) {
+  public ErrorComponentAllOfException suppressed(@Nullable List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed) {
     this.suppressed = suppressed;
     return this;
   }
 
-  public ErrorComponentAllOfException addSuppressedItem(ErrorComponentAllOfExceptionCause suppressedItem) {
+  public ErrorComponentAllOfException addSuppressedItem(ErrorComponentAllOfExceptionCauseSuppressed suppressedItem) {
     if (this.suppressed == null) {
       this.suppressed = new ArrayList<>();
     }
@@ -172,14 +173,14 @@ public class ErrorComponentAllOfException {
   @Nullable
   @JsonProperty(value = JSON_PROPERTY_SUPPRESSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<ErrorComponentAllOfExceptionCause> getSuppressed() {
+  public List<ErrorComponentAllOfExceptionCauseSuppressed> getSuppressed() {
     return suppressed;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SUPPRESSED, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setSuppressed(@Nullable List<ErrorComponentAllOfExceptionCause> suppressed) {
+  public void setSuppressed(@Nullable List<ErrorComponentAllOfExceptionCauseSuppressed> suppressed) {
     this.suppressed = suppressed;
   }
 

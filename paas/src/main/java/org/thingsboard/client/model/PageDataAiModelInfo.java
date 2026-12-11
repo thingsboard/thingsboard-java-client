@@ -31,66 +31,59 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.thingsboard.client.model.TsKvEntry;
+import org.thingsboard.client.model.AiModelInfo;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 import org.thingsboard.client.ApiClient;
 /**
- * ReadTsKvQueryResult
+ * PageDataAiModelInfo
  */
 @JsonPropertyOrder({
-  ReadTsKvQueryResult.JSON_PROPERTY_QUERY_ID,
-  ReadTsKvQueryResult.JSON_PROPERTY_DATA,
-  ReadTsKvQueryResult.JSON_PROPERTY_LAST_ENTRY_TS
+  PageDataAiModelInfo.JSON_PROPERTY_DATA,
+  PageDataAiModelInfo.JSON_PROPERTY_TOTAL_PAGES,
+  PageDataAiModelInfo.JSON_PROPERTY_TOTAL_ELEMENTS,
+  PageDataAiModelInfo.JSON_PROPERTY_HAS_NEXT
 })
 @Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
-public class ReadTsKvQueryResult {
-  public static final String JSON_PROPERTY_QUERY_ID = "queryId";
-  @Nullable
-  private Integer queryId;
-
+public class PageDataAiModelInfo {
   public static final String JSON_PROPERTY_DATA = "data";
   @Nullable
-  private List<TsKvEntry> data = new ArrayList<>();
+  private List<AiModelInfo> data = new ArrayList<>();
 
-  public static final String JSON_PROPERTY_LAST_ENTRY_TS = "lastEntryTs";
+  public static final String JSON_PROPERTY_TOTAL_PAGES = "totalPages";
   @Nullable
-  private Long lastEntryTs;
+  private Integer totalPages;
 
-  public ReadTsKvQueryResult() { 
-  }
-
-  public ReadTsKvQueryResult queryId(@Nullable Integer queryId) {
-    this.queryId = queryId;
-    return this;
-  }
-
-  /**
-   * Get queryId
-   * @return queryId
-   */
+  public static final String JSON_PROPERTY_TOTAL_ELEMENTS = "totalElements";
   @Nullable
-  @JsonProperty(value = JSON_PROPERTY_QUERY_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Integer getQueryId() {
-    return queryId;
+  private Long totalElements;
+
+  public static final String JSON_PROPERTY_HAS_NEXT = "hasNext";
+  @Nullable
+  private Boolean hasNext;
+
+  public PageDataAiModelInfo() { 
   }
 
-
-  @JsonProperty(value = JSON_PROPERTY_QUERY_ID, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setQueryId(@Nullable Integer queryId) {
-    this.queryId = queryId;
+  @JsonCreator
+  public PageDataAiModelInfo(
+    @JsonProperty(JSON_PROPERTY_TOTAL_PAGES) Integer totalPages, 
+    @JsonProperty(JSON_PROPERTY_TOTAL_ELEMENTS) Long totalElements, 
+    @JsonProperty(JSON_PROPERTY_HAS_NEXT) Boolean hasNext
+  ) {
+  this();
+    this.totalPages = totalPages;
+    this.totalElements = totalElements;
+    this.hasNext = hasNext;
   }
 
-
-  public ReadTsKvQueryResult data(@Nullable List<TsKvEntry> data) {
+  public PageDataAiModelInfo data(@Nullable List<AiModelInfo> data) {
     this.data = data;
     return this;
   }
 
-  public ReadTsKvQueryResult addDataItem(TsKvEntry dataItem) {
+  public PageDataAiModelInfo addDataItem(AiModelInfo dataItem) {
     if (this.data == null) {
       this.data = new ArrayList<>();
     }
@@ -99,50 +92,68 @@ public class ReadTsKvQueryResult {
   }
 
   /**
-   * Get data
+   * Array of the entities
    * @return data
    */
   @Nullable
   @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<TsKvEntry> getData() {
+  public List<AiModelInfo> getData() {
     return data;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setData(@Nullable List<TsKvEntry> data) {
+  public void setData(@Nullable List<AiModelInfo> data) {
     this.data = data;
   }
 
 
-  public ReadTsKvQueryResult lastEntryTs(@Nullable Long lastEntryTs) {
-    this.lastEntryTs = lastEntryTs;
-    return this;
-  }
-
   /**
-   * Get lastEntryTs
-   * @return lastEntryTs
+   * Total number of available pages. Calculated based on the &#39;pageSize&#39; request parameter and total number of entities that match search criteria
+   * @return totalPages
    */
   @Nullable
-  @JsonProperty(value = JSON_PROPERTY_LAST_ENTRY_TS, required = false)
+  @JsonProperty(value = JSON_PROPERTY_TOTAL_PAGES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Long getLastEntryTs() {
-    return lastEntryTs;
+  public Integer getTotalPages() {
+    return totalPages;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_LAST_ENTRY_TS, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setLastEntryTs(@Nullable Long lastEntryTs) {
-    this.lastEntryTs = lastEntryTs;
-  }
 
 
   /**
-   * Return true if this ReadTsKvQueryResult object is equal to o.
+   * Total number of elements in all available pages
+   * @return totalElements
+   */
+  @Nullable
+  @JsonProperty(value = JSON_PROPERTY_TOTAL_ELEMENTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getTotalElements() {
+    return totalElements;
+  }
+
+
+
+
+  /**
+   * &#39;false&#39; value indicates the end of the result set
+   * @return hasNext
+   */
+  @Nullable
+  @JsonProperty(value = JSON_PROPERTY_HAS_NEXT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getHasNext() {
+    return hasNext;
+  }
+
+
+
+
+  /**
+   * Return true if this PageDataAiModelInfo object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -152,24 +163,26 @@ public class ReadTsKvQueryResult {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ReadTsKvQueryResult readTsKvQueryResult = (ReadTsKvQueryResult) o;
-    return Objects.equals(this.queryId, readTsKvQueryResult.queryId) &&
-        Objects.equals(this.data, readTsKvQueryResult.data) &&
-        Objects.equals(this.lastEntryTs, readTsKvQueryResult.lastEntryTs);
+    PageDataAiModelInfo pageDataAiModelInfo = (PageDataAiModelInfo) o;
+    return Objects.equals(this.data, pageDataAiModelInfo.data) &&
+        Objects.equals(this.totalPages, pageDataAiModelInfo.totalPages) &&
+        Objects.equals(this.totalElements, pageDataAiModelInfo.totalElements) &&
+        Objects.equals(this.hasNext, pageDataAiModelInfo.hasNext);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(queryId, data, lastEntryTs);
+    return Objects.hash(data, totalPages, totalElements, hasNext);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ReadTsKvQueryResult {\n");
-    sb.append("    queryId: ").append(toIndentedString(queryId)).append("\n");
+    sb.append("class PageDataAiModelInfo {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    lastEntryTs: ").append(toIndentedString(lastEntryTs)).append("\n");
+    sb.append("    totalPages: ").append(toIndentedString(totalPages)).append("\n");
+    sb.append("    totalElements: ").append(toIndentedString(totalElements)).append("\n");
+    sb.append("    hasNext: ").append(toIndentedString(hasNext)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -217,11 +230,6 @@ public class ReadTsKvQueryResult {
 
     StringJoiner joiner = new StringJoiner("&");
 
-    // add `queryId` to the URL query string
-    if (getQueryId() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%squeryId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getQueryId()))));
-    }
-
     // add `data` to the URL query string
     if (getData() != null) {
       for (int i = 0; i < getData().size(); i++) {
@@ -232,9 +240,19 @@ public class ReadTsKvQueryResult {
       }
     }
 
-    // add `lastEntryTs` to the URL query string
-    if (getLastEntryTs() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%slastEntryTs%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLastEntryTs()))));
+    // add `totalPages` to the URL query string
+    if (getTotalPages() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stotalPages%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotalPages()))));
+    }
+
+    // add `totalElements` to the URL query string
+    if (getTotalElements() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stotalElements%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTotalElements()))));
+    }
+
+    // add `hasNext` to the URL query string
+    if (getHasNext() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%shasNext%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHasNext()))));
     }
 
     return joiner.toString();
