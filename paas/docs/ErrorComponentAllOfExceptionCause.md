@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 | **stackTrace** | **List\<ErrorComponentAllOfExceptionCauseStackTrace\>** |  | [optional] |
 | **message** | **String** |  | [optional] |
+| **suppressed** | **List\<ErrorComponentAllOfExceptionCauseSuppressed\>** |  | [optional] |
 | **localizedMessage** | **String** |  | [optional] |
 
 
@@ -26,6 +27,21 @@
 | lineNumber | Integer |  | [optional] |
 | className | String |  | [optional] |
 | nativeMethod | Boolean |  | [optional] |
+
+#### ErrorComponentAllOfExceptionCauseSuppressed
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| cause | ErrorComponentAllOfExceptionCauseCause |  | [optional] |
+| stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
+| message | String |  | [optional] |
+| localizedMessage | String |  | [optional] |
+
+#### ErrorComponentAllOfExceptionCauseCause
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| stackTrace | List<ErrorComponentAllOfExceptionCauseStackTrace> |  | [optional] |
+| message | String |  | [optional] |
+| localizedMessage | String |  | [optional] |
 
 ---
 

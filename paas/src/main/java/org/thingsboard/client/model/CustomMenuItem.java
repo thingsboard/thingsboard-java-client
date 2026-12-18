@@ -37,6 +37,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.thingsboard.client.model.CMItemLinkType;
 import org.thingsboard.client.model.CMItemType;
+import org.thingsboard.client.model.CustomMenuItemAllOfPages;
 import org.thingsboard.client.model.MenuItem;
 import org.thingsboard.client.model.MenuItemType;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -105,7 +106,7 @@ public class CustomMenuItem extends MenuItem {
 
   public static final String JSON_PROPERTY_PAGES = "pages";
   @Nullable
-  private List<CustomMenuItem> pages = new ArrayList<>();
+  private List<CustomMenuItemAllOfPages> pages = new ArrayList<>();
 
   public CustomMenuItem() { 
   }
@@ -326,12 +327,12 @@ public class CustomMenuItem extends MenuItem {
   }
 
 
-  public CustomMenuItem pages(@Nullable List<CustomMenuItem> pages) {
+  public CustomMenuItem pages(@Nullable List<CustomMenuItemAllOfPages> pages) {
     this.pages = pages;
     return this;
   }
 
-  public CustomMenuItem addPagesItem(CustomMenuItem pagesItem) {
+  public CustomMenuItem addPagesItem(CustomMenuItemAllOfPages pagesItem) {
     if (this.pages == null) {
       this.pages = new ArrayList<>();
     }
@@ -340,20 +341,20 @@ public class CustomMenuItem extends MenuItem {
   }
 
   /**
-   * List of child menu items
+   * List of child menu items: built-in and custom pages may be mixed
    * @return pages
    */
   @Nullable
   @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<CustomMenuItem> getPages() {
+  public List<CustomMenuItemAllOfPages> getPages() {
     return pages;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPages(@Nullable List<CustomMenuItem> pages) {
+  public void setPages(@Nullable List<CustomMenuItemAllOfPages> pages) {
     this.pages = pages;
   }
 
@@ -450,6 +451,16 @@ public class CustomMenuItem extends MenuItem {
 
     StringJoiner joiner = new StringJoiner("&");
 
+    // add `pages` to the URL query string
+    if (getPages() != null) {
+      for (int i = 0; i < getPages().size(); i++) {
+        if (getPages().get(i) != null) {
+          joiner.add(getPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spages%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
     // add `type` to the URL query string
     if (getType() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
@@ -498,16 +509,6 @@ public class CustomMenuItem extends MenuItem {
     // add `setAccessToken` to the URL query string
     if (getSetAccessToken() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssetAccessToken%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSetAccessToken()))));
-    }
-
-    // add `pages` to the URL query string
-    if (getPages() != null) {
-      for (int i = 0; i < getPages().size(); i++) {
-        if (getPages().get(i) != null) {
-          joiner.add(getPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spages%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
-      }
     }
 
     return joiner.toString();

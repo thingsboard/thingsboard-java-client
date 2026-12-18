@@ -37,8 +37,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.thingsboard.client.model.EntityType;
 import org.thingsboard.client.model.KeyInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -63,8 +67,7 @@ public class AvailableEntityKeysV2 {
   private Set<EntityType> entityTypes = new LinkedHashSet<>();
 
   public static final String JSON_PROPERTY_TIMESERIES = "timeseries";
-  @Nullable
-  private List<KeyInfo> timeseries = new ArrayList<>();
+  private JsonNullable<List<KeyInfo>> timeseries = JsonNullable.<List<KeyInfo>>undefined();
 
   public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
   @Nullable
@@ -131,15 +134,19 @@ public class AvailableEntityKeysV2 {
 
 
   public AvailableEntityKeysV2 timeseries(@Nullable List<KeyInfo> timeseries) {
-    this.timeseries = timeseries;
+    this.timeseries = JsonNullable.<List<KeyInfo>>of(timeseries);
     return this;
   }
 
   public AvailableEntityKeysV2 addTimeseriesItem(KeyInfo timeseriesItem) {
-    if (this.timeseries == null) {
-      this.timeseries = new ArrayList<>();
+    if (this.timeseries == null || !this.timeseries.isPresent()) {
+      this.timeseries = JsonNullable.<List<KeyInfo>>of(new ArrayList<>());
     }
-    this.timeseries.add(timeseriesItem);
+    try {
+      this.timeseries.get().add(timeseriesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
     return this;
   }
 
@@ -148,17 +155,25 @@ public class AvailableEntityKeysV2 {
    * @return timeseries
    */
   @Nullable
-  @JsonProperty(value = JSON_PROPERTY_TIMESERIES, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonIgnore
   public List<KeyInfo> getTimeseries() {
-    return timeseries;
+        return timeseries.orElse(null);
   }
 
-
   @JsonProperty(value = JSON_PROPERTY_TIMESERIES, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimeseries(@Nullable List<KeyInfo> timeseries) {
+
+  public JsonNullable<List<KeyInfo>> getTimeseries_JsonNullable() {
+    return timeseries;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_TIMESERIES)
+  public void setTimeseries_JsonNullable(JsonNullable<List<KeyInfo>> timeseries) {
     this.timeseries = timeseries;
+  }
+
+  public void setTimeseries(@Nullable List<KeyInfo> timeseries) {
+    this.timeseries = JsonNullable.<List<KeyInfo>>of(timeseries);
   }
 
 
@@ -208,13 +223,24 @@ public class AvailableEntityKeysV2 {
     AvailableEntityKeysV2 availableEntityKeysV2 = (AvailableEntityKeysV2) o;
     return Objects.equals(this.totalEntities, availableEntityKeysV2.totalEntities) &&
         Objects.equals(this.entityTypes, availableEntityKeysV2.entityTypes) &&
-        Objects.equals(this.timeseries, availableEntityKeysV2.timeseries) &&
+        equalsNullable(this.timeseries, availableEntityKeysV2.timeseries) &&
         Objects.equals(this.attributes, availableEntityKeysV2.attributes);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalEntities, entityTypes, timeseries, attributes);
+    return Objects.hash(totalEntities, entityTypes, hashCodeNullable(timeseries), attributes);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

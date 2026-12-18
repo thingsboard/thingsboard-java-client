@@ -130,7 +130,7 @@ public class BlobEntityWithCustomerInfo {
 
   public static final String JSON_PROPERTY_CUSTOMER_IS_PUBLIC = "customerIsPublic";
   @Nullable
-  private Boolean customerIsPublic;
+  private String customerIsPublic;
 
   public static final String JSON_PROPERTY_OWNER_ID = "ownerId";
   @Nullable
@@ -147,7 +147,7 @@ public class BlobEntityWithCustomerInfo {
     @JsonProperty(JSON_PROPERTY_NAME) String name, 
     @JsonProperty(JSON_PROPERTY_TYPE) String type, 
     @JsonProperty(JSON_PROPERTY_CONTENT_TYPE) ContentTypeEnum contentType, 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_IS_PUBLIC) Boolean customerIsPublic, 
+    @JsonProperty(JSON_PROPERTY_CUSTOMER_IS_PUBLIC) String customerIsPublic, 
     @JsonProperty(JSON_PROPERTY_OWNER_ID) EntityId ownerId
   ) {
   this();
@@ -324,7 +324,7 @@ public class BlobEntityWithCustomerInfo {
   @Nullable
   @JsonProperty(value = JSON_PROPERTY_CUSTOMER_IS_PUBLIC, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getCustomerIsPublic() {
+  public String getCustomerIsPublic() {
     return customerIsPublic;
   }
 

@@ -62,7 +62,7 @@ Generate new 2FA account config template for specified provider type.   For TOTP
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **providerType** | **String** | 2FA provider type to generate new account config for | |
+| **providerType** | **String** | 2FA provider type to generate new account config for | [default to TOTP] |
 
 ### Return type
 

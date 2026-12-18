@@ -19,12 +19,10 @@ JwtPair activateUserByEmailCode(@Nonnull String emailCode, @Nullable String pkgN
 String cloudMobileLogin(@Nonnull String pkgName, @Nullable String platform) // Cloud mobile Login redirect (cloudMobileLogin)
 void deleteTenantAccount(@Nullable DeleteTenantRequest deleteTenantRequest) // deleteTenantAccount
 CaptchaClientParams getRecaptchaParams() // getRecaptchaParams
-Boolean isDisplayWelcome() // isDisplayWelcome
 String mobileLogin(@Nonnull String pkgName, @Nonnull String platform) // Mobile Login redirect (mobileLogin)
 Boolean privacyPolicyAccepted() // Check privacy policy (privacyPolicyAccepted)
 void resendCloudEmailActivation(@Nonnull String email, @Nullable String pkgName, @Nullable String platform) // resendCloudEmailActivation
 void resendEmailActivation(@Nonnull String email, @Nullable String pkgName, @Nullable String platform) // Resend Activation Email (resendEmailActivation)
-void setNotDisplayWelcome() // setNotDisplayWelcome
 SignUpResult signUp(@Nonnull SignUpRequest signUpRequest) // User Sign Up (signUp)
 Boolean termsOfUseAccepted() // Check Terms Of User (termsOfUseAccepted)
 ```
@@ -241,21 +239,6 @@ getRecaptchaParams
 **CaptchaClientParams**
 
 
-## isDisplayWelcome
-
-```
-Boolean isDisplayWelcome()
-```
-
-**GET** `/api/signup/displayWelcome`
-
-isDisplayWelcome
-
-### Return type
-
-**Boolean**
-
-
 ## mobileLogin
 
 ```
@@ -332,7 +315,7 @@ void resendEmailActivation(@Nonnull String email, @Nullable String pkgName, @Nul
 
 Resend Activation Email (resendEmailActivation)
 
-Request to resend the activation email for the user. Checks that user was not activated yet.
+Request to resend the activation email for a user who signed up through this domain or mobile application and has not verified the email yet.
 
 
 ### Parameters
@@ -342,21 +325,6 @@ Request to resend the activation email for the user. Checks that user was not ac
 | **email** | **String** | Email of the user. | |
 | **pkgName** | **String** | Optional package name of the mobile application. | [optional] |
 | **platform** | **String** | Platform type | [optional] [enum: ANDROID, IOS] |
-
-### Return type
-
-null (empty response body)
-
-
-## setNotDisplayWelcome
-
-```
-void setNotDisplayWelcome()
-```
-
-**POST** `/api/signup/notDisplayWelcome`
-
-setNotDisplayWelcome
 
 ### Return type
 

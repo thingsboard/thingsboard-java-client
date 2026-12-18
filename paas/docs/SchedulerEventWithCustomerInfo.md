@@ -19,7 +19,7 @@
 | **enabled** | **Boolean** | Enable/disable scheduler | [optional] |
 | **version** | **Long** |  | [optional] |
 | **customerTitle** | **String** | Title of the customer | [optional] |
-| **customerIsPublic** | **Boolean** | Parameter that specifies if customer is public | [optional] [readonly] |
+| **customerIsPublic** | **String** | Parameter that specifies if customer is public | [optional] [readonly] |
 | **timestamps** | **List\<Long\>** |  | [optional] |
 | **ownerId** | **EntityId** | JSON object with Customer or Tenant Id | [optional] [readonly] |
 

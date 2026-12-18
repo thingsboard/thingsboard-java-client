@@ -55,8 +55,7 @@ import org.thingsboard.client.ApiClient;
   WhiteLabelingParams.JSON_PROPERTY_PLATFORM_VERSION,
   WhiteLabelingParams.JSON_PROPERTY_CUSTOM_CSS,
   WhiteLabelingParams.JSON_PROPERTY_HIDE_CONNECTIVITY_DIALOG,
-  WhiteLabelingParams.JSON_PROPERTY_OVERRIDE_TRENDZ_NAME,
-  WhiteLabelingParams.JSON_PROPERTY_HIDE_CHAT_BOT
+  WhiteLabelingParams.JSON_PROPERTY_OVERRIDE_TRENDZ_NAME
 })
 @Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
 public class WhiteLabelingParams {
@@ -127,10 +126,6 @@ public class WhiteLabelingParams {
   public static final String JSON_PROPERTY_OVERRIDE_TRENDZ_NAME = "overrideTrendzName";
   @Nullable
   private Boolean overrideTrendzName;
-
-  public static final String JSON_PROPERTY_HIDE_CHAT_BOT = "hideChatBot";
-  @Nullable
-  private Boolean hideChatBot;
 
   public WhiteLabelingParams() { 
   }
@@ -541,30 +536,6 @@ public class WhiteLabelingParams {
   }
 
 
-  public WhiteLabelingParams hideChatBot(@Nullable Boolean hideChatBot) {
-    this.hideChatBot = hideChatBot;
-    return this;
-  }
-
-  /**
-   * Hide chat bot
-   * @return hideChatBot
-   */
-  @Nullable
-  @JsonProperty(value = JSON_PROPERTY_HIDE_CHAT_BOT, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getHideChatBot() {
-    return hideChatBot;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_HIDE_CHAT_BOT, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setHideChatBot(@Nullable Boolean hideChatBot) {
-    this.hideChatBot = hideChatBot;
-  }
-
-
   /**
    * Return true if this WhiteLabelingParams object is equal to o.
    */
@@ -593,13 +564,12 @@ public class WhiteLabelingParams {
         Objects.equals(this.platformVersion, whiteLabelingParams.platformVersion) &&
         Objects.equals(this.customCss, whiteLabelingParams.customCss) &&
         Objects.equals(this.hideConnectivityDialog, whiteLabelingParams.hideConnectivityDialog) &&
-        Objects.equals(this.overrideTrendzName, whiteLabelingParams.overrideTrendzName) &&
-        Objects.equals(this.hideChatBot, whiteLabelingParams.hideChatBot);
+        Objects.equals(this.overrideTrendzName, whiteLabelingParams.overrideTrendzName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(logoImageUrl, logoImageHeight, collapsedLogoImageUrl, appTitle, favicon, paletteSettings, primaryColorPanels, helpLinkBaseUrl, uiHelpBaseUrl, enableHelpLinks, whiteLabelingEnabled, showNameVersion, platformName, platformVersion, customCss, hideConnectivityDialog, overrideTrendzName, hideChatBot);
+    return Objects.hash(logoImageUrl, logoImageHeight, collapsedLogoImageUrl, appTitle, favicon, paletteSettings, primaryColorPanels, helpLinkBaseUrl, uiHelpBaseUrl, enableHelpLinks, whiteLabelingEnabled, showNameVersion, platformName, platformVersion, customCss, hideConnectivityDialog, overrideTrendzName);
   }
 
   @Override
@@ -623,7 +593,6 @@ public class WhiteLabelingParams {
     sb.append("    customCss: ").append(toIndentedString(customCss)).append("\n");
     sb.append("    hideConnectivityDialog: ").append(toIndentedString(hideConnectivityDialog)).append("\n");
     sb.append("    overrideTrendzName: ").append(toIndentedString(overrideTrendzName)).append("\n");
-    sb.append("    hideChatBot: ").append(toIndentedString(hideChatBot)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -754,11 +723,6 @@ public class WhiteLabelingParams {
     // add `overrideTrendzName` to the URL query string
     if (getOverrideTrendzName() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%soverrideTrendzName%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOverrideTrendzName()))));
-    }
-
-    // add `hideChatBot` to the URL query string
-    if (getHideChatBot() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%shideChatBot%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHideChatBot()))));
     }
 
     return joiner.toString();
