@@ -12,6 +12,7 @@
 | **tenantId** | **TenantId** | JSON object representing the ID of the tenant associated with this AI model | [optional] [readonly] |
 | **version** | **Long** | Version of the AI model record; increments automatically whenever the record is changed | [optional] [readonly] |
 | **name** | **String** | Display name for this AI model configuration; not the technical model identifier | |
+| **customerAccessEnabled** | **Boolean** | Whether customer users with the 'INVOKE' permission for AI models can send chat requests to the model, such as users with the default 'Customer Administrator' role, which grants all operations. Tenant administrators with the 'INVOKE' permission can use the model regardless of this flag | [optional] |
 | **_configuration** | **AiModelConfig** | Configuration of the AI model | [optional] |
 
 
@@ -23,7 +24,7 @@
 #### AiModelConfig
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| provider | String |  |  |
+| provider | AiProvider | AI Provider |  |
 
 #### AmazonBedrockChatModelConfig  *(extends AiModelConfig, provider=`AMAZON_BEDROCK`)*
 | Name | Type | Description | Notes |
@@ -35,7 +36,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### AnthropicChatModelConfig  *(extends AiModelConfig, provider=`ANTHROPIC`)*
 | Name | Type | Description | Notes |
@@ -48,7 +48,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### AzureOpenAiChatModelConfig  *(extends AiModelConfig, provider=`AZURE_OPENAI`)*
 | Name | Type | Description | Notes |
@@ -62,7 +61,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### GitHubModelsChatModelConfig  *(extends AiModelConfig, provider=`GITHUB_MODELS`)*
 | Name | Type | Description | Notes |
@@ -76,7 +74,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### GoogleAiGeminiChatModelConfig  *(extends AiModelConfig, provider=`GOOGLE_AI_GEMINI`)*
 | Name | Type | Description | Notes |
@@ -91,7 +88,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### GoogleVertexAiGeminiChatModelConfig  *(extends AiModelConfig, provider=`GOOGLE_VERTEX_AI_GEMINI`)*
 | Name | Type | Description | Notes |
@@ -106,7 +102,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### MistralAiChatModelConfig  *(extends AiModelConfig, provider=`MISTRAL_AI`)*
 | Name | Type | Description | Notes |
@@ -120,7 +115,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### OllamaChatModelConfig  *(extends AiModelConfig, provider=`OLLAMA`)*
 | Name | Type | Description | Notes |
@@ -134,7 +128,6 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
 
 #### OpenAiChatModelConfig  *(extends AiModelConfig, provider=`OPENAI`)*
 | Name | Type | Description | Notes |
@@ -148,7 +141,9 @@
 | maxOutputTokens | Integer |  | [optional] |
 | timeoutSeconds | Integer |  | [optional] |
 | maxRetries | Integer |  | [optional] |
-| modelType | AiModelType |  | [optional] [readonly] |
+
+#### AiProvider (enum)
+`OPENAI` | `AZURE_OPENAI` | `GOOGLE_AI_GEMINI` | `GOOGLE_VERTEX_AI_GEMINI` | `MISTRAL_AI` | `ANTHROPIC` | `AMAZON_BEDROCK` | `GITHUB_MODELS` | `OLLAMA`
 
 #### EntityType (enum)
 `TENANT` | `CUSTOMER` | `USER` | `DASHBOARD` | `ASSET` | `DEVICE` | `ALARM` | `ENTITY_GROUP` | `CONVERTER` | `INTEGRATION` | … (59 values total)
@@ -158,9 +153,6 @@
 |------|------|-------------|-------|
 | baseUrl | String |  | [optional] |
 | apiKey | String |  | [optional] |
-
-#### AiModelType (enum)
-`CHAT`
 
 #### AzureOpenAiProviderConfig
 | Name | Type | Description | Notes |

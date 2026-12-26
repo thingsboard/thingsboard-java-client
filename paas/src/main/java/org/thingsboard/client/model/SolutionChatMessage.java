@@ -28,90 +28,92 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
+import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
 import org.thingsboard.client.ApiClient;
 /**
- * TsData
+ * SolutionChatMessage
  */
 @JsonPropertyOrder({
-  TsData.JSON_PROPERTY_TS,
-  TsData.JSON_PROPERTY_VALUE
+  SolutionChatMessage.JSON_PROPERTY_MESSAGE,
+  SolutionChatMessage.JSON_PROPERTY_RESOURCES
 })
 @Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.20.0")
-public class TsData {
-  public static final String JSON_PROPERTY_TS = "ts";
+public class SolutionChatMessage {
+  public static final String JSON_PROPERTY_MESSAGE = "message";
   @Nullable
-  private Long ts;
+  private String message;
 
-  public static final String JSON_PROPERTY_VALUE = "value";
-  private JsonNullable<Object> value = JsonNullable.<Object>of(null);
-
-  public TsData() { 
-  }
-
-  @JsonCreator
-  public TsData(
-    @JsonProperty(JSON_PROPERTY_TS) Long ts
-  ) {
-  this();
-    this.ts = ts;
-  }
-
-  /**
-   * Timestamp last updated timeseries, in milliseconds
-   * @return ts
-   */
+  public static final String JSON_PROPERTY_RESOURCES = "resources";
   @Nullable
-  @JsonProperty(value = JSON_PROPERTY_TS, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Long getTs() {
-    return ts;
+  private List<UUID> resources = new ArrayList<>();
+
+  public SolutionChatMessage() { 
   }
 
-
-
-
-  public TsData value(@Nullable Object value) {
-    this.value = JsonNullable.<Object>of(value);
+  public SolutionChatMessage message(@Nullable String message) {
+    this.message = message;
     return this;
   }
 
   /**
-   * Get value
-   * @return value
+   * Get message
+   * @return message
    */
   @Nullable
-  @JsonIgnore
-  public Object getValue() {
-        return value.orElse(null);
-  }
-
-  @JsonProperty(value = JSON_PROPERTY_VALUE, required = false)
+  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getValue_JsonNullable() {
-    return value;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_VALUE)
-  public void setValue_JsonNullable(JsonNullable<Object> value) {
-    this.value = value;
+  public String getMessage() {
+    return message;
   }
 
-  public void setValue(@Nullable Object value) {
-    this.value = JsonNullable.<Object>of(value);
+
+  @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setMessage(@Nullable String message) {
+    this.message = message;
+  }
+
+
+  public SolutionChatMessage resources(@Nullable List<UUID> resources) {
+    this.resources = resources;
+    return this;
+  }
+
+  public SolutionChatMessage addResourcesItem(UUID resourcesItem) {
+    if (this.resources == null) {
+      this.resources = new ArrayList<>();
+    }
+    this.resources.add(resourcesItem);
+    return this;
+  }
+
+  /**
+   * Get resources
+   * @return resources
+   */
+  @Nullable
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<UUID> getResources() {
+    return resources;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RESOURCES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setResources(@Nullable List<UUID> resources) {
+    this.resources = resources;
   }
 
 
   /**
-   * Return true if this TsData object is equal to o.
+   * Return true if this SolutionChatMessage object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -121,33 +123,22 @@ public class TsData {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    TsData tsData = (TsData) o;
-    return Objects.equals(this.ts, tsData.ts) &&
-        equalsNullable(this.value, tsData.value);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    SolutionChatMessage solutionChatMessage = (SolutionChatMessage) o;
+    return Objects.equals(this.message, solutionChatMessage.message) &&
+        Objects.equals(this.resources, solutionChatMessage.resources);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(ts, hashCodeNullable(value));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(message, resources);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class TsData {\n");
-    sb.append("    ts: ").append(toIndentedString(ts)).append("\n");
-    sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("class SolutionChatMessage {\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    resources: ").append(toIndentedString(resources)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -195,14 +186,20 @@ public class TsData {
 
     StringJoiner joiner = new StringJoiner("&");
 
-    // add `ts` to the URL query string
-    if (getTs() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sts%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTs()))));
+    // add `message` to the URL query string
+    if (getMessage() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%smessage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getMessage()))));
     }
 
-    // add `value` to the URL query string
-    if (getValue() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%svalue%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getValue()))));
+    // add `resources` to the URL query string
+    if (getResources() != null) {
+      for (int i = 0; i < getResources().size(); i++) {
+        if (getResources().get(i) != null) {
+          joiner.add(String.format(java.util.Locale.ROOT, "%sresources%s%s=%s", prefix, suffix,
+              "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+              ApiClient.urlEncode(ApiClient.valueToString(getResources().get(i)))));
+        }
+      }
     }
 
     return joiner.toString();

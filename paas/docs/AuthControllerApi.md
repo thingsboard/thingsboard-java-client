@@ -13,9 +13,11 @@ JwtPair activateUser(@Nonnull ActivateUserRequest activateUserRequest, @Nullable
 JwtPair changePassword(@Nonnull ChangePasswordRequest changePasswordRequest) // Change password for current User (changePassword)
 Object checkActivateToken(@Nonnull String activateToken) // Check Activate User Token (checkActivateToken)
 Object checkResetToken(@Nonnull String resetToken) // Check password reset token (checkResetToken)
+void deleteCurrentUser() // Delete current User account (deleteCurrentUser)
 User getUser() // Get current User (getUser)
 UserPasswordPolicy getUserPasswordPolicy() // Get the current User password policy (getUserPasswordPolicy)
 void logout() // Logout (logout)
+void requestCurrentUserDeletion() // Request current User account deletion (requestCurrentUserDeletion)
 void requestResetPasswordByEmail(@Nonnull ResetPasswordEmailRequest resetPasswordEmailRequest) // Request reset password email (requestResetPasswordByEmail)
 void resetPassword(@Nonnull ResetPasswordRequest resetPasswordRequest) // Reset password (resetPassword)
 ```
@@ -118,6 +120,23 @@ Checks the password reset token and forwards user to 'Reset Password' page. If t
 **Object**
 
 
+## deleteCurrentUser
+
+```
+void deleteCurrentUser()
+```
+
+**DELETE** `/api/auth/user`
+
+Delete current User account (deleteCurrentUser)
+
+Deletes the User which credentials are used to perform this REST API call, its credentials and all the relations (from and to the User). Requires the 'WRITE' permission for the 'PROFILE' resource. Not available for system administrators, public users and API key authentication. The last tenant administrator of the tenant can not be deleted.
+
+### Return type
+
+null (empty response body)
+
+
 ## getUser
 
 ```
@@ -163,6 +182,23 @@ void logout()
 Logout (logout)
 
 Special API call to record the 'logout' of the user to the Audit Logs. Since platform uses [JWT](https://jwt.io/), the actual logout is the procedure of clearing the [JWT](https://jwt.io/) token on the client side. 
+
+### Return type
+
+null (empty response body)
+
+
+## requestCurrentUserDeletion
+
+```
+void requestCurrentUserDeletion()
+```
+
+**POST** `/api/auth/user/deletionRequest`
+
+Request current User account deletion (requestCurrentUserDeletion)
+
+Sends the account deletion request notification on behalf of the User which credentials are used to perform this REST API call. The recipients are the administrators of the User's customer. If there are none, the parent customers are checked, and then the tenant administrators are notified. Available only for users without the 'WRITE' permission for the 'PROFILE' resource, who can not delete the account on their own. Not available for system administrators, public users and API key authentication.
 
 ### Return type
 
