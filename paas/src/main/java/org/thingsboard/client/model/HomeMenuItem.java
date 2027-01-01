@@ -34,7 +34,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.thingsboard.client.model.DefaultMenuItem;
+import org.thingsboard.client.model.DefaultMenuItemAllOfPages;
 import org.thingsboard.client.model.HomeMenuItemType;
 import org.thingsboard.client.model.MenuItem;
 import org.thingsboard.client.model.MenuItemType;
@@ -50,7 +50,6 @@ import org.thingsboard.client.ApiClient;
   HomeMenuItem.JSON_PROPERTY_ID,
   HomeMenuItem.JSON_PROPERTY_NAME,
   HomeMenuItem.JSON_PROPERTY_ICON,
-  HomeMenuItem.JSON_PROPERTY_PAGES,
   HomeMenuItem.JSON_PROPERTY_HOME_TYPE,
   HomeMenuItem.JSON_PROPERTY_DASHBOARD_ID,
   HomeMenuItem.JSON_PROPERTY_HIDE_DASHBOARD_TOOLBAR
@@ -74,10 +73,6 @@ public class HomeMenuItem extends MenuItem {
   public static final String JSON_PROPERTY_ICON = "icon";
   @Nullable
   private String icon;
-
-  public static final String JSON_PROPERTY_PAGES = "pages";
-  @Nullable
-  private List<DefaultMenuItem> pages = new ArrayList<>();
 
   public static final String JSON_PROPERTY_HOME_TYPE = "homeType";
   @Nullable
@@ -164,38 +159,6 @@ public class HomeMenuItem extends MenuItem {
   }
 
 
-  public HomeMenuItem pages(@Nullable List<DefaultMenuItem> pages) {
-    this.pages = pages;
-    return this;
-  }
-
-  public HomeMenuItem addPagesItem(DefaultMenuItem pagesItem) {
-    if (this.pages == null) {
-      this.pages = new ArrayList<>();
-    }
-    this.pages.add(pagesItem);
-    return this;
-  }
-
-  /**
-   * List of child menu items
-   * @return pages
-   */
-  @Nullable
-  @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<DefaultMenuItem> getPages() {
-    return pages;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setPages(@Nullable List<DefaultMenuItem> pages) {
-    this.pages = pages;
-  }
-
-
   public HomeMenuItem homeType(@Nullable HomeMenuItemType homeType) {
     this.homeType = homeType;
     return this;
@@ -269,6 +232,18 @@ public class HomeMenuItem extends MenuItem {
 
 
   @Override
+  public HomeMenuItem pages(@Nullable List<DefaultMenuItemAllOfPages> pages) {
+    this.setPages(pages);
+    return this;
+  }
+
+  @Override
+  public HomeMenuItem addPagesItem(DefaultMenuItemAllOfPages pagesItem) {
+    super.addPagesItem(pagesItem);
+    return this;
+  }
+
+  @Override
   public HomeMenuItem visible(@Nullable Boolean visible) {
     this.setVisible(visible);
     return this;
@@ -289,7 +264,6 @@ public class HomeMenuItem extends MenuItem {
     return Objects.equals(this.id, homeMenuItem.id) &&
         Objects.equals(this.name, homeMenuItem.name) &&
         Objects.equals(this.icon, homeMenuItem.icon) &&
-        Objects.equals(this.pages, homeMenuItem.pages) &&
         Objects.equals(this.homeType, homeMenuItem.homeType) &&
         Objects.equals(this.dashboardId, homeMenuItem.dashboardId) &&
         Objects.equals(this.hideDashboardToolbar, homeMenuItem.hideDashboardToolbar) &&
@@ -298,7 +272,7 @@ public class HomeMenuItem extends MenuItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, icon, pages, homeType, dashboardId, hideDashboardToolbar, super.hashCode());
+    return Objects.hash(id, name, icon, homeType, dashboardId, hideDashboardToolbar, super.hashCode());
   }
 
   @Override
@@ -309,7 +283,6 @@ public class HomeMenuItem extends MenuItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    icon: ").append(toIndentedString(icon)).append("\n");
-    sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
     sb.append("    homeType: ").append(toIndentedString(homeType)).append("\n");
     sb.append("    dashboardId: ").append(toIndentedString(dashboardId)).append("\n");
     sb.append("    hideDashboardToolbar: ").append(toIndentedString(hideDashboardToolbar)).append("\n");
@@ -360,6 +333,16 @@ public class HomeMenuItem extends MenuItem {
 
     StringJoiner joiner = new StringJoiner("&");
 
+    // add `pages` to the URL query string
+    if (getPages() != null) {
+      for (int i = 0; i < getPages().size(); i++) {
+        if (getPages().get(i) != null) {
+          joiner.add(getPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spages%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
     // add `type` to the URL query string
     if (getType() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
@@ -383,16 +366,6 @@ public class HomeMenuItem extends MenuItem {
     // add `icon` to the URL query string
     if (getIcon() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sicon%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIcon()))));
-    }
-
-    // add `pages` to the URL query string
-    if (getPages() != null) {
-      for (int i = 0; i < getPages().size(); i++) {
-        if (getPages().get(i) != null) {
-          joiner.add(getPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spages%s%s", prefix, suffix,
-          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
-        }
-      }
     }
 
     // add `homeType` to the URL query string

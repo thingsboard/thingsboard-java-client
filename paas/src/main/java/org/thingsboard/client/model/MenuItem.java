@@ -32,7 +32,10 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import org.thingsboard.client.model.DefaultMenuItemAllOfPages;
 import org.thingsboard.client.model.MenuItemType;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -43,6 +46,7 @@ import org.thingsboard.client.ApiClient;
  * MenuItem
  */
 @JsonPropertyOrder({
+  MenuItem.JSON_PROPERTY_PAGES,
   MenuItem.JSON_PROPERTY_TYPE,
   MenuItem.JSON_PROPERTY_VISIBLE
 })
@@ -59,6 +63,10 @@ import org.thingsboard.client.ApiClient;
 })
 
 public class MenuItem {
+  public static final String JSON_PROPERTY_PAGES = "pages";
+  @Nullable
+  private List<DefaultMenuItemAllOfPages> pages = new ArrayList<>();
+
   public static final String JSON_PROPERTY_TYPE = "type";
   @Nonnull
   private MenuItemType type;
@@ -69,6 +77,38 @@ public class MenuItem {
 
   public MenuItem() { 
   }
+
+  public MenuItem pages(@Nullable List<DefaultMenuItemAllOfPages> pages) {
+    this.pages = pages;
+    return this;
+  }
+
+  public MenuItem addPagesItem(DefaultMenuItemAllOfPages pagesItem) {
+    if (this.pages == null) {
+      this.pages = new ArrayList<>();
+    }
+    this.pages.add(pagesItem);
+    return this;
+  }
+
+  /**
+   * Get pages
+   * @return pages
+   */
+  @Nullable
+  @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<DefaultMenuItemAllOfPages> getPages() {
+    return pages;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPages(@Nullable List<DefaultMenuItemAllOfPages> pages) {
+    this.pages = pages;
+  }
+
 
   public MenuItem type(@Nonnull MenuItemType type) {
     this.type = type;
@@ -130,19 +170,21 @@ public class MenuItem {
       return false;
     }
     MenuItem menuItem = (MenuItem) o;
-    return Objects.equals(this.type, menuItem.type) &&
+    return Objects.equals(this.pages, menuItem.pages) &&
+        Objects.equals(this.type, menuItem.type) &&
         Objects.equals(this.visible, menuItem.visible);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, visible);
+    return Objects.hash(pages, type, visible);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class MenuItem {\n");
+    sb.append("    pages: ").append(toIndentedString(pages)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
     sb.append("}");
@@ -191,6 +233,16 @@ public class MenuItem {
     }
 
     StringJoiner joiner = new StringJoiner("&");
+
+    // add `pages` to the URL query string
+    if (getPages() != null) {
+      for (int i = 0; i < getPages().size(); i++) {
+        if (getPages().get(i) != null) {
+          joiner.add(getPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%spages%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
 
     // add `type` to the URL query string
     if (getType() != null) {

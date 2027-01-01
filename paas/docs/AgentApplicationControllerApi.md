@@ -20,7 +20,7 @@ PageDataAgentAppUnit getAgentAppUnits(@Nonnull String agentApplicationId, @Nonnu
 AgentApplicationInfo getAgentApplicationById(@Nonnull String agentApplicationId) // Get Agent Application (getAgentApplicationById)
 AgentApplication getAgentApplicationByRelatedEntity(@Nonnull String entityType, @Nonnull String entityId) // Get Agent Application by Related Entity (getAgentApplicationByRelatedEntity)
 PageDataAgentApplicationInfo getAgentApplicationsByAgentId(@Nonnull String agentId, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String sortProperty, @Nullable String sortOrder) // Get Agent Applications by Agent Id (getAgentApplicationsByAgentId)
-List<GetManagedRelatedEntityIds200ResponseInner> getManagedRelatedEntityIds(@Nonnull String entityType) // Get Managed Related Entity Ids (getManagedRelatedEntityIds)
+List<EntityId> getManagedRelatedEntityIds(@Nonnull String entityType) // Get Managed Related Entity Ids (getManagedRelatedEntityIds)
 PageDataEntityInfo getRelatedEntityCandidates(@Nonnull String entityType, @Nonnull Integer pageSize, @Nonnull Integer page, @Nullable String textSearch, @Nullable String currentEntityId) // Get Related Entity Candidates (getRelatedEntityCandidates)
 AgentAppInstallResponse installAgentApp(@Nonnull AgentAppEventRequest agentAppEventRequest) // Install Agent Application (installAgentApp)
 AgentApplication mergeAgentApplicationForPreview(@Nonnull String templateVersion, @Nullable AgentApplicationType appType, @Nullable String composeType, @Nullable AgentAppEventActionType actionType, @Nullable Boolean setHostValues, @Nullable String relatedEntityType, @Nullable String relatedEntityId, @Nullable AgentApplication agentApplication) // Merge template into application for preview (mergeAgentApplicationForPreview)
@@ -320,7 +320,7 @@ Returns a page of agent applications that belong to the specified agent. You can
 ## getManagedRelatedEntityIds
 
 ```
-List<GetManagedRelatedEntityIds200ResponseInner> getManagedRelatedEntityIds(@Nonnull String entityType)
+List<EntityId> getManagedRelatedEntityIds(@Nonnull String entityType)
 ```
 
 **GET** `/api/agent/app/managedRelatedEntities/{entityType}`
@@ -338,7 +338,7 @@ Returns the ids of entities of the given type that are already linked to an agen
 
 ### Return type
 
-**List<GetManagedRelatedEntityIds200ResponseInner>**
+**List<EntityId>**
 
 
 ## getRelatedEntityCandidates

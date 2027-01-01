@@ -1654,7 +1654,8 @@ public class DefaultTenantProfileConfiguration extends TenantProfileConfiguratio
   }
 
   /**
-   * Get maxEmails
+   * Maximum number of emails per billing period sent via the system mail server. 0 means unlimited, -1 disables email sending.
+   * minimum: -1
    * @return maxEmails
    */
   @Nullable
@@ -2615,6 +2616,7 @@ public class DefaultTenantProfileConfiguration extends TenantProfileConfiguratio
 
   /**
    * Get minAllowedScheduledUpdateIntervalInSecForCF
+   * minimum: 0
    * @return minAllowedScheduledUpdateIntervalInSecForCF
    */
   @Nullable
@@ -2639,6 +2641,7 @@ public class DefaultTenantProfileConfiguration extends TenantProfileConfiguratio
 
   /**
    * Get maxRelationLevelPerCfArgument
+   * minimum: 0
    * @return maxRelationLevelPerCfArgument
    */
   @Nullable
@@ -2663,6 +2666,7 @@ public class DefaultTenantProfileConfiguration extends TenantProfileConfiguratio
 
   /**
    * Get maxRelatedEntitiesToReturnPerCfArgument
+   * minimum: 0
    * @return maxRelatedEntitiesToReturnPerCfArgument
    */
   @Nullable
@@ -2687,6 +2691,7 @@ public class DefaultTenantProfileConfiguration extends TenantProfileConfiguratio
 
   /**
    * Get maxDataPointsPerRollingArg
+   * minimum: 0
    * @return maxDataPointsPerRollingArg
    */
   @Nullable

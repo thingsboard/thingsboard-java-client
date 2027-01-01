@@ -1,14 +1,14 @@
 
-# TsData
+# SolutionChatMessage
 
-`org.thingsboard.client.model.TsData`
+`org.thingsboard.client.model.SolutionChatMessage`
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **ts** | **Long** | Timestamp last updated timeseries, in milliseconds | [optional] [readonly] |
-| **value** | **Object** |  | [optional] |
+| **message** | **String** |  | [optional] |
+| **resources** | **List\<UUID\>** |  | [optional] |
 
 
 

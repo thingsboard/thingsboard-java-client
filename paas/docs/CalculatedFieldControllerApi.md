@@ -149,7 +149,7 @@ Fetch the Calculated Fields based on the provided Entity Id.
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | |
+| **entityType** | **String** | A string value representing the entity type. For example, 'DEVICE' | [default to DEVICE] |
 | **entityId** | **String** | A string value representing the entity id. For example, '784f394c-42b6-435a-983c-b7beff2784f9' | |
 | **pageSize** | **Integer** | Maximum amount of entities in a one page | |
 | **page** | **Integer** | Sequence number of page starting from 0 | |

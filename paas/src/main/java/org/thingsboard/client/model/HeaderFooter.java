@@ -32,11 +32,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 import org.thingsboard.client.model.ReportComponent;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -60,7 +56,8 @@ public class HeaderFooter {
   private List<ReportComponent> components = new ArrayList<>();
 
   public static final String JSON_PROPERTY_FIRST_PAGE = "firstPage";
-  private JsonNullable<Object> firstPage = JsonNullable.<Object>of(null);
+  @Nullable
+  private HeaderFooter firstPage;
 
   public HeaderFooter() { 
   }
@@ -121,8 +118,8 @@ public class HeaderFooter {
   }
 
 
-  public HeaderFooter firstPage(@Nullable Object firstPage) {
-    this.firstPage = JsonNullable.<Object>of(firstPage);
+  public HeaderFooter firstPage(@Nullable HeaderFooter firstPage) {
+    this.firstPage = firstPage;
     return this;
   }
 
@@ -131,25 +128,17 @@ public class HeaderFooter {
    * @return firstPage
    */
   @Nullable
-  @JsonIgnore
-  public Object getFirstPage() {
-        return firstPage.orElse(null);
+  @JsonProperty(value = JSON_PROPERTY_FIRST_PAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public HeaderFooter getFirstPage() {
+    return firstPage;
   }
+
 
   @JsonProperty(value = JSON_PROPERTY_FIRST_PAGE, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getFirstPage_JsonNullable() {
-    return firstPage;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_FIRST_PAGE)
-  public void setFirstPage_JsonNullable(JsonNullable<Object> firstPage) {
+  public void setFirstPage(@Nullable HeaderFooter firstPage) {
     this.firstPage = firstPage;
-  }
-
-  public void setFirstPage(@Nullable Object firstPage) {
-    this.firstPage = JsonNullable.<Object>of(firstPage);
   }
 
 
@@ -167,23 +156,12 @@ public class HeaderFooter {
     HeaderFooter headerFooter = (HeaderFooter) o;
     return Objects.equals(this.enabled, headerFooter.enabled) &&
         Objects.equals(this.components, headerFooter.components) &&
-        equalsNullable(this.firstPage, headerFooter.firstPage);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.firstPage, headerFooter.firstPage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, components, hashCodeNullable(firstPage));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(enabled, components, firstPage);
   }
 
   @Override
@@ -257,7 +235,7 @@ public class HeaderFooter {
 
     // add `firstPage` to the URL query string
     if (getFirstPage() != null) {
-      joiner.add(String.format(java.util.Locale.ROOT, "%sfirstPage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFirstPage()))));
+      joiner.add(getFirstPage().toUrlQueryString(prefix + "firstPage" + suffix));
     }
 
     return joiner.toString();
